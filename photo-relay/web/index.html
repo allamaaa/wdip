@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Photo Relay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Photo Relay</h1>
+    <span id="conn" class="pill" title="Relay settings">Not configured</span>
+    <button id="open-settings" type="button" class="ghost">Settings</button>
+  </header>
+
+  <main>
+    <label id="drop" class="drop" tabindex="0">
+      <input id="picker" type="file" accept="image/*" multiple hidden>
+      <span><strong>Paste</strong> (<kbd id="paste-key">⌘V</kbd>), <strong>drop</strong>, or <strong>click</strong> to pick images</span>
+      <small>They're sent to your iPad and saved to Photos.</small>
+    </label>
+
+    <section>
+      <div class="list-head">
+        <h2>Sent this session</h2>
+        <button id="clear" type="button" class="ghost" hidden>Clear finished</button>
+      </div>
+      <ul id="uploads" class="uploads"></ul>
+      <p id="empty" class="muted">Nothing sent yet.</p>
+    </section>
+  </main>
+
+  <dialog id="settings">
+    <form id="settings-form" method="dialog">
+      <h2>Relay settings</h2>
+      <label>Relay URL
+        <input id="relay-url" type="url" placeholder="https://photo-relay.yourname.workers.dev" required autocomplete="off">
+      </label>
+      <label>Token
+        <input id="relay-token" type="password" placeholder="UPLOAD_TOKEN" required autocomplete="off">
+      </label>
+      <p class="muted small">Stored only in this browser's localStorage.</p>
+      <p id="test-result" class="small" role="status"></p>
+      <div class="actions">
+        <button id="test" type="button" class="ghost">Test connection</button>
+        <span class="spacer"></span>
+        <button value="cancel" type="button" id="cancel-settings" class="ghost">Cancel</button>
+        <button value="save" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

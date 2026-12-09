@@ -1,0 +1,37 @@
+name = "photo-relay"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+
+# Images live here. Create it once with:
+#   npx wrangler r2 bucket create photo-relay-images
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "photo-relay-images"
+
+# One Durable Object instance holds the iPad's WebSocket(s) and APNs device tokens.
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "Hub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Hub"]
+
+# Purge images older than 24 hours.
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+# Comma-separated list of origins allowed to call the API from a browser,
+# e.g. "https://photo-relay-web.pages.dev". "*" allows any origin; that is
+# safe-ish because every endpoint still requires the Bearer token.
+ALLOWED_ORIGIN = "*"
+# Largest accepted upload, in bytes (Workers cap request bodies at 100 MB on Free/Pro).
+MAX_UPLOAD_BYTES = "52428800"
+
+# Secrets (set with `npx wrangler secret put NAME`, never put them here):
+#   UPLOAD_TOKEN    required: the shared Bearer token
+#   APNS_KEY        optional: contents of the AuthKey_XXXXXXXXXX.p8 file
+#   APNS_KEY_ID     optional: the 10-character key ID
+#   APNS_TEAM_ID    optional: your Apple Developer team ID
+#   APNS_BUNDLE_ID  optional: the iPad app's bundle identifier
