@@ -1,0 +1,103 @@
+{
+  "airport": "KFAR",
+  "charts": [
+    {
+      "chartName": "ILS OR LOC RWY 18",
+      "pdfFile": "00144IL18.PDF",
+      "amendment": "0F",
+      "amendmentDate": "2026-09-03",
+      "transcribedFromCycle": "2613",
+      "transcribedBy": "Claude (AI), read by eye from the rendered FAA PDF",
+      "verification": null,
+      "approaches": [
+        {
+          "procedures": ["I18", "L18"],
+          "transitions": [
+            {
+              "ident": "GFK",
+              "legs": [
+                {"path": "IF", "fix": "vhf:K3/GFK"},
+                {
+                  "path": "CF",
+                  "fix": "waypoint:K3/KENIE",
+                  "courseMag": 156,
+                  "distanceNmi": 58.7,
+                  "altitude": {"kind": "atOrAbove", "ftMsl": 4000}
+                },
+                {
+                  "path": "HF",
+                  "fix": "waypoint:K3/KENIE",
+                  "hold": {"inboundCourseMag": 176, "turn": "R", "legMinutes": 1, "legNmi": null},
+                  "altitude": {"kind": "atOrAbove", "ftMsl": 2500}
+                }
+              ]
+            },
+            {
+              "ident": "FAR",
+              "legs": [
+                {"path": "IF", "fix": "vhf:K3/FAR"},
+                {
+                  "path": "CF",
+                  "fix": "waypoint:K3/KENIE",
+                  "navaidFix": {"navaid": "vhf:K3/FAR", "bearingMag": null, "distanceNmi": 15.4},
+                  "courseMag": 357,
+                  "distanceNmi": 15.4,
+                  "altitude": {"kind": "atOrAbove", "ftMsl": 2500}
+                },
+                {
+                  "path": "HF",
+                  "fix": "waypoint:K3/KENIE",
+                  "hold": {"inboundCourseMag": 176, "turn": "R", "legMinutes": 1, "legNmi": null},
+                  "altitude": {"kind": "atOrAbove", "ftMsl": 2500}
+                }
+              ]
+            },
+            {
+              "ident": "KENIE",
+              "legs": [
+                {
+                  "path": "IF",
+                  "fix": "waypoint:K3/KENIE",
+                  "roles": ["IAF"],
+                  "navaidFix": {"navaid": "vhf:K3/FAR", "bearingMag": null, "distanceNmi": 15.4}
+                },
+                {
+                  "path": "HF",
+                  "fix": "waypoint:K3/KENIE",
+                  "hold": {"inboundCourseMag": 176, "turn": "R", "legMinutes": 1, "legNmi": null},
+                  "altitude": {"kind": "atOrAbove", "ftMsl": 2500}
+                }
+              ]
+            }
+          ],
+          "final": [
+            {
+              "path": "CF",
+              "fix": "waypoint:K3/KENIE",
+              "roles": ["FAF"],
+              "navaidFix": {"navaid": "vhf:K3/FAR", "bearingMag": null, "distanceNmi": 15.4},
+              "courseMag": 176,
+              "altitude": {"kind": "atOrAbove", "ftMsl": 2500, "glideslopeFtMsl": 2432}
+            },
+            {
+              "path": "CF",
+              "fix": "runway:KFAR/18",
+              "roles": ["MAP"],
+              "navaidFix": {"navaid": "vhf:K3/FAR", "bearingMag": null, "distanceNmi": 10.9},
+              "courseMag": 176,
+              "distanceNmi": 4.6
+            }
+          ],
+          "missed": [
+            {"path": "DF", "fix": "vhf:K3/FAR", "altitude": {"kind": "atOrAbove", "ftMsl": 2500}},
+            {
+              "path": "HM",
+              "fix": "vhf:K3/FAR",
+              "hold": {"inboundCourseMag": 0, "turn": "R", "legMinutes": null, "legNmi": null}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

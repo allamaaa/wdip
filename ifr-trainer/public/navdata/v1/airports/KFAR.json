@@ -1,0 +1,4952 @@
+{
+ "schemaVersion": "1.0.0",
+ "notice": "For simulator practice only. Never use for real-world navigation.",
+ "cycle": "2613",
+ "ident": "KFAR",
+ "faaId": "FAR",
+ "name": "HECTOR INTL",
+ "city": "FARGO",
+ "state": "ND",
+ "referencePoint": {
+  "method": "published",
+  "value": {
+   "latDeg": 46.920638889,
+   "lonDeg": -96.81575
+  },
+  "source": {
+   "dataset": "cifp",
+   "cycle": "2613",
+   "file": "FAACIFP18",
+   "record": "line 188498",
+   "field": "airport reference point (cols 33-51)",
+   "raw": "N46551430W096485670"
+  },
+  "corroboration": [
+   {
+    "value": {
+     "latDeg": 46.920638889,
+     "lonDeg": -96.81575
+    },
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "APT_BASE.csv",
+     "record": "ARPT_ID=FAR",
+     "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+     "raw": "46 55 14.3 N 96 48 56.7 W"
+    }
+   }
+  ]
+ },
+ "elevationFtMsl": {
+  "method": "published",
+  "value": 901,
+  "source": {
+   "dataset": "cifp",
+   "cycle": "2613",
+   "file": "FAACIFP18",
+   "record": "line 188498",
+   "field": "airport elevation (cols 57-61)",
+   "raw": "00901"
+  },
+  "corroboration": [
+   {
+    "value": 901.3,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "APT_BASE.csv",
+     "record": "ARPT_ID=FAR",
+     "field": "ELEV",
+     "raw": "901.3"
+    }
+   }
+  ]
+ },
+ "variationOfRecord": {
+  "method": "published",
+  "value": 4,
+  "source": {
+   "dataset": "cifp",
+   "cycle": "2613",
+   "file": "FAACIFP18",
+   "record": "line 188498",
+   "field": "magnetic variation (cols 52-56)",
+   "raw": "E0040"
+  },
+  "corroboration": [
+   {
+    "value": 4,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "APT_BASE.csv",
+     "record": "ARPT_ID=FAR",
+     "field": "MAG_VARN MAG_HEMIS",
+     "raw": "4 E"
+    }
+   }
+  ]
+ },
+ "variationOfRecordEpochYear": {
+  "method": "published",
+  "value": 2005,
+  "source": {
+   "dataset": "nasr",
+   "cycle": "2613",
+   "file": "APT_BASE.csv",
+   "record": "ARPT_ID=FAR",
+   "field": "MAG_VARN_YEAR",
+   "raw": "2005"
+  },
+  "corroboration": []
+ },
+ "frequencies": [
+  {
+   "use": "APCH/P DEP/P",
+   "callsign": "FARGO",
+   "sectorization": null,
+   "hours": "24",
+   "frequencyKhz": {
+    "method": "published",
+    "value": 120400,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "FRQ.csv",
+     "record": "SERVICED_FACILITY=FAR,SERVICED_SITE_TYPE=AIRPORT,FREQ=120.4,FREQ_USE=APCH/P DEP/P,SECTORIZATION=",
+     "field": "FREQ",
+     "raw": "120.4"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "use": "TRSA",
+   "callsign": "FARGO",
+   "sectorization": null,
+   "hours": "24",
+   "frequencyKhz": {
+    "method": "published",
+    "value": 120400,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "FRQ.csv",
+     "record": "SERVICED_FACILITY=FAR,SERVICED_SITE_TYPE=AIRPORT,FREQ=120.4,FREQ_USE=TRSA,SECTORIZATION=",
+     "field": "FREQ",
+     "raw": "120.4"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "use": "EMERG",
+   "callsign": "FARGO",
+   "sectorization": null,
+   "hours": "24",
+   "frequencyKhz": {
+    "method": "published",
+    "value": 121500,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "FRQ.csv",
+     "record": "SERVICED_FACILITY=FAR,SERVICED_SITE_TYPE=AIRPORT,FREQ=121.5,FREQ_USE=EMERG,SECTORIZATION=",
+     "field": "FREQ",
+     "raw": "121.5"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "use": "CD/P",
+   "callsign": "FARGO",
+   "sectorization": null,
+   "hours": "24",
+   "frequencyKhz": {
+    "method": "published",
+    "value": 121900,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "FRQ.csv",
+     "record": "SERVICED_FACILITY=FAR,SERVICED_SITE_TYPE=AIRPORT,FREQ=121.9,FREQ_USE=CD/P,SECTORIZATION=",
+     "field": "FREQ",
+     "raw": "121.9"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "use": "GND/P",
+   "callsign": "FARGO",
+   "sectorization": null,
+   "hours": "24",
+   "frequencyKhz": {
+    "method": "published",
+    "value": 121900,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "FRQ.csv",
+     "record": "SERVICED_FACILITY=FAR,SERVICED_SITE_TYPE=AIRPORT,FREQ=121.9,FREQ_USE=GND/P,SECTORIZATION=",
+     "field": "FREQ",
+     "raw": "121.9"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "use": "UNICOM",
+   "callsign": null,
+   "sectorization": null,
+   "hours": null,
+   "frequencyKhz": {
+    "method": "published",
+    "value": 122950,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "FRQ.csv",
+     "record": "SERVICED_FACILITY=FAR,SERVICED_SITE_TYPE=AIRPORT,FREQ=122.95,FREQ_USE=UNICOM,SECTORIZATION=",
+     "field": "FREQ",
+     "raw": "122.95"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "use": "ATIS",
+   "callsign": "FARGO",
+   "sectorization": null,
+   "hours": "24",
+   "frequencyKhz": {
+    "method": "published",
+    "value": 124500,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "FRQ.csv",
+     "record": "SERVICED_FACILITY=FAR,SERVICED_SITE_TYPE=AIRPORT,FREQ=124.5,FREQ_USE=ATIS,SECTORIZATION=",
+     "field": "FREQ",
+     "raw": "124.5"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "use": "APCH/S DEP/S",
+   "callsign": "FARGO",
+   "sectorization": null,
+   "hours": "24",
+   "frequencyKhz": {
+    "method": "published",
+    "value": 125125,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "FRQ.csv",
+     "record": "SERVICED_FACILITY=FAR,SERVICED_SITE_TYPE=AIRPORT,FREQ=125.125,FREQ_USE=APCH/S DEP/S,SECTORIZATION=",
+     "field": "FREQ",
+     "raw": "125.125"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "use": "LCL/P IC",
+   "callsign": "FARGO",
+   "sectorization": null,
+   "hours": "24",
+   "frequencyKhz": {
+    "method": "published",
+    "value": 133800,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "FRQ.csv",
+     "record": "SERVICED_FACILITY=FAR,SERVICED_SITE_TYPE=AIRPORT,FREQ=133.8,FREQ_USE=LCL/P IC,SECTORIZATION=",
+     "field": "FREQ",
+     "raw": "133.8"
+    },
+    "corroboration": []
+   }
+  }
+ ],
+ "runways": [
+  {
+   "id": "09/27",
+   "lengthFt": {
+    "method": "published",
+    "value": 6302,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188588",
+     "field": "runway length (cols 23-27)",
+     "raw": "06302"
+    },
+    "corroboration": [
+     {
+      "value": 6302,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "APT_RWY.csv",
+       "record": "ARPT_ID=FAR,RWY_ID=09/27",
+       "field": "RWY_LEN",
+       "raw": "6302"
+      }
+     }
+    ]
+   },
+   "widthFt": {
+    "method": "published",
+    "value": 100,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188588",
+     "field": "runway width (cols 78-80)",
+     "raw": "100"
+    },
+    "corroboration": [
+     {
+      "value": 100,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "APT_RWY.csv",
+       "record": "ARPT_ID=FAR,RWY_ID=09/27",
+       "field": "RWY_WIDTH",
+       "raw": "100"
+      }
+     }
+    ]
+   },
+   "surface": "CONC",
+   "treatment": "GRVD",
+   "edgeLights": "MED",
+   "ends": [
+    {
+     "key": "runway:KFAR/09",
+     "ident": "09",
+     "landingThreshold": {
+      "method": "published",
+      "value": {
+       "latDeg": 46.927138889,
+       "lonDeg": -96.827325
+      },
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188588",
+       "field": "landing threshold (cols 33-51)",
+       "raw": "N46553770W096493837"
+      },
+      "corroboration": [
+       {
+        "value": {
+         "latDeg": 46.927137667,
+         "lonDeg": -96.827325056
+        },
+        "source": {
+         "dataset": "nasr",
+         "cycle": "2613",
+         "file": "APT_RWY_END.csv",
+         "record": "ARPT_ID=FAR,RWY_ID=09/27,RWY_END_ID=09",
+         "field": "RWY_END_LAT_DEG RWY_END_LAT_MIN RWY_END_LAT_SEC RWY_END_LAT_HEMIS RWY_END_LONG_DEG RWY_END_LONG_MIN RWY_END_LONG_SEC RWY_END_LONG_HEMIS",
+         "raw": "46 55 37.6956 N 96 49 38.3702 W"
+        }
+       }
+      ]
+     },
+     "pavementEnd": {
+      "method": "published",
+      "value": {
+       "latDeg": 46.927137667,
+       "lonDeg": -96.827325056
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "APT_RWY_END.csv",
+       "record": "ARPT_ID=FAR,RWY_ID=09/27,RWY_END_ID=09",
+       "field": "RWY_END_LAT_DEG RWY_END_LAT_MIN RWY_END_LAT_SEC RWY_END_LAT_HEMIS RWY_END_LONG_DEG RWY_END_LONG_MIN RWY_END_LONG_SEC RWY_END_LONG_HEMIS",
+       "raw": "46 55 37.6956 N 96 49 38.3702 W"
+      },
+      "corroboration": []
+     },
+     "thresholdElevationFtMsl": {
+      "method": "published",
+      "value": 896,
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188588",
+       "field": "landing threshold elevation (cols 67-71)",
+       "raw": "00896"
+      },
+      "corroboration": [
+       {
+        "value": 896.2,
+        "source": {
+         "dataset": "nasr",
+         "cycle": "2613",
+         "file": "APT_RWY_END.csv",
+         "record": "ARPT_ID=FAR,RWY_ID=09/27,RWY_END_ID=09",
+         "field": "RWY_END_ELEV",
+         "raw": "896.2"
+        }
+       }
+      ]
+     },
+     "displacedThresholdFt": {
+      "method": "published",
+      "value": 0,
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188588",
+       "field": "displaced threshold distance (cols 72-75)",
+       "raw": "0000"
+      },
+      "corroboration": []
+     },
+     "touchdownZoneElevationFtMsl": {
+      "method": "published",
+      "value": 900,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "APT_RWY_END.csv",
+       "record": "ARPT_ID=FAR,RWY_ID=09/27,RWY_END_ID=09",
+       "field": "TDZ_ELEV",
+       "raw": "900"
+      },
+      "corroboration": []
+     },
+     "magneticBearing": {
+      "method": "published",
+      "value": 86,
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188588",
+       "field": "runway magnetic bearing (cols 28-31)",
+       "raw": "0860"
+      },
+      "corroboration": []
+     },
+     "electronicTch": {
+      "basis": "rnav",
+      "heightFt": {
+       "method": "published",
+       "value": 42,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188588",
+        "field": "threshold crossing height (cols 76-77)",
+        "raw": "42"
+       },
+       "corroboration": []
+      }
+     },
+     "markings": {
+      "type": "NPI",
+      "condition": "GOOD"
+     },
+     "approachLights": null,
+     "reil": true,
+     "vgsi": {
+      "code": "P4L",
+      "angleDeg": {
+       "method": "published",
+       "value": 3,
+       "source": {
+        "dataset": "nasr",
+        "cycle": "2613",
+        "file": "APT_RWY_END.csv",
+        "record": "ARPT_ID=FAR,RWY_ID=09/27,RWY_END_ID=09",
+        "field": "VISUAL_GLIDE_PATH_ANGLE",
+        "raw": "3"
+       },
+       "corroboration": []
+      },
+      "tchFt": {
+       "method": "published",
+       "value": 42,
+       "source": {
+        "dataset": "nasr",
+        "cycle": "2613",
+        "file": "APT_RWY_END.csv",
+        "record": "ARPT_ID=FAR,RWY_ID=09/27,RWY_END_ID=09",
+        "field": "THR_CROSSING_HGT",
+        "raw": "42"
+       },
+       "corroboration": []
+      }
+     }
+    },
+    {
+     "key": "runway:KFAR/27",
+     "ident": "27",
+     "landingThreshold": {
+      "method": "published",
+      "value": {
+       "latDeg": 46.926994444,
+       "lonDeg": -96.802105556
+      },
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188591",
+       "field": "landing threshold (cols 33-51)",
+       "raw": "N46553718W096480758"
+      },
+      "corroboration": [
+       {
+        "value": {
+         "latDeg": 46.926995694,
+         "lonDeg": -96.8021065
+        },
+        "source": {
+         "dataset": "nasr",
+         "cycle": "2613",
+         "file": "APT_RWY_END.csv",
+         "record": "ARPT_ID=FAR,RWY_ID=09/27,RWY_END_ID=27",
+         "field": "RWY_END_LAT_DEG RWY_END_LAT_MIN RWY_END_LAT_SEC RWY_END_LAT_HEMIS RWY_END_LONG_DEG RWY_END_LONG_MIN RWY_END_LONG_SEC RWY_END_LONG_HEMIS",
+         "raw": "46 55 37.1845 N 96 48 7.5834 W"
+        }
+       }
+      ]
+     },
+     "pavementEnd": {
+      "method": "published",
+      "value": {
+       "latDeg": 46.926995694,
+       "lonDeg": -96.8021065
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "APT_RWY_END.csv",
+       "record": "ARPT_ID=FAR,RWY_ID=09/27,RWY_END_ID=27",
+       "field": "RWY_END_LAT_DEG RWY_END_LAT_MIN RWY_END_LAT_SEC RWY_END_LAT_HEMIS RWY_END_LONG_DEG RWY_END_LONG_MIN RWY_END_LONG_SEC RWY_END_LONG_HEMIS",
+       "raw": "46 55 37.1845 N 96 48 7.5834 W"
+      },
+      "corroboration": []
+     },
+     "thresholdElevationFtMsl": {
+      "method": "published",
+      "value": 899,
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188591",
+       "field": "landing threshold elevation (cols 67-71)",
+       "raw": "00899"
+      },
+      "corroboration": [
+       {
+        "value": 898.6,
+        "source": {
+         "dataset": "nasr",
+         "cycle": "2613",
+         "file": "APT_RWY_END.csv",
+         "record": "ARPT_ID=FAR,RWY_ID=09/27,RWY_END_ID=27",
+         "field": "RWY_END_ELEV",
+         "raw": "898.6"
+        }
+       }
+      ]
+     },
+     "displacedThresholdFt": {
+      "method": "published",
+      "value": 0,
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188591",
+       "field": "displaced threshold distance (cols 72-75)",
+       "raw": "0000"
+      },
+      "corroboration": []
+     },
+     "touchdownZoneElevationFtMsl": {
+      "method": "published",
+      "value": 899.5,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "APT_RWY_END.csv",
+       "record": "ARPT_ID=FAR,RWY_ID=09/27,RWY_END_ID=27",
+       "field": "TDZ_ELEV",
+       "raw": "899.5"
+      },
+      "corroboration": []
+     },
+     "magneticBearing": {
+      "method": "published",
+      "value": 266,
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188591",
+       "field": "runway magnetic bearing (cols 28-31)",
+       "raw": "2660"
+      },
+      "corroboration": []
+     },
+     "electronicTch": {
+      "basis": "rnav",
+      "heightFt": {
+       "method": "published",
+       "value": 42,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188591",
+        "field": "threshold crossing height (cols 76-77)",
+        "raw": "42"
+       },
+       "corroboration": []
+      }
+     },
+     "markings": {
+      "type": "NPI",
+      "condition": "GOOD"
+     },
+     "approachLights": null,
+     "reil": true,
+     "vgsi": {
+      "code": "P4L",
+      "angleDeg": {
+       "method": "published",
+       "value": 3,
+       "source": {
+        "dataset": "nasr",
+        "cycle": "2613",
+        "file": "APT_RWY_END.csv",
+        "record": "ARPT_ID=FAR,RWY_ID=09/27,RWY_END_ID=27",
+        "field": "VISUAL_GLIDE_PATH_ANGLE",
+        "raw": "3"
+       },
+       "corroboration": []
+      },
+      "tchFt": {
+       "method": "published",
+       "value": 42,
+       "source": {
+        "dataset": "nasr",
+        "cycle": "2613",
+        "file": "APT_RWY_END.csv",
+        "record": "ARPT_ID=FAR,RWY_ID=09/27,RWY_END_ID=27",
+        "field": "THR_CROSSING_HGT",
+        "raw": "42"
+       },
+       "corroboration": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "13/31",
+   "lengthFt": {
+    "method": "published",
+    "value": 3801,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188589",
+     "field": "runway length (cols 23-27)",
+     "raw": "03801"
+    },
+    "corroboration": [
+     {
+      "value": 3801,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "APT_RWY.csv",
+       "record": "ARPT_ID=FAR,RWY_ID=13/31",
+       "field": "RWY_LEN",
+       "raw": "3801"
+      }
+     }
+    ]
+   },
+   "widthFt": {
+    "method": "published",
+    "value": 75,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188589",
+     "field": "runway width (cols 78-80)",
+     "raw": "075"
+    },
+    "corroboration": [
+     {
+      "value": 75,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "APT_RWY.csv",
+       "record": "ARPT_ID=FAR,RWY_ID=13/31",
+       "field": "RWY_WIDTH",
+       "raw": "75"
+      }
+     }
+    ]
+   },
+   "surface": "CONC",
+   "treatment": "GRVD",
+   "edgeLights": "MED",
+   "ends": [
+    {
+     "key": "runway:KFAR/13",
+     "ident": "13",
+     "landingThreshold": {
+      "method": "published",
+      "value": {
+       "latDeg": 46.914125,
+       "lonDeg": -96.821488889
+      },
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188589",
+       "field": "landing threshold (cols 33-51)",
+       "raw": "N46545085W096491736"
+      },
+      "corroboration": [
+       {
+        "value": {
+         "latDeg": 46.914124889,
+         "lonDeg": -96.821488528
+        },
+        "source": {
+         "dataset": "nasr",
+         "cycle": "2613",
+         "file": "APT_RWY_END.csv",
+         "record": "ARPT_ID=FAR,RWY_ID=13/31,RWY_END_ID=13",
+         "field": "RWY_END_LAT_DEG RWY_END_LAT_MIN RWY_END_LAT_SEC RWY_END_LAT_HEMIS RWY_END_LONG_DEG RWY_END_LONG_MIN RWY_END_LONG_SEC RWY_END_LONG_HEMIS",
+         "raw": "46 54 50.8496 N 96 49 17.3587 W"
+        }
+       }
+      ]
+     },
+     "pavementEnd": {
+      "method": "published",
+      "value": {
+       "latDeg": 46.914124889,
+       "lonDeg": -96.821488528
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "APT_RWY_END.csv",
+       "record": "ARPT_ID=FAR,RWY_ID=13/31,RWY_END_ID=13",
+       "field": "RWY_END_LAT_DEG RWY_END_LAT_MIN RWY_END_LAT_SEC RWY_END_LAT_HEMIS RWY_END_LONG_DEG RWY_END_LONG_MIN RWY_END_LONG_SEC RWY_END_LONG_HEMIS",
+       "raw": "46 54 50.8496 N 96 49 17.3587 W"
+      },
+      "corroboration": []
+     },
+     "thresholdElevationFtMsl": {
+      "method": "published",
+      "value": 901,
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188589",
+       "field": "landing threshold elevation (cols 67-71)",
+       "raw": "00901"
+      },
+      "corroboration": [
+       {
+        "value": 901.3,
+        "source": {
+         "dataset": "nasr",
+         "cycle": "2613",
+         "file": "APT_RWY_END.csv",
+         "record": "ARPT_ID=FAR,RWY_ID=13/31,RWY_END_ID=13",
+         "field": "RWY_END_ELEV",
+         "raw": "901.3"
+        }
+       }
+      ]
+     },
+     "displacedThresholdFt": {
+      "method": "published",
+      "value": 0,
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188589",
+       "field": "displaced threshold distance (cols 72-75)",
+       "raw": "0000"
+      },
+      "corroboration": []
+     },
+     "touchdownZoneElevationFtMsl": {
+      "method": "published",
+      "value": 901.3,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "APT_RWY_END.csv",
+       "record": "ARPT_ID=FAR,RWY_ID=13/31,RWY_END_ID=13",
+       "field": "TDZ_ELEV",
+       "raw": "901.3"
+      },
+      "corroboration": []
+     },
+     "magneticBearing": {
+      "method": "published",
+      "value": 133,
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188589",
+       "field": "runway magnetic bearing (cols 28-31)",
+       "raw": "1330"
+      },
+      "corroboration": []
+     },
+     "electronicTch": {
+      "basis": "default",
+      "heightFt": {
+       "method": "published",
+       "value": 50,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188589",
+        "field": "threshold crossing height (cols 76-77)",
+        "raw": "50"
+       },
+       "corroboration": []
+      }
+     },
+     "markings": {
+      "type": "BSC",
+      "condition": "GOOD"
+     },
+     "approachLights": null,
+     "reil": false,
+     "vgsi": {
+      "code": "P2R",
+      "angleDeg": {
+       "method": "published",
+       "value": 3,
+       "source": {
+        "dataset": "nasr",
+        "cycle": "2613",
+        "file": "APT_RWY_END.csv",
+        "record": "ARPT_ID=FAR,RWY_ID=13/31,RWY_END_ID=13",
+        "field": "VISUAL_GLIDE_PATH_ANGLE",
+        "raw": "3"
+       },
+       "corroboration": []
+      },
+      "tchFt": {
+       "method": "published",
+       "value": 61,
+       "source": {
+        "dataset": "nasr",
+        "cycle": "2613",
+        "file": "APT_RWY_END.csv",
+        "record": "ARPT_ID=FAR,RWY_ID=13/31,RWY_END_ID=13",
+        "field": "THR_CROSSING_HGT",
+        "raw": "61"
+       },
+       "corroboration": []
+      }
+     }
+    },
+    {
+     "key": "runway:KFAR/31",
+     "ident": "31",
+     "landingThreshold": {
+      "method": "published",
+      "value": {
+       "latDeg": 46.906463889,
+       "lonDeg": -96.811177778
+      },
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188592",
+       "field": "landing threshold (cols 33-51)",
+       "raw": "N46542327W096484024"
+      },
+      "corroboration": [
+       {
+        "value": {
+         "latDeg": 46.906463556,
+         "lonDeg": -96.811178972
+        },
+        "source": {
+         "dataset": "nasr",
+         "cycle": "2613",
+         "file": "APT_RWY_END.csv",
+         "record": "ARPT_ID=FAR,RWY_ID=13/31,RWY_END_ID=31",
+         "field": "RWY_END_LAT_DEG RWY_END_LAT_MIN RWY_END_LAT_SEC RWY_END_LAT_HEMIS RWY_END_LONG_DEG RWY_END_LONG_MIN RWY_END_LONG_SEC RWY_END_LONG_HEMIS",
+         "raw": "46 54 23.2688 N 96 48 40.2443 W"
+        }
+       }
+      ]
+     },
+     "pavementEnd": {
+      "method": "published",
+      "value": {
+       "latDeg": 46.906463556,
+       "lonDeg": -96.811178972
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "APT_RWY_END.csv",
+       "record": "ARPT_ID=FAR,RWY_ID=13/31,RWY_END_ID=31",
+       "field": "RWY_END_LAT_DEG RWY_END_LAT_MIN RWY_END_LAT_SEC RWY_END_LAT_HEMIS RWY_END_LONG_DEG RWY_END_LONG_MIN RWY_END_LONG_SEC RWY_END_LONG_HEMIS",
+       "raw": "46 54 23.2688 N 96 48 40.2443 W"
+      },
+      "corroboration": []
+     },
+     "thresholdElevationFtMsl": {
+      "method": "published",
+      "value": 899,
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188592",
+       "field": "landing threshold elevation (cols 67-71)",
+       "raw": "00899"
+      },
+      "corroboration": [
+       {
+        "value": 898.5,
+        "source": {
+         "dataset": "nasr",
+         "cycle": "2613",
+         "file": "APT_RWY_END.csv",
+         "record": "ARPT_ID=FAR,RWY_ID=13/31,RWY_END_ID=31",
+         "field": "RWY_END_ELEV",
+         "raw": "898.5"
+        }
+       }
+      ]
+     },
+     "displacedThresholdFt": {
+      "method": "published",
+      "value": 0,
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188592",
+       "field": "displaced threshold distance (cols 72-75)",
+       "raw": "0000"
+      },
+      "corroboration": []
+     },
+     "touchdownZoneElevationFtMsl": {
+      "method": "published",
+      "value": 899.5,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "APT_RWY_END.csv",
+       "record": "ARPT_ID=FAR,RWY_ID=13/31,RWY_END_ID=31",
+       "field": "TDZ_ELEV",
+       "raw": "899.5"
+      },
+      "corroboration": []
+     },
+     "magneticBearing": {
+      "method": "published",
+      "value": 313,
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188592",
+       "field": "runway magnetic bearing (cols 28-31)",
+       "raw": "3130"
+      },
+      "corroboration": []
+     },
+     "electronicTch": {
+      "basis": "default",
+      "heightFt": {
+       "method": "published",
+       "value": 50,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188592",
+        "field": "threshold crossing height (cols 76-77)",
+        "raw": "50"
+       },
+       "corroboration": []
+      }
+     },
+     "markings": {
+      "type": "BSC",
+      "condition": "GOOD"
+     },
+     "approachLights": null,
+     "reil": false,
+     "vgsi": {
+      "code": "P2L",
+      "angleDeg": {
+       "method": "published",
+       "value": 3,
+       "source": {
+        "dataset": "nasr",
+        "cycle": "2613",
+        "file": "APT_RWY_END.csv",
+        "record": "ARPT_ID=FAR,RWY_ID=13/31,RWY_END_ID=31",
+        "field": "VISUAL_GLIDE_PATH_ANGLE",
+        "raw": "3"
+       },
+       "corroboration": []
+      },
+      "tchFt": {
+       "method": "published",
+       "value": 37,
+       "source": {
+        "dataset": "nasr",
+        "cycle": "2613",
+        "file": "APT_RWY_END.csv",
+        "record": "ARPT_ID=FAR,RWY_ID=13/31,RWY_END_ID=31",
+        "field": "THR_CROSSING_HGT",
+        "raw": "37"
+       },
+       "corroboration": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "18/36",
+   "lengthFt": {
+    "method": "published",
+    "value": 9001,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188590",
+     "field": "runway length (cols 23-27)",
+     "raw": "09001"
+    },
+    "corroboration": [
+     {
+      "value": 9001,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "APT_RWY.csv",
+       "record": "ARPT_ID=FAR,RWY_ID=18/36",
+       "field": "RWY_LEN",
+       "raw": "9001"
+      }
+     }
+    ]
+   },
+   "widthFt": {
+    "method": "published",
+    "value": 150,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188590",
+     "field": "runway width (cols 78-80)",
+     "raw": "150"
+    },
+    "corroboration": [
+     {
+      "value": 150,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "APT_RWY.csv",
+       "record": "ARPT_ID=FAR,RWY_ID=18/36",
+       "field": "RWY_WIDTH",
+       "raw": "150"
+      }
+     }
+    ]
+   },
+   "surface": "CONC",
+   "treatment": "GRVD",
+   "edgeLights": "HIGH",
+   "ends": [
+    {
+     "key": "runway:KFAR/18",
+     "ident": "18",
+     "landingThreshold": {
+      "method": "published",
+      "value": {
+       "latDeg": 46.932866667,
+       "lonDeg": -96.816108333
+      },
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188590",
+       "field": "landing threshold (cols 33-51)",
+       "raw": "N46555832W096485799"
+      },
+      "corroboration": [
+       {
+        "value": {
+         "latDeg": 46.932867806,
+         "lonDeg": -96.816107028
+        },
+        "source": {
+         "dataset": "nasr",
+         "cycle": "2613",
+         "file": "APT_RWY_END.csv",
+         "record": "ARPT_ID=FAR,RWY_ID=18/36,RWY_END_ID=18",
+         "field": "RWY_END_LAT_DEG RWY_END_LAT_MIN RWY_END_LAT_SEC RWY_END_LAT_HEMIS RWY_END_LONG_DEG RWY_END_LONG_MIN RWY_END_LONG_SEC RWY_END_LONG_HEMIS",
+         "raw": "46 55 58.3241 N 96 48 57.9853 W"
+        }
+       }
+      ]
+     },
+     "pavementEnd": {
+      "method": "published",
+      "value": {
+       "latDeg": 46.932867806,
+       "lonDeg": -96.816107028
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "APT_RWY_END.csv",
+       "record": "ARPT_ID=FAR,RWY_ID=18/36,RWY_END_ID=18",
+       "field": "RWY_END_LAT_DEG RWY_END_LAT_MIN RWY_END_LAT_SEC RWY_END_LAT_HEMIS RWY_END_LONG_DEG RWY_END_LONG_MIN RWY_END_LONG_SEC RWY_END_LONG_HEMIS",
+       "raw": "46 55 58.3241 N 96 48 57.9853 W"
+      },
+      "corroboration": []
+     },
+     "thresholdElevationFtMsl": {
+      "method": "published",
+      "value": 900,
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188590",
+       "field": "landing threshold elevation (cols 67-71)",
+       "raw": "00900"
+      },
+      "corroboration": [
+       {
+        "value": 899.8,
+        "source": {
+         "dataset": "nasr",
+         "cycle": "2613",
+         "file": "APT_RWY_END.csv",
+         "record": "ARPT_ID=FAR,RWY_ID=18/36,RWY_END_ID=18",
+         "field": "RWY_END_ELEV",
+         "raw": "899.8"
+        }
+       }
+      ]
+     },
+     "displacedThresholdFt": {
+      "method": "published",
+      "value": 0,
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188590",
+       "field": "displaced threshold distance (cols 72-75)",
+       "raw": "0000"
+      },
+      "corroboration": []
+     },
+     "touchdownZoneElevationFtMsl": {
+      "method": "published",
+      "value": 900,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "APT_RWY_END.csv",
+       "record": "ARPT_ID=FAR,RWY_ID=18/36,RWY_END_ID=18",
+       "field": "TDZ_ELEV",
+       "raw": "900"
+      },
+      "corroboration": []
+     },
+     "magneticBearing": {
+      "method": "published",
+      "value": 176,
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188590",
+       "field": "runway magnetic bearing (cols 28-31)",
+       "raw": "1760"
+      },
+      "corroboration": []
+     },
+     "electronicTch": {
+      "basis": "ils",
+      "heightFt": {
+       "method": "published",
+       "value": 51,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188590",
+        "field": "threshold crossing height (cols 76-77)",
+        "raw": "51"
+       },
+       "corroboration": []
+      }
+     },
+     "markings": {
+      "type": "PIR",
+      "condition": "GOOD"
+     },
+     "approachLights": "MALSR",
+     "reil": false,
+     "vgsi": {
+      "code": "P4L",
+      "angleDeg": {
+       "method": "published",
+       "value": 3,
+       "source": {
+        "dataset": "nasr",
+        "cycle": "2613",
+        "file": "APT_RWY_END.csv",
+        "record": "ARPT_ID=FAR,RWY_ID=18/36,RWY_END_ID=18",
+        "field": "VISUAL_GLIDE_PATH_ANGLE",
+        "raw": "3"
+       },
+       "corroboration": []
+      },
+      "tchFt": {
+       "method": "published",
+       "value": 68,
+       "source": {
+        "dataset": "nasr",
+        "cycle": "2613",
+        "file": "APT_RWY_END.csv",
+        "record": "ARPT_ID=FAR,RWY_ID=18/36,RWY_END_ID=18",
+        "field": "THR_CROSSING_HGT",
+        "raw": "68"
+       },
+       "corroboration": []
+      }
+     }
+    },
+    {
+     "key": "runway:KFAR/36",
+     "ident": "36",
+     "landingThreshold": {
+      "method": "published",
+      "value": {
+       "latDeg": 46.908191667,
+       "lonDeg": -96.816402778
+      },
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188593",
+       "field": "landing threshold (cols 33-51)",
+       "raw": "N46542949W096485905"
+      },
+      "corroboration": [
+       {
+        "value": {
+         "latDeg": 46.908191972,
+         "lonDeg": -96.81640225
+        },
+        "source": {
+         "dataset": "nasr",
+         "cycle": "2613",
+         "file": "APT_RWY_END.csv",
+         "record": "ARPT_ID=FAR,RWY_ID=18/36,RWY_END_ID=36",
+         "field": "RWY_END_LAT_DEG RWY_END_LAT_MIN RWY_END_LAT_SEC RWY_END_LAT_HEMIS RWY_END_LONG_DEG RWY_END_LONG_MIN RWY_END_LONG_SEC RWY_END_LONG_HEMIS",
+         "raw": "46 54 29.4911 N 96 48 59.0481 W"
+        }
+       }
+      ]
+     },
+     "pavementEnd": {
+      "method": "published",
+      "value": {
+       "latDeg": 46.908191972,
+       "lonDeg": -96.81640225
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "APT_RWY_END.csv",
+       "record": "ARPT_ID=FAR,RWY_ID=18/36,RWY_END_ID=36",
+       "field": "RWY_END_LAT_DEG RWY_END_LAT_MIN RWY_END_LAT_SEC RWY_END_LAT_HEMIS RWY_END_LONG_DEG RWY_END_LONG_MIN RWY_END_LONG_SEC RWY_END_LONG_HEMIS",
+       "raw": "46 54 29.4911 N 96 48 59.0481 W"
+      },
+      "corroboration": []
+     },
+     "thresholdElevationFtMsl": {
+      "method": "published",
+      "value": 899,
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188593",
+       "field": "landing threshold elevation (cols 67-71)",
+       "raw": "00899"
+      },
+      "corroboration": [
+       {
+        "value": 899.3,
+        "source": {
+         "dataset": "nasr",
+         "cycle": "2613",
+         "file": "APT_RWY_END.csv",
+         "record": "ARPT_ID=FAR,RWY_ID=18/36,RWY_END_ID=36",
+         "field": "RWY_END_ELEV",
+         "raw": "899.3"
+        }
+       }
+      ]
+     },
+     "displacedThresholdFt": {
+      "method": "published",
+      "value": 0,
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188593",
+       "field": "displaced threshold distance (cols 72-75)",
+       "raw": "0000"
+      },
+      "corroboration": []
+     },
+     "touchdownZoneElevationFtMsl": {
+      "method": "published",
+      "value": 899.4,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "APT_RWY_END.csv",
+       "record": "ARPT_ID=FAR,RWY_ID=18/36,RWY_END_ID=36",
+       "field": "TDZ_ELEV",
+       "raw": "899.4"
+      },
+      "corroboration": []
+     },
+     "magneticBearing": {
+      "method": "published",
+      "value": 356,
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 188593",
+       "field": "runway magnetic bearing (cols 28-31)",
+       "raw": "3560"
+      },
+      "corroboration": []
+     },
+     "electronicTch": {
+      "basis": "ils",
+      "heightFt": {
+       "method": "published",
+       "value": 55,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188593",
+        "field": "threshold crossing height (cols 76-77)",
+        "raw": "55"
+       },
+       "corroboration": []
+      }
+     },
+     "markings": {
+      "type": "PIR",
+      "condition": "GOOD"
+     },
+     "approachLights": "MALSR",
+     "reil": false,
+     "vgsi": {
+      "code": "P4R",
+      "angleDeg": {
+       "method": "published",
+       "value": 3,
+       "source": {
+        "dataset": "nasr",
+        "cycle": "2613",
+        "file": "APT_RWY_END.csv",
+        "record": "ARPT_ID=FAR,RWY_ID=18/36,RWY_END_ID=36",
+        "field": "VISUAL_GLIDE_PATH_ANGLE",
+        "raw": "3"
+       },
+       "corroboration": []
+      },
+      "tchFt": {
+       "method": "published",
+       "value": 71,
+       "source": {
+        "dataset": "nasr",
+        "cycle": "2613",
+        "file": "APT_RWY_END.csv",
+        "record": "ARPT_ID=FAR,RWY_ID=18/36,RWY_END_ID=36",
+        "field": "THR_CROSSING_HGT",
+        "raw": "71"
+       },
+       "corroboration": []
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "localizers": [
+  {
+   "key": "localizer:KFAR/IAAM",
+   "ident": "IAAM",
+   "runwayEnd": "runway:KFAR/18",
+   "systemType": "LS",
+   "category": "I",
+   "frequencyKhz": {
+    "method": "published",
+    "value": 108900,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "ILS_BASE.csv",
+     "record": "ARPT_ID=FAR,RWY_END_ID=18,ILS_LOC_ID=AAM",
+     "field": "LOC_FREQ",
+     "raw": "108.9"
+    },
+    "corroboration": []
+   },
+   "courseMag": {
+    "method": "published",
+    "value": 176.47,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "ILS_BASE.csv",
+     "record": "ARPT_ID=FAR,RWY_END_ID=18,ILS_LOC_ID=AAM",
+     "field": "APCH_BEAR",
+     "raw": "176.47"
+    },
+    "corroboration": []
+   },
+   "courseTrue": {
+    "method": "published",
+    "value": 180.47,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "ILS_BASE.csv",
+     "record": "ARPT_ID=FAR,RWY_END_ID=18,ILS_LOC_ID=AAM",
+     "field": "APCH_BEAR MAG_VAR MAG_VAR_HEMIS",
+     "raw": "176.47 4 E"
+    },
+    "corroboration": []
+   },
+   "stationDeclination": {
+    "method": "published",
+    "value": 4,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "ILS_BASE.csv",
+     "record": "ARPT_ID=FAR,RWY_END_ID=18,ILS_LOC_ID=AAM",
+     "field": "MAG_VAR MAG_VAR_HEMIS",
+     "raw": "4 E"
+    },
+    "corroboration": []
+   },
+   "courseWidthDeg": {
+    "method": "derived",
+    "value": 4.001077688,
+    "rule": "full angle = 2 x atan(350 ft / distance from localizer antenna to threshold), limited to 3-6 degrees",
+    "inputs": [
+     "localizer:KFAR/IAAM.position",
+     "runway:KFAR/18.landingThreshold"
+    ]
+   },
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.905395139,
+     "lonDeg": -96.816436778
+    },
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "ILS_BASE.csv",
+     "record": "ARPT_ID=FAR,RWY_END_ID=18,ILS_LOC_ID=AAM",
+     "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+     "raw": "46 54 19.4225 N 96 48 59.1724 W"
+    },
+    "corroboration": []
+   },
+   "elevationFtMsl": {
+    "method": "published",
+    "value": 898.9,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "ILS_BASE.csv",
+     "record": "ARPT_ID=FAR,RWY_END_ID=18,ILS_LOC_ID=AAM",
+     "field": "SITE_ELEVATION",
+     "raw": "898.9"
+    },
+    "corroboration": []
+   },
+   "status": "OPERATIONAL IFR",
+   "backCourseStatus": null,
+   "glideslope": {
+    "angleDeg": {
+     "method": "published",
+     "value": 3,
+     "source": {
+      "dataset": "nasr",
+      "cycle": "2613",
+      "file": "ILS_GS.csv",
+      "record": "ARPT_ID=FAR,RWY_END_ID=18,ILS_LOC_ID=AAM",
+      "field": "G_S_ANGLE",
+      "raw": "3"
+     },
+     "corroboration": []
+    },
+    "position": {
+     "method": "published",
+     "value": {
+      "latDeg": 46.930119389,
+      "lonDeg": -96.814739972
+     },
+     "source": {
+      "dataset": "nasr",
+      "cycle": "2613",
+      "file": "ILS_GS.csv",
+      "record": "ARPT_ID=FAR,RWY_END_ID=18,ILS_LOC_ID=AAM",
+      "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+      "raw": "46 55 48.4298 N 96 48 53.0639 W"
+     },
+     "corroboration": []
+    },
+    "elevationFtMsl": {
+     "method": "published",
+     "value": 897.3,
+     "source": {
+      "dataset": "nasr",
+      "cycle": "2613",
+      "file": "ILS_GS.csv",
+      "record": "ARPT_ID=FAR,RWY_END_ID=18,ILS_LOC_ID=AAM",
+      "field": "SITE_ELEVATION",
+      "raw": "897.3"
+     },
+     "corroboration": []
+    },
+    "thresholdCrossingHeightFt": {
+     "method": "published",
+     "value": 51,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188590",
+      "field": "threshold crossing height (cols 76-77)",
+      "raw": "51"
+     },
+     "corroboration": []
+    },
+    "frequencyKhz": {
+     "method": "published",
+     "value": 329300,
+     "source": {
+      "dataset": "nasr",
+      "cycle": "2613",
+      "file": "ILS_GS.csv",
+      "record": "ARPT_ID=FAR,RWY_END_ID=18,ILS_LOC_ID=AAM",
+      "field": "G_S_FREQ",
+      "raw": "329.3"
+     },
+     "corroboration": []
+    },
+    "status": "OPERATIONAL IFR"
+   },
+   "dme": null,
+   "markers": [
+    {
+     "type": "OM",
+     "name": "KENIE",
+     "position": {
+      "method": "published",
+      "value": {
+       "latDeg": 47.009168889,
+       "lonDeg": -96.815171639
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "ILS_MKR.csv",
+       "record": "ARPT_ID=FAR,RWY_END_ID=18,ILS_LOC_ID=AAM,ILS_COMP_TYPE_CODE=OM",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 0 33.008 N 96 48 54.6179 W"
+      },
+      "corroboration": []
+     },
+     "elevationFtMsl": {
+      "method": "published",
+      "value": 889.8,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "ILS_MKR.csv",
+       "record": "ARPT_ID=FAR,RWY_END_ID=18,ILS_LOC_ID=AAM,ILS_COMP_TYPE_CODE=OM",
+       "field": "SITE_ELEVATION",
+       "raw": "889.8"
+      },
+      "corroboration": []
+     },
+     "status": "OPERATIONAL IFR"
+    }
+   ],
+   "remarks": [
+    "ILS CLASSIFICATION IE.",
+    "3RD PARTY SURVEY.  17 JUL 2010."
+   ]
+  },
+  {
+   "key": "localizer:KFAR/IFAR",
+   "ident": "IFAR",
+   "runwayEnd": "runway:KFAR/36",
+   "systemType": "LD",
+   "category": "I",
+   "frequencyKhz": {
+    "method": "published",
+    "value": 110300,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188594",
+     "field": "localizer frequency (cols 23-27)",
+     "raw": "11030"
+    },
+    "corroboration": [
+     {
+      "value": 110300,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "ILS_BASE.csv",
+       "record": "ARPT_ID=FAR,RWY_END_ID=36,ILS_LOC_ID=FAR",
+       "field": "LOC_FREQ",
+       "raw": "110.3"
+      }
+     },
+     {
+      "value": 110300,
+      "source": {
+       "dataset": "cifp",
+       "cycle": "2613",
+       "file": "FAACIFP18",
+       "record": "line 26275",
+       "field": "VOR frequency (cols 23-27)",
+       "raw": "11030"
+      }
+     }
+    ]
+   },
+   "courseMag": {
+    "method": "published",
+    "value": 356.5,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188594",
+     "field": "localizer bearing (cols 52-55)",
+     "raw": "3565"
+    },
+    "corroboration": [
+     {
+      "value": 356.47,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "ILS_BASE.csv",
+       "record": "ARPT_ID=FAR,RWY_END_ID=36,ILS_LOC_ID=FAR",
+       "field": "APCH_BEAR",
+       "raw": "356.47"
+      }
+     }
+    ]
+   },
+   "courseTrue": {
+    "method": "published",
+    "value": 0.47,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "ILS_BASE.csv",
+     "record": "ARPT_ID=FAR,RWY_END_ID=36,ILS_LOC_ID=FAR",
+     "field": "APCH_BEAR MAG_VAR MAG_VAR_HEMIS",
+     "raw": "356.47 4 E"
+    },
+    "corroboration": []
+   },
+   "stationDeclination": {
+    "method": "published",
+    "value": 4,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188594",
+     "field": "station declination (cols 91-95)",
+     "raw": "E0040"
+    },
+    "corroboration": [
+     {
+      "value": 4,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "ILS_BASE.csv",
+       "record": "ARPT_ID=FAR,RWY_END_ID=36,ILS_LOC_ID=FAR",
+       "field": "MAG_VAR MAG_VAR_HEMIS",
+       "raw": "4 E"
+      }
+     }
+    ]
+   },
+   "courseWidthDeg": {
+    "method": "published",
+    "value": 3.84,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188594",
+     "field": "localizer width (cols 84-87)",
+     "raw": "0384"
+    },
+    "corroboration": []
+   },
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.936841667,
+     "lonDeg": -96.816058333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188594",
+     "field": "localizer position (cols 33-51)",
+     "raw": "N46561263W096485781"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.93684075,
+       "lonDeg": -96.816058889
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "ILS_BASE.csv",
+       "record": "ARPT_ID=FAR,RWY_END_ID=36,ILS_LOC_ID=FAR",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 56 12.6267 N 96 48 57.812 W"
+      }
+     }
+    ]
+   },
+   "elevationFtMsl": {
+    "method": "published",
+    "value": 896.3,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "ILS_BASE.csv",
+     "record": "ARPT_ID=FAR,RWY_END_ID=36,ILS_LOC_ID=FAR",
+     "field": "SITE_ELEVATION",
+     "raw": "896.3"
+    },
+    "corroboration": []
+   },
+   "status": "OPERATIONAL IFR",
+   "backCourseStatus": null,
+   "glideslope": {
+    "angleDeg": {
+     "method": "published",
+     "value": 3,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188594",
+      "field": "glide slope angle (cols 88-90)",
+      "raw": "300"
+     },
+     "corroboration": [
+      {
+       "value": 3,
+       "source": {
+        "dataset": "nasr",
+        "cycle": "2613",
+        "file": "ILS_GS.csv",
+        "record": "ARPT_ID=FAR,RWY_END_ID=36,ILS_LOC_ID=FAR",
+        "field": "G_S_ANGLE",
+        "raw": "3"
+       }
+      }
+     ]
+    },
+    "position": {
+     "method": "published",
+     "value": {
+      "latDeg": 46.911061111,
+      "lonDeg": -96.814727778
+     },
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188594",
+      "field": "glide slope position (cols 56-74)",
+      "raw": "N46543982W096485302"
+     },
+     "corroboration": [
+      {
+       "value": {
+        "latDeg": 46.911060472,
+        "lonDeg": -96.814727972
+       },
+       "source": {
+        "dataset": "nasr",
+        "cycle": "2613",
+        "file": "ILS_GS.csv",
+        "record": "ARPT_ID=FAR,RWY_END_ID=36,ILS_LOC_ID=FAR",
+        "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+        "raw": "46 54 39.8177 N 96 48 53.0207 W"
+       }
+      }
+     ]
+    },
+    "elevationFtMsl": {
+     "method": "published",
+     "value": 897,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188594",
+      "field": "glide slope elevation (cols 98-102)",
+      "raw": "00897"
+     },
+     "corroboration": [
+      {
+       "value": 897,
+       "source": {
+        "dataset": "nasr",
+        "cycle": "2613",
+        "file": "ILS_GS.csv",
+        "record": "ARPT_ID=FAR,RWY_END_ID=36,ILS_LOC_ID=FAR",
+        "field": "SITE_ELEVATION",
+        "raw": "897"
+       }
+      }
+     ]
+    },
+    "thresholdCrossingHeightFt": {
+     "method": "published",
+     "value": 55,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188594",
+      "field": "glide slope height at landing threshold (cols 96-97)",
+      "raw": "55"
+     },
+     "corroboration": [
+      {
+       "value": 55,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188593",
+        "field": "threshold crossing height (cols 76-77)",
+        "raw": "55"
+       }
+      }
+     ]
+    },
+    "frequencyKhz": {
+     "method": "published",
+     "value": 335000,
+     "source": {
+      "dataset": "nasr",
+      "cycle": "2613",
+      "file": "ILS_GS.csv",
+      "record": "ARPT_ID=FAR,RWY_END_ID=36,ILS_LOC_ID=FAR",
+      "field": "G_S_FREQ",
+      "raw": "335"
+     },
+     "corroboration": []
+    },
+    "status": "OPERATIONAL IFR"
+   },
+   "dme": {
+    "channel": "40X",
+    "position": {
+     "method": "published",
+     "value": {
+      "latDeg": 46.937161111,
+      "lonDeg": -96.817136111
+     },
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 26275",
+      "field": "DME position (cols 56-74)",
+      "raw": "N46561378W096490169"
+     },
+     "corroboration": [
+      {
+       "value": {
+        "latDeg": 46.937161111,
+        "lonDeg": -96.817136111
+       },
+       "source": {
+        "dataset": "nasr",
+        "cycle": "2613",
+        "file": "ILS_DME.csv",
+        "record": "ARPT_ID=FAR,RWY_END_ID=36,ILS_LOC_ID=FAR",
+        "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+        "raw": "46 56 13.78 N 96 49 1.69 W"
+       }
+      }
+     ]
+    },
+    "elevationFtMsl": {
+     "method": "published",
+     "value": 900,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 26275",
+      "field": "DME elevation (cols 80-84)",
+      "raw": "00900"
+     },
+     "corroboration": [
+      {
+       "value": 900,
+       "source": {
+        "dataset": "nasr",
+        "cycle": "2613",
+        "file": "ILS_DME.csv",
+        "record": "ARPT_ID=FAR,RWY_END_ID=36,ILS_LOC_ID=FAR",
+        "field": "SITE_ELEVATION",
+        "raw": "900"
+       }
+      }
+     ]
+    },
+    "status": "OPERATIONAL IFR"
+   },
+   "markers": [],
+   "remarks": [
+    "ILS CLASSIFICATION CODE IE."
+   ]
+  }
+ ],
+ "approaches": [
+  {
+   "ident": "I18",
+   "chartName": "ILS OR LOC RWY 18",
+   "kind": "ILS",
+   "runwayEnd": "runway:KFAR/18",
+   "localizer": "localizer:KFAR/IAAM",
+   "provenance": {
+    "method": "transcribed",
+    "transcription": {
+     "chartName": "ILS OR LOC RWY 18",
+     "amendment": "0F",
+     "amendmentDate": "2026-09-03",
+     "transcribedFromCycle": "2613",
+     "transcribedBy": "Claude (AI), read by eye from the rendered FAA PDF",
+     "verified": false,
+     "unverifiedReason": "no person has checked it against the chart yet"
+    }
+   },
+   "availability": {
+    "status": "available"
+   },
+   "transitions": [
+    {
+     "ident": "GFK",
+     "legs": [
+      {
+       "path": "IF",
+       "fix": "vhf:K3/GFK",
+       "roles": [],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": null,
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": null
+      },
+      {
+       "path": "CF",
+       "fix": "waypoint:K3/KENIE",
+       "roles": [],
+       "navaidFix": null,
+       "courseMag": 156,
+       "distanceNmi": 58.7,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 4000,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": null
+      },
+      {
+       "path": "HF",
+       "fix": "waypoint:K3/KENIE",
+       "roles": [],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 2500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": {
+        "inboundCourseMag": 176,
+        "turn": "R",
+        "legMinutes": 1,
+        "legNmi": null
+       },
+       "procedureTurn": null,
+       "source": null
+      }
+     ]
+    },
+    {
+     "ident": "FAR",
+     "legs": [
+      {
+       "path": "IF",
+       "fix": "vhf:K3/FAR",
+       "roles": [],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": null,
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": null
+      },
+      {
+       "path": "CF",
+       "fix": "waypoint:K3/KENIE",
+       "roles": [],
+       "navaidFix": {
+        "navaid": "vhf:K3/FAR",
+        "bearingMag": null,
+        "distanceNmi": 15.4
+       },
+       "courseMag": 357,
+       "distanceNmi": 15.4,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 2500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": null
+      },
+      {
+       "path": "HF",
+       "fix": "waypoint:K3/KENIE",
+       "roles": [],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 2500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": {
+        "inboundCourseMag": 176,
+        "turn": "R",
+        "legMinutes": 1,
+        "legNmi": null
+       },
+       "procedureTurn": null,
+       "source": null
+      }
+     ]
+    },
+    {
+     "ident": "KENIE",
+     "legs": [
+      {
+       "path": "IF",
+       "fix": "waypoint:K3/KENIE",
+       "roles": [
+        "IAF"
+       ],
+       "navaidFix": {
+        "navaid": "vhf:K3/FAR",
+        "bearingMag": null,
+        "distanceNmi": 15.4
+       },
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": null,
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": null
+      },
+      {
+       "path": "HF",
+       "fix": "waypoint:K3/KENIE",
+       "roles": [],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 2500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": {
+        "inboundCourseMag": 176,
+        "turn": "R",
+        "legMinutes": 1,
+        "legNmi": null
+       },
+       "procedureTurn": null,
+       "source": null
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "path": "CF",
+     "fix": "waypoint:K3/KENIE",
+     "roles": [
+      "FAF"
+     ],
+     "navaidFix": {
+      "navaid": "vhf:K3/FAR",
+      "bearingMag": null,
+      "distanceNmi": 15.4
+     },
+     "courseMag": 176,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 2500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": 2432
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": null
+    },
+    {
+     "path": "CF",
+     "fix": "runway:KFAR/18",
+     "roles": [
+      "MAP"
+     ],
+     "navaidFix": {
+      "navaid": "vhf:K3/FAR",
+      "bearingMag": null,
+      "distanceNmi": 10.9
+     },
+     "courseMag": 176,
+     "distanceNmi": 4.6,
+     "turn": null,
+     "altitude": null,
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": null
+    }
+   ],
+   "missed": [
+    {
+     "path": "DF",
+     "fix": "vhf:K3/FAR",
+     "roles": [],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 2500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": null
+    },
+    {
+     "path": "HM",
+     "fix": "vhf:K3/FAR",
+     "roles": [],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": null,
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": {
+      "inboundCourseMag": 0,
+      "turn": "R",
+      "legMinutes": null,
+      "legNmi": null
+     },
+     "procedureTurn": null,
+     "source": null
+    }
+   ]
+  },
+  {
+   "ident": "L18",
+   "chartName": "ILS OR LOC RWY 18",
+   "kind": "LOC",
+   "runwayEnd": "runway:KFAR/18",
+   "localizer": "localizer:KFAR/IAAM",
+   "provenance": {
+    "method": "transcribed",
+    "transcription": {
+     "chartName": "ILS OR LOC RWY 18",
+     "amendment": "0F",
+     "amendmentDate": "2026-09-03",
+     "transcribedFromCycle": "2613",
+     "transcribedBy": "Claude (AI), read by eye from the rendered FAA PDF",
+     "verified": false,
+     "unverifiedReason": "no person has checked it against the chart yet"
+    }
+   },
+   "availability": {
+    "status": "available"
+   },
+   "transitions": [
+    {
+     "ident": "GFK",
+     "legs": [
+      {
+       "path": "IF",
+       "fix": "vhf:K3/GFK",
+       "roles": [],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": null,
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": null
+      },
+      {
+       "path": "CF",
+       "fix": "waypoint:K3/KENIE",
+       "roles": [],
+       "navaidFix": null,
+       "courseMag": 156,
+       "distanceNmi": 58.7,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 4000,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": null
+      },
+      {
+       "path": "HF",
+       "fix": "waypoint:K3/KENIE",
+       "roles": [],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 2500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": {
+        "inboundCourseMag": 176,
+        "turn": "R",
+        "legMinutes": 1,
+        "legNmi": null
+       },
+       "procedureTurn": null,
+       "source": null
+      }
+     ]
+    },
+    {
+     "ident": "FAR",
+     "legs": [
+      {
+       "path": "IF",
+       "fix": "vhf:K3/FAR",
+       "roles": [],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": null,
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": null
+      },
+      {
+       "path": "CF",
+       "fix": "waypoint:K3/KENIE",
+       "roles": [],
+       "navaidFix": {
+        "navaid": "vhf:K3/FAR",
+        "bearingMag": null,
+        "distanceNmi": 15.4
+       },
+       "courseMag": 357,
+       "distanceNmi": 15.4,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 2500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": null
+      },
+      {
+       "path": "HF",
+       "fix": "waypoint:K3/KENIE",
+       "roles": [],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 2500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": {
+        "inboundCourseMag": 176,
+        "turn": "R",
+        "legMinutes": 1,
+        "legNmi": null
+       },
+       "procedureTurn": null,
+       "source": null
+      }
+     ]
+    },
+    {
+     "ident": "KENIE",
+     "legs": [
+      {
+       "path": "IF",
+       "fix": "waypoint:K3/KENIE",
+       "roles": [
+        "IAF"
+       ],
+       "navaidFix": {
+        "navaid": "vhf:K3/FAR",
+        "bearingMag": null,
+        "distanceNmi": 15.4
+       },
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": null,
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": null
+      },
+      {
+       "path": "HF",
+       "fix": "waypoint:K3/KENIE",
+       "roles": [],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 2500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": {
+        "inboundCourseMag": 176,
+        "turn": "R",
+        "legMinutes": 1,
+        "legNmi": null
+       },
+       "procedureTurn": null,
+       "source": null
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "path": "CF",
+     "fix": "waypoint:K3/KENIE",
+     "roles": [
+      "FAF"
+     ],
+     "navaidFix": {
+      "navaid": "vhf:K3/FAR",
+      "bearingMag": null,
+      "distanceNmi": 15.4
+     },
+     "courseMag": 176,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 2500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": null
+    },
+    {
+     "path": "CF",
+     "fix": "runway:KFAR/18",
+     "roles": [
+      "MAP"
+     ],
+     "navaidFix": {
+      "navaid": "vhf:K3/FAR",
+      "bearingMag": null,
+      "distanceNmi": 10.9
+     },
+     "courseMag": 176,
+     "distanceNmi": 4.6,
+     "turn": null,
+     "altitude": null,
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": null
+    }
+   ],
+   "missed": [
+    {
+     "path": "DF",
+     "fix": "vhf:K3/FAR",
+     "roles": [],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 2500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": null
+    },
+    {
+     "path": "HM",
+     "fix": "vhf:K3/FAR",
+     "roles": [],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": null,
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": {
+      "inboundCourseMag": 0,
+      "turn": "R",
+      "legMinutes": null,
+      "legNmi": null
+     },
+     "procedureTurn": null,
+     "source": null
+    }
+   ]
+  },
+  {
+   "ident": "I36",
+   "chartName": "ILS OR LOC RWY 36",
+   "kind": "ILS",
+   "runwayEnd": "runway:KFAR/36",
+   "localizer": "localizer:KFAR/IFAR",
+   "provenance": {
+    "method": "published",
+    "dataset": "cifp",
+    "cycle": "2613"
+   },
+   "availability": {
+    "status": "available"
+   },
+   "transitions": [
+    {
+     "ident": "AA",
+     "legs": [
+      {
+       "path": "IF",
+       "fix": "ndb:K3/AA",
+       "roles": [],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": null,
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188516",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FI36   AAA    010AA   K3PN0N       IF                                             18000                 0 DS   885122412"
+       }
+      },
+      {
+       "path": "TF",
+       "fix": "vhf:K3/FAR",
+       "roles": [],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 2800,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188517",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FI36   AAA    020FAR  K3D 0V       TF                                 + 02800                           0 DS   885132412"
+       }
+      },
+      {
+       "path": "TF",
+       "fix": "waypoint:K3/DAYAV",
+       "roles": [
+        "IAF"
+       ],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 2800,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188518",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FI36   AAA    030DAYAVK3EA0E  A    TF                                 + 02800                           0 DS   885142412"
+       }
+      },
+      {
+       "path": "AF",
+       "fix": "waypoint:KFAR/WOLUV",
+       "roles": [
+        "IF"
+       ],
+       "navaidFix": {
+        "navaid": "vhf:K3/FAR",
+        "bearingMag": 160.2,
+        "distanceNmi": 7
+       },
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": "L",
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 2800,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": {
+        "center": "vhf:K3/FAR",
+        "radiusNmi": 7,
+        "startRadialMag": 209.9,
+        "endRadialMag": 160.2
+       },
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188519",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FI36   AAA    040WOLUVK3PC0EE BL   AF FAR K3      160200702099    D   + 02800                           0 DS   885152412"
+       }
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "path": "IF",
+     "fix": "waypoint:KFAR/WOLUV",
+     "roles": [
+      "FACF"
+     ],
+     "navaidFix": {
+      "navaid": "localizer:KFAR/IFAR",
+      "bearingMag": 176.5,
+      "distanceNmi": 17.9
+     },
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 2800,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188520",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FI36   I      010WOLUVK3PC0E  I    IF IFARK3      17650179        PI  J 028000280018000                 0 NS   885161310"
+     }
+    },
+    {
+     "path": "CF",
+     "fix": "waypoint:KFAR/OBTIE",
+     "roles": [
+      "FAF"
+     ],
+     "navaidFix": {
+      "navaid": "localizer:KFAR/IFAR",
+      "bearingMag": 176.5,
+      "distanceNmi": 7.5
+     },
+     "courseMag": 356,
+     "distanceNmi": 10.4,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 2800,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": 2800
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188521",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FI36   I      020OBTIEK3PC0E  F    CF IFARK3      1765007535600104PI  H 0280002800            FAR   K3D 0 NS   885172106"
+     }
+    },
+    {
+     "path": "CF",
+     "fix": "runway:KFAR/36",
+     "roles": [
+      "MAP",
+      "flyover"
+     ],
+     "navaidFix": {
+      "navaid": "localizer:KFAR/IFAR",
+      "bearingMag": 176.5,
+      "distanceNmi": 1.7
+     },
+     "courseMag": 356,
+     "distanceNmi": 5.8,
+     "turn": null,
+     "altitude": {
+      "kind": "at",
+      "ftMsl": 954,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": 3,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188522",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FI36   I      030RW36 K3PG0GY M    CF IFARK3      1765001735600058PI    00954             -300          0 NS   885181711"
+     }
+    }
+   ],
+   "missed": [
+    {
+     "path": "DF",
+     "fix": "ndb:K3/AA",
+     "roles": [
+      "flyover"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 2500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188523",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FI36   I      040AA   K3PN0NYM     DF                                 + 02500                           0 NS   885191112"
+     }
+    },
+    {
+     "path": "HM",
+     "fix": "ndb:K3/AA",
+     "roles": [],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 2500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": {
+      "inboundCourseMag": 176.5,
+      "turn": "R",
+      "legMinutes": 1,
+      "legNmi": null
+     },
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188524",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FI36   I      050AA   K3PN0NE  R   HM                     1765T010    + 02500                           0 NS   885201112"
+     }
+    }
+   ]
+  },
+  {
+   "ident": "L36",
+   "chartName": "ILS OR LOC RWY 36",
+   "kind": "LOC",
+   "runwayEnd": "runway:KFAR/36",
+   "localizer": "localizer:KFAR/IFAR",
+   "provenance": {
+    "method": "published",
+    "dataset": "cifp",
+    "cycle": "2613"
+   },
+   "availability": {
+    "status": "available"
+   },
+   "transitions": [
+    {
+     "ident": "AA",
+     "legs": [
+      {
+       "path": "IF",
+       "fix": "ndb:K3/AA",
+       "roles": [],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": null,
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188525",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FL36   AAA    010AA   K3PN0N       IF                                             18000                 0 DS   885212412"
+       }
+      },
+      {
+       "path": "TF",
+       "fix": "vhf:K3/FAR",
+       "roles": [],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 2800,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188526",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FL36   AAA    020FAR  K3D 0V       TF                                 + 02800                           0 DS   885222412"
+       }
+      },
+      {
+       "path": "TF",
+       "fix": "waypoint:K3/DAYAV",
+       "roles": [
+        "IAF"
+       ],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 2800,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188527",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FL36   AAA    030DAYAVK3EA0E  A    TF                                 + 02800                           0 DS   885232412"
+       }
+      },
+      {
+       "path": "AF",
+       "fix": "waypoint:KFAR/WOLUV",
+       "roles": [
+        "IF"
+       ],
+       "navaidFix": {
+        "navaid": "vhf:K3/FAR",
+        "bearingMag": 160.2,
+        "distanceNmi": 7
+       },
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": "L",
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 2800,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": {
+        "center": "vhf:K3/FAR",
+        "radiusNmi": 7,
+        "startRadialMag": 209.9,
+        "endRadialMag": 160.2
+       },
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188528",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FL36   AAA    040WOLUVK3PC0EE BL   AF FAR K3      160200702099    D   + 02800                           0 DS   885242412"
+       }
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "path": "IF",
+     "fix": "waypoint:KFAR/WOLUV",
+     "roles": [
+      "FACF"
+     ],
+     "navaidFix": {
+      "navaid": "localizer:KFAR/IFAR",
+      "bearingMag": 176.5,
+      "distanceNmi": 17.9
+     },
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 2800,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188529",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FL36   L      010WOLUVK3PC0E  I    IF IFARK3      17650179        PI  + 02800     18000                 0 NS   885251404"
+     }
+    },
+    {
+     "path": "CF",
+     "fix": "waypoint:KFAR/OBTIE",
+     "roles": [
+      "FAF"
+     ],
+     "navaidFix": {
+      "navaid": "localizer:KFAR/IFAR",
+      "bearingMag": 176.5,
+      "distanceNmi": 7.5
+     },
+     "courseMag": 356,
+     "distanceNmi": 10.4,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 2800,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188530",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FL36   L      020OBTIEK3PC0E  F    CF IFARK3      1765007535600104PI  + 02800                 FAR   K3D 0 NS   885261711"
+     }
+    },
+    {
+     "path": "CF",
+     "fix": "runway:KFAR/36",
+     "roles": [
+      "MAP",
+      "flyover"
+     ],
+     "navaidFix": {
+      "navaid": "localizer:KFAR/IFAR",
+      "bearingMag": 176.5,
+      "distanceNmi": 1.7
+     },
+     "courseMag": 356,
+     "distanceNmi": 5.8,
+     "turn": null,
+     "altitude": {
+      "kind": "at",
+      "ftMsl": 954,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": 3.01,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188531",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FL36   L      030RW36 K3PG0GY M    CF IFARK3      1765001735600058PI    00954             -301          0 NS   885271711"
+     }
+    }
+   ],
+   "missed": [
+    {
+     "path": "DF",
+     "fix": "ndb:K3/AA",
+     "roles": [
+      "flyover"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 2500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188532",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FL36   L      040AA   K3PN0NYM     DF                                 + 02500                           0 NS   885281404"
+     }
+    },
+    {
+     "path": "HM",
+     "fix": "ndb:K3/AA",
+     "roles": [],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 2500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": {
+      "inboundCourseMag": 176.5,
+      "turn": "R",
+      "legMinutes": 1,
+      "legNmi": null
+     },
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188533",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FL36   L      050AA   K3PN0NE  R   HM                     1765T010    + 02500                           0 NS   885291404"
+     }
+    }
+   ]
+  },
+  {
+   "ident": "R09",
+   "chartName": "RNAV (GPS) RWY 09",
+   "kind": "RNAV",
+   "runwayEnd": "runway:KFAR/09",
+   "localizer": null,
+   "provenance": {
+    "method": "published",
+    "dataset": "cifp",
+    "cycle": "2613"
+   },
+   "availability": {
+    "status": "disabled",
+    "reasons": [
+     "needs RNAV (GPS) equipment, which the simulated aircraft does not have"
+    ]
+   },
+   "transitions": [
+    {
+     "ident": "IDVIY",
+     "legs": [
+      {
+       "path": "HF",
+       "fix": "waypoint:KFAR/IDVIY",
+       "roles": [
+        "IAF"
+       ],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 3500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": {
+        "inboundCourseMag": 86.3,
+        "turn": "R",
+        "legMinutes": null,
+        "legNmi": 4
+       },
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188534",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FR09   AIDVIY 010IDVIYK3PC0EE AR   HF                     08630040    + 03500     18000                 A JS   885301310"
+       }
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "path": "IF",
+     "fix": "waypoint:KFAR/IDVIY",
+     "roles": [
+      "FACF"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 3500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188535",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR09   R      010IDVIYK3PC0E  I    IF                                 + 03500     18000                 A JS   885311310"
+     }
+    },
+    {
+     "path": "TF",
+     "fix": "waypoint:KFAR/EFIQU",
+     "roles": [
+      "FAF"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 2600,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188536",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR09   R      020EFIQUK3PC1E  F 010TF                                 + 02600                           A JS   885322412"
+     }
+    },
+    {
+     "path": "TF",
+     "fix": "runway:KFAR/09",
+     "roles": [
+      "MAP",
+      "flyover"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "at",
+      "ftMsl": 938,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": 3,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188538",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR09   R      030RW09 K3PG0GY M 031TF                                   00938             -300          A JS   885342412"
+     }
+    }
+   ],
+   "missed": [
+    {
+     "path": "CA",
+     "fix": null,
+     "roles": [],
+     "navaidFix": null,
+     "courseMag": 86.4,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 1150,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188539",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR09   R      040         0  M     CA                     0864        + 01150                           A JS   885351506"
+     }
+    },
+    {
+     "path": "DF",
+     "fix": "waypoint:KFAR/IJKOM",
+     "roles": [
+      "flyover"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 3500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188540",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR09   R      050IJKOMK3PC0EY   010DF                                 + 03500                           A JS   885362412"
+     }
+    },
+    {
+     "path": "HM",
+     "fix": "waypoint:KFAR/IJKOM",
+     "roles": [],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 3500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": {
+      "inboundCourseMag": 266.7,
+      "turn": "R",
+      "legMinutes": null,
+      "legNmi": 4
+     },
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188541",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR09   R      060IJKOMK3PC0EE  R   HM                     26670040    + 03500                           A JS   885371310"
+     }
+    }
+   ]
+  },
+  {
+   "ident": "R18",
+   "chartName": "RNAV (GPS) RWY 18",
+   "kind": "RNAV",
+   "runwayEnd": "runway:KFAR/18",
+   "localizer": null,
+   "provenance": {
+    "method": "published",
+    "dataset": "cifp",
+    "cycle": "2613"
+   },
+   "availability": {
+    "status": "disabled",
+    "reasons": [
+     "needs RNAV (GPS) equipment, which the simulated aircraft does not have"
+    ]
+   },
+   "transitions": [
+    {
+     "ident": "IBORE",
+     "legs": [
+      {
+       "path": "IF",
+       "fix": "waypoint:KFAR/IBORE",
+       "roles": [
+        "IAF"
+       ],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": null,
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188542",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FR18   AIBORE 010IBOREK3PC0E  A    IF                                             18000                 A JS   885381310"
+       }
+      },
+      {
+       "path": "TF",
+       "fix": "waypoint:KFAR/MULEE",
+       "roles": [
+        "IF"
+       ],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 3500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188543",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FR18   AIBORE 020MULEEK3PC0EE B 010TF                                 + 03500                           A JS   885392412"
+       }
+      }
+     ]
+    },
+    {
+     "ident": "MULEE",
+     "legs": [
+      {
+       "path": "HF",
+       "fix": "waypoint:KFAR/MULEE",
+       "roles": [
+        "IAF"
+       ],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 3500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": {
+        "inboundCourseMag": 176.5,
+        "turn": "R",
+        "legMinutes": null,
+        "legNmi": 8
+       },
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188544",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FR18   AMULEE 010MULEEK3PC0EE AR   HF                     17650080    + 03500     18000                 A JS   885401310"
+       }
+      }
+     ]
+    },
+    {
+     "ident": "ZUMPI",
+     "legs": [
+      {
+       "path": "IF",
+       "fix": "waypoint:KFAR/ZUMPI",
+       "roles": [
+        "IAF"
+       ],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": null,
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188545",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FR18   AZUMPI 010ZUMPIK3PC0E  A    IF                                             18000                 A JS   885411310"
+       }
+      },
+      {
+       "path": "TF",
+       "fix": "waypoint:KFAR/MULEE",
+       "roles": [
+        "IF"
+       ],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 3500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188546",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FR18   AZUMPI 020MULEEK3PC0EE B 010TF                                 + 03500                           A JS   885422412"
+       }
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "path": "IF",
+     "fix": "waypoint:KFAR/MULEE",
+     "roles": [
+      "FACF"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 3500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188547",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR18   R      010MULEEK3PC0E  I    IF                                 + 03500     18000                 A JS   885431310"
+     }
+    },
+    {
+     "path": "TF",
+     "fix": "waypoint:KFAR/ROTOE",
+     "roles": [
+      "FAF"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 2600,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188548",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR18   R      020ROTOEK3PC1E  F 010TF                                 + 02600                           A JS   885442412"
+     }
+    },
+    {
+     "path": "TF",
+     "fix": "waypoint:KFAR/CINUX",
+     "roles": [
+      "stepdown"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 1360,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": 3,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188550",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR18   R      021CINUXK3PC0E S  031TF                                 V 0136001366        -300          A JS   885462412"
+     }
+    },
+    {
+     "path": "TF",
+     "fix": "runway:KFAR/18",
+     "roles": [
+      "MAP",
+      "flyover"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "at",
+      "ftMsl": 951,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": 3,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188551",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR18   R      030RW18 K3PG0GY M 031TF                                   00951             -300          A JS   885472412"
+     }
+    }
+   ],
+   "missed": [
+    {
+     "path": "CA",
+     "fix": null,
+     "roles": [],
+     "navaidFix": null,
+     "courseMag": 176.5,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 1100,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188552",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR18   R      040         0  M     CA                     1765        + 01100                           A JS   885481004"
+     }
+    },
+    {
+     "path": "DF",
+     "fix": "waypoint:KFAR/KOBME",
+     "roles": [
+      "flyover"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 3500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188553",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR18   R      050KOBMEK3PC0EY   010DF                                 + 03500                           A JS   885491310"
+     }
+    },
+    {
+     "path": "HM",
+     "fix": "waypoint:KFAR/KOBME",
+     "roles": [],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 3500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": {
+      "inboundCourseMag": 356.5,
+      "turn": "R",
+      "legMinutes": null,
+      "legNmi": 8
+     },
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188554",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR18   R      060KOBMEK3PC0EE  R   HM                     35650080    + 03500                           A JS   885502412"
+     }
+    }
+   ]
+  },
+  {
+   "ident": "R27",
+   "chartName": "RNAV (GPS) RWY 27",
+   "kind": "RNAV",
+   "runwayEnd": "runway:KFAR/27",
+   "localizer": null,
+   "provenance": {
+    "method": "published",
+    "dataset": "cifp",
+    "cycle": "2613"
+   },
+   "availability": {
+    "status": "disabled",
+    "reasons": [
+     "needs RNAV (GPS) equipment, which the simulated aircraft does not have"
+    ]
+   },
+   "transitions": [
+    {
+     "ident": "IJKOM",
+     "legs": [
+      {
+       "path": "HF",
+       "fix": "waypoint:KFAR/IJKOM",
+       "roles": [
+        "IAF"
+       ],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 3500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": {
+        "inboundCourseMag": 266.7,
+        "turn": "R",
+        "legMinutes": null,
+        "legNmi": 4
+       },
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188555",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FR27   AIJKOM 010IJKOMK3PC0EE AR   HF                     26670040    + 03500     18000                 A JS   885511310"
+       }
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "path": "IF",
+     "fix": "waypoint:KFAR/IJKOM",
+     "roles": [
+      "FACF"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 3500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188556",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR27   R      010IJKOMK3PC0E  I    IF                                 + 03500     18000                 A JS   885521310"
+     }
+    },
+    {
+     "path": "TF",
+     "fix": "waypoint:KFAR/EHRUX",
+     "roles": [
+      "FAF"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 2600,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188557",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR27   R      020EHRUXK3PC1E  F 010TF                                 + 02600                           A JS   885532412"
+     }
+    },
+    {
+     "path": "TF",
+     "fix": "runway:KFAR/27",
+     "roles": [
+      "MAP",
+      "flyover"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "at",
+      "ftMsl": 941,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": 3,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188559",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR27   R      030RW27 K3PG0GY M 031TF                                   00941             -300          A JS   885552412"
+     }
+    }
+   ],
+   "missed": [
+    {
+     "path": "CA",
+     "fix": null,
+     "roles": [],
+     "navaidFix": null,
+     "courseMag": 266.6,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 1149,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188560",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR27   R      040         0  M     CA                     2666        + 01149                           A JS   885561506"
+     }
+    },
+    {
+     "path": "DF",
+     "fix": "waypoint:KFAR/IDVIY",
+     "roles": [
+      "flyover"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 3500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188561",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR27   R      050IDVIYK3PC0EY   010DF                                 + 03500                           A JS   885572412"
+     }
+    },
+    {
+     "path": "HM",
+     "fix": "waypoint:KFAR/IDVIY",
+     "roles": [],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 3500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": {
+      "inboundCourseMag": 86.3,
+      "turn": "R",
+      "legMinutes": null,
+      "legNmi": 4
+     },
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188562",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR27   R      060IDVIYK3PC0EE  R   HM                     08630040    + 03500                           A JS   885581310"
+     }
+    }
+   ]
+  },
+  {
+   "ident": "R36",
+   "chartName": "RNAV (GPS) RWY 36",
+   "kind": "RNAV",
+   "runwayEnd": "runway:KFAR/36",
+   "localizer": null,
+   "provenance": {
+    "method": "published",
+    "dataset": "cifp",
+    "cycle": "2613"
+   },
+   "availability": {
+    "status": "disabled",
+    "reasons": [
+     "needs RNAV (GPS) equipment, which the simulated aircraft does not have"
+    ]
+   },
+   "transitions": [
+    {
+     "ident": "KOBME",
+     "legs": [
+      {
+       "path": "HF",
+       "fix": "waypoint:KFAR/KOBME",
+       "roles": [
+        "IAF"
+       ],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 3500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": {
+        "inboundCourseMag": 356,
+        "turn": "R",
+        "legMinutes": null,
+        "legNmi": 8
+       },
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188563",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FR36   AKOBME 010KOBMEK3PC0EE AR   HF                     35600080    + 03500     18000                 A JS   885591310"
+       }
+      }
+     ]
+    },
+    {
+     "ident": "RIDUE",
+     "legs": [
+      {
+       "path": "IF",
+       "fix": "waypoint:KFAR/RIDUE",
+       "roles": [
+        "IAF"
+       ],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": null,
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188564",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FR36   ARIDUE 010RIDUEK3PC0E  A    IF                                             18000                 A JS   885601310"
+       }
+      },
+      {
+       "path": "TF",
+       "fix": "waypoint:KFAR/KOBME",
+       "roles": [
+        "IF"
+       ],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 3500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188565",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FR36   ARIDUE 020KOBMEK3PC0EE B 010TF                                 + 03500                           A JS   885612412"
+       }
+      }
+     ]
+    },
+    {
+     "ident": "TULOE",
+     "legs": [
+      {
+       "path": "IF",
+       "fix": "waypoint:KFAR/TULOE",
+       "roles": [
+        "IAF"
+       ],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": null,
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188566",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FR36   ATULOE 010TULOEK3PC0E  A    IF                                             18000                 A JS   885621310"
+       }
+      },
+      {
+       "path": "TF",
+       "fix": "waypoint:KFAR/KOBME",
+       "roles": [
+        "IF"
+       ],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 3500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188567",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FR36   ATULOE 020KOBMEK3PC0EE B 010TF                                 + 03500                           A JS   885632412"
+       }
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "path": "IF",
+     "fix": "waypoint:KFAR/KOBME",
+     "roles": [
+      "FACF"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 3500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188568",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR36   R      010KOBMEK3PC0E  I    IF                                 + 03500     18000                 A JS   885641310"
+     }
+    },
+    {
+     "path": "TF",
+     "fix": "waypoint:KFAR/HUBET",
+     "roles": [
+      "FAF"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 2600,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188569",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR36   R      020HUBETK3PC1E  F 010TF                                 + 02600                           A JS   885652412"
+     }
+    },
+    {
+     "path": "TF",
+     "fix": "runway:KFAR/36",
+     "roles": [
+      "MAP",
+      "flyover"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "at",
+      "ftMsl": 954,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": 3,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188571",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR36   R      030RW36 K3PG0GY M 031TF                                   00954             -300          A JS   885672412"
+     }
+    }
+   ],
+   "missed": [
+    {
+     "path": "CA",
+     "fix": null,
+     "roles": [],
+     "navaidFix": null,
+     "courseMag": 356,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 1150,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188572",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR36   R      040         0  M     CA                     3560        + 01150                           A JS   885680804"
+     }
+    },
+    {
+     "path": "DF",
+     "fix": "waypoint:KFAR/MULEE",
+     "roles": [
+      "flyover"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 3500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188573",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR36   R      050MULEEK3PC0EY   010DF                                 + 03500                           A JS   885692412"
+     }
+    },
+    {
+     "path": "HM",
+     "fix": "waypoint:KFAR/MULEE",
+     "roles": [],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 3500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": {
+      "inboundCourseMag": 176.5,
+      "turn": "R",
+      "legMinutes": null,
+      "legNmi": 8
+     },
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188574",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FR36   R      060MULEEK3PC0EE  R   HM                     17650080    + 03500                           A JS   885701507"
+     }
+    }
+   ]
+  },
+  {
+   "ident": "S36",
+   "chartName": "VOR RWY 36",
+   "kind": "VOR",
+   "runwayEnd": "runway:KFAR/36",
+   "localizer": null,
+   "provenance": {
+    "method": "published",
+    "dataset": "cifp",
+    "cycle": "2613"
+   },
+   "availability": {
+    "status": "available"
+   },
+   "transitions": [
+    {
+     "ident": "FAR",
+     "legs": [
+      {
+       "path": "HF",
+       "fix": "vhf:K3/FAR",
+       "roles": [
+        "IAF"
+       ],
+       "navaidFix": {
+        "navaid": "vhf:K3/FAR",
+        "bearingMag": 0,
+        "distanceNmi": 0
+       },
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 3500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": {
+        "inboundCourseMag": 359.8,
+        "turn": "R",
+        "legMinutes": 1,
+        "legNmi": null
+       },
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188575",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FS36   AFAR   010FAR  K3D 0VE AR   HF FAR K3      000000003598T010D   + 03500     18000                 0 NS   885712412"
+       }
+      }
+     ]
+    },
+    {
+     "ident": "HONET",
+     "legs": [
+      {
+       "path": "IF",
+       "fix": "waypoint:K3/HONET",
+       "roles": [
+        "IAF"
+       ],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": null,
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188576",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FS36   AHONET 010HONETK3EA0E  A    IF                                             18000                 0 DS   885722412"
+       }
+      },
+      {
+       "path": "AF",
+       "fix": "waypoint:KFAR/KINNO",
+       "roles": [
+        "IF"
+       ],
+       "navaidFix": {
+        "navaid": "vhf:K3/FAR",
+        "bearingMag": 180,
+        "distanceNmi": 10
+       },
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": "L",
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 3500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": {
+        "center": "vhf:K3/FAR",
+        "radiusNmi": 10,
+        "startRadialMag": 269.8,
+        "endRadialMag": 180
+       },
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188577",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FS36   AHONET 020KINNOK3PC0E  BL   AF FAR K3      180001002698    D   + 03500                           0 DS   885732412"
+       }
+      },
+      {
+       "path": "TF",
+       "fix": "vhf:K3/FAR",
+       "roles": [],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 3500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188578",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FS36   AHONET 030FAR  K3D 0VE      TF                                 + 03500                           0 DS   885742412"
+       }
+      }
+     ]
+    },
+    {
+     "ident": "WAGNI",
+     "legs": [
+      {
+       "path": "IF",
+       "fix": "waypoint:K3/WAGNI",
+       "roles": [
+        "IAF"
+       ],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": null,
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188579",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FS36   AWAGNI 010WAGNIK3EA0E  A    IF                                             18000                 0 DS   885752412"
+       }
+      },
+      {
+       "path": "AF",
+       "fix": "waypoint:KFAR/KINNO",
+       "roles": [
+        "IF"
+       ],
+       "navaidFix": {
+        "navaid": "vhf:K3/FAR",
+        "bearingMag": 180,
+        "distanceNmi": 10
+       },
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": "R",
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 3500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": {
+        "center": "vhf:K3/FAR",
+        "radiusNmi": 10,
+        "startRadialMag": 101,
+        "endRadialMag": 180
+       },
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188580",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FS36   AWAGNI 020KINNOK3PC0E  BR   AF FAR K3      180001001010    D   + 03500                           0 DS   885762412"
+       }
+      },
+      {
+       "path": "TF",
+       "fix": "vhf:K3/FAR",
+       "roles": [],
+       "navaidFix": null,
+       "courseMag": null,
+       "distanceNmi": null,
+       "turn": null,
+       "altitude": {
+        "kind": "atOrAbove",
+        "ftMsl": 3500,
+        "upperFtMsl": null,
+        "glideslopeFtMsl": null
+       },
+       "descentAngleDeg": null,
+       "arc": null,
+       "hold": null,
+       "procedureTurn": null,
+       "source": {
+        "dataset": "cifp",
+        "cycle": "2613",
+        "file": "FAACIFP18",
+        "record": "line 188581",
+        "field": "entire record",
+        "raw": "SUSAP KFARK3FS36   AWAGNI 030FAR  K3D 0VE      TF                                 + 03500                           0 DS   885772412"
+       }
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "path": "IF",
+     "fix": "vhf:K3/FAR",
+     "roles": [
+      "FAF"
+     ],
+     "navaidFix": {
+      "navaid": "vhf:K3/FAR",
+      "bearingMag": 0,
+      "distanceNmi": 0
+     },
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 3500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188582",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FS36   S      020FAR  K3D 0V  F    IF FAR K3      00000000        D   + 03500     18000       FAR   K3D 0 NS   885781401"
+     }
+    },
+    {
+     "path": "CF",
+     "fix": "waypoint:KFAR/STABS",
+     "roles": [
+      "stepdown"
+     ],
+     "navaidFix": {
+      "navaid": "vhf:K3/FAR",
+      "bearingMag": 359.8,
+      "distanceNmi": 7
+     },
+     "courseMag": 359.8,
+     "distanceNmi": 7,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 1600,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188583",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FS36   S      021STABSK3PC0E S     CF FAR K3      3598007035980070D   + 01600                           0 NS   885792412"
+     }
+    },
+    {
+     "path": "CF",
+     "fix": "runway:KFAR/36",
+     "roles": [
+      "MAP",
+      "flyover"
+     ],
+     "navaidFix": {
+      "navaid": "vhf:K3/FAR",
+      "bearingMag": 359.8,
+      "distanceNmi": 9.4
+     },
+     "courseMag": 359.8,
+     "distanceNmi": 2.4,
+     "turn": null,
+     "altitude": {
+      "kind": "at",
+      "ftMsl": 954,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188584",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FS36   S      030RW36 K3PG0GY M    CF FAR K3      3598009435980024D     00954              000          0 NS   885802412"
+     }
+    }
+   ],
+   "missed": [
+    {
+     "path": "CA",
+     "fix": null,
+     "roles": [],
+     "navaidFix": null,
+     "courseMag": 359.8,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 1301,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188585",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FS36   S      040         0  M     CA                     3598        + 01301                           0 NS   885811401"
+     }
+    },
+    {
+     "path": "DF",
+     "fix": "vhf:K3/FAR",
+     "roles": [
+      "flyover"
+     ],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": "L",
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 3500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": null,
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188586",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FS36   S      050FAR  K3D 0VY  L   DF                                 + 03500                           0 NS   885821401"
+     }
+    },
+    {
+     "path": "HM",
+     "fix": "vhf:K3/FAR",
+     "roles": [],
+     "navaidFix": null,
+     "courseMag": null,
+     "distanceNmi": null,
+     "turn": null,
+     "altitude": {
+      "kind": "atOrAbove",
+      "ftMsl": 3500,
+      "upperFtMsl": null,
+      "glideslopeFtMsl": null
+     },
+     "descentAngleDeg": null,
+     "arc": null,
+     "hold": {
+      "inboundCourseMag": 359.8,
+      "turn": "R",
+      "legMinutes": 1,
+      "legNmi": null
+     },
+     "procedureTurn": null,
+     "source": {
+      "dataset": "cifp",
+      "cycle": "2613",
+      "file": "FAACIFP18",
+      "record": "line 188587",
+      "field": "entire record",
+      "raw": "SUSAP KFARK3FS36   S      060FAR  K3D 0VE  R   HM                     3598T010    + 03500                           0 NS   885831401"
+     }
+    }
+   ]
+  }
+ ],
+ "charts": [
+  {
+   "name": "ILS OR LOC RWY 18",
+   "code": "IAP",
+   "amendment": "0F",
+   "amendmentDate": "2026-09-03",
+   "pdfFile": "00144IL18.PDF",
+   "url": "https://aeronav.faa.gov/d-tpp/2613/00144IL18.PDF",
+   "sha256": "962832056f04758b49c200e4f911915308f1ccc836890db07c1863eeb97cfd14"
+  },
+  {
+   "name": "ILS OR LOC RWY 36",
+   "code": "IAP",
+   "amendment": "2A",
+   "amendmentDate": "2019-01-03",
+   "pdfFile": "00144IL36.PDF",
+   "url": "https://aeronav.faa.gov/d-tpp/2613/00144IL36.PDF",
+   "sha256": "76bc2a7b29e422cf60c6a9fa57c531699b95a2aefa0823490eee77f2c1051a80"
+  },
+  {
+   "name": "RNAV (GPS) RWY 09",
+   "code": "IAP",
+   "amendment": "1C",
+   "amendmentDate": "2019-01-03",
+   "pdfFile": "00144R9.PDF",
+   "url": "https://aeronav.faa.gov/d-tpp/2613/00144R9.PDF",
+   "sha256": "f38ce356ee5751d188699b9a95ab22fb46d9e7bd4c46b7696d4dd8fd431f3679"
+  },
+  {
+   "name": "RNAV (GPS) RWY 18",
+   "code": "IAP",
+   "amendment": "1D",
+   "amendmentDate": "2026-09-03",
+   "pdfFile": "00144R18.PDF",
+   "url": "https://aeronav.faa.gov/d-tpp/2613/00144R18.PDF",
+   "sha256": "f08ad5df45e2f731c993e641c93937d7f83369fcc0ee6877f94cd29aae329254"
+  },
+  {
+   "name": "RNAV (GPS) RWY 27",
+   "code": "IAP",
+   "amendment": "1C",
+   "amendmentDate": "2019-01-03",
+   "pdfFile": "00144R27.PDF",
+   "url": "https://aeronav.faa.gov/d-tpp/2613/00144R27.PDF",
+   "sha256": "4fde49796923e9cfc3c31138cc23c0718c92cbf6feed52ad5cfda5f3d817bd98"
+  },
+  {
+   "name": "RNAV (GPS) RWY 36",
+   "code": "IAP",
+   "amendment": "0D",
+   "amendmentDate": "2026-09-03",
+   "pdfFile": "00144R36.PDF",
+   "url": "https://aeronav.faa.gov/d-tpp/2613/00144R36.PDF",
+   "sha256": "67a291756dfb6a1dea3f08e2e96107d9bab0f4947a8fd5081a12adcf8b288ce4"
+  },
+  {
+   "name": "VOR RWY 36",
+   "code": "IAP",
+   "amendment": "0F",
+   "amendmentDate": "2026-09-03",
+   "pdfFile": "00144V36.PDF",
+   "url": "https://aeronav.faa.gov/d-tpp/2613/00144V36.PDF",
+   "sha256": "83cf2101b4886165cb64853152d9483f66a312ea7970f5c37d71431f1e49483c"
+  },
+  {
+   "name": "AIRPORT DIAGRAM",
+   "code": "APD",
+   "amendment": null,
+   "amendmentDate": null,
+   "pdfFile": "00144AD.PDF",
+   "url": "https://aeronav.faa.gov/d-tpp/2613/00144AD.PDF",
+   "sha256": "51717d193edb1f502463988a51bae165f47707d7f47f2f41b0bf3f7aa33400d2"
+  }
+ ]
+}

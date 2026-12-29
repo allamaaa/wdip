@@ -1,0 +1,346 @@
+[
+  {
+    "airport": "KGFK", "chart": "ILS OR LOC RWY 35L", "revision": "26190",
+    "checks": [
+      {"item": "Localizer frequency", "printed": "109.1", "value": "localizer:KGFK/IGFK.frequencyKhz", "as": "mhz"},
+      {"item": "Localizer DME channel", "printed": "28", "value": "localizer:KGFK/IGFK.dme.channel", "as": "channel"},
+      {"item": "Final approach course", "printed": "354°", "value": "localizer:KGFK/IGFK.courseMag", "as": "course"},
+      {"item": "Rwy Ldg", "printed": "7351", "value": "runway:KGFK/17R/35L.lengthFt", "as": "feet"},
+      {"item": "TDZE", "printed": "845", "value": "runway:KGFK/35L.touchdownZoneElevationFtMsl", "as": "feet"},
+      {"item": "Apt Elev", "printed": "845", "value": "airport:KGFK.elevationFtMsl", "as": "feet"},
+      {"item": "Glideslope angle", "printed": "2.76°", "value": "localizer:KGFK/IGFK.glideslope.angleDeg", "as": "angle"},
+      {"item": "Glideslope TCH", "printed": "61", "value": "localizer:KGFK/IGFK.glideslope.thresholdCrossingHeightFt", "as": "feet"},
+      {"item": "HISER locator frequency", "printed": "345", "value": "ndb:K3/GF.frequencyKhz", "as": "khz"},
+      {"item": "GFK VOR frequency", "printed": "114.3", "value": "vhf:K3/GFK.frequencyKhz", "as": "mhz"},
+      {"item": "GFK DME channel", "printed": "90", "value": "vhf:K3/GFK.channel", "as": "channel"},
+      {"item": "ATIS", "printed": "119.4", "value": "airport:KGFK.frequencies[ATIS].frequencyKhz", "as": "mhz"},
+      {"item": "Approach control", "printed": "118.1", "value": "airport:KGFK.frequencies[APCH].frequencyKhz", "as": "mhz"},
+      {"item": "Tower (17R/35L, 9L/27R)", "printed": "118.4", "value": "airport:KGFK.frequencies[LCL].frequencyKhz", "as": "mhz"},
+      {"item": "Tower (17L/35R, 9R/27L)", "printed": "120.55", "value": "airport:KGFK.frequencies[LCL].frequencyKhz", "as": "mhz"},
+      {"item": "Ground", "printed": "124.575", "value": "airport:KGFK.frequencies[GND].frequencyKhz", "as": "mhz"},
+      {"item": "Unicom", "printed": "122.95", "value": "airport:KGFK.frequencies[UNICOM].frequencyKhz", "as": "mhz"}
+    ]
+  },
+  {
+    "airport": "KGFK", "chart": "LOC BC RWY 17R", "revision": "26190",
+    "checks": [
+      {"item": "Localizer frequency", "printed": "109.1", "value": "localizer:KGFK/IGFK.frequencyKhz", "as": "mhz"},
+      {"item": "Rwy Ldg", "printed": "7351", "value": "runway:KGFK/17R/35L.lengthFt", "as": "feet"},
+      {"item": "TDZE", "printed": "843", "value": "runway:KGFK/17R.touchdownZoneElevationFtMsl", "as": "feet"},
+      {"item": "Apt Elev", "printed": "845", "value": "airport:KGFK.elevationFtMsl", "as": "feet"}
+    ]
+  },
+  {
+    "airport": "KGFK", "chart": "VOR RWY 17R", "revision": "26190",
+    "checks": [
+      {"item": "GFK VOR frequency", "printed": "114.3", "value": "vhf:K3/GFK.frequencyKhz", "as": "mhz"},
+      {"item": "GFK DME channel", "printed": "90", "value": "vhf:K3/GFK.channel", "as": "channel"},
+      {"item": "Rwy Ldg", "printed": "7351", "value": "runway:KGFK/17R/35L.lengthFt", "as": "feet"},
+      {"item": "TDZE", "printed": "843", "value": "runway:KGFK/17R.touchdownZoneElevationFtMsl", "as": "feet"},
+      {"item": "Apt Elev", "printed": "845", "value": "airport:KGFK.elevationFtMsl", "as": "feet"},
+      {"item": "VGSI angle", "printed": "3.00", "value": "runway:KGFK/17R.vgsi.angleDeg", "as": "angleBare"},
+      {"item": "VGSI TCH", "printed": "53", "value": "runway:KGFK/17R.vgsi.tchFt", "as": "feet"}
+    ]
+  },
+  {
+    "airport": "KGFK", "chart": "VOR RWY 35L", "revision": "26190",
+    "checks": [
+      {"item": "GFK VOR frequency", "printed": "114.3", "value": "vhf:K3/GFK.frequencyKhz", "as": "mhz"},
+      {"item": "GFK DME channel", "printed": "90", "value": "vhf:K3/GFK.channel", "as": "channel"},
+      {"item": "Rwy Ldg", "printed": "7351", "value": "runway:KGFK/17R/35L.lengthFt", "as": "feet"},
+      {"item": "TDZE", "printed": "845", "value": "runway:KGFK/35L.touchdownZoneElevationFtMsl", "as": "feet"},
+      {"item": "Apt Elev", "printed": "845", "value": "airport:KGFK.elevationFtMsl", "as": "feet"},
+      {"item": "VGSI angle", "printed": "2.76", "value": "runway:KGFK/35L.vgsi.angleDeg", "as": "angleBare"},
+      {"item": "VGSI TCH", "printed": "61", "value": "runway:KGFK/35L.vgsi.tchFt", "as": "feet"}
+    ]
+  },
+  {
+    "airport": "KGFK", "chart": "RNAV (GPS) RWY 09L", "revision": "26190",
+    "checks": [
+      {"item": "Final approach course", "printed": "084°", "value": "approach:KGFK/R09L.missed[CA].courseMag", "as": "course"},
+      {"item": "Rwy Ldg", "printed": "6701", "value": "runway:KGFK/09L/27R.lengthFt", "as": "feet"},
+      {"item": "TDZE", "printed": "845", "value": "runway:KGFK/09L.touchdownZoneElevationFtMsl", "as": "feet"},
+      {"item": "Apt Elev", "printed": "845", "value": "airport:KGFK.elevationFtMsl", "as": "feet"},
+      {"item": "Glidepath angle", "printed": "3.00°", "value": "approach:KGFK/R09L.final[MAP].descentAngleDeg", "as": "angle"},
+      {"item": "Glidepath TCH", "printed": "45", "value": "runway:KGFK/09L.electronicTch.heightFt", "as": "feet"},
+      {"item": "Altitude at ARIDE (FAF)", "printed": "2500", "value": "approach:KGFK/R09L.final[ARIDE].altitude.ftMsl", "as": "feet"},
+      {"item": "Distance DUCEV to ARIDE", "printed": "5.8", "value": "distance(waypoint:KGFK/DUCEV, waypoint:KGFK/ARIDE)", "as": "nmi"},
+      {"item": "Altitude at BALEE", "printed": "1400", "value": "approach:KGFK/R09L.final[BALEE].altitude.ftMsl", "as": "feet"},
+      {"item": "Missed approach altitude", "printed": "2800", "value": "approach:KGFK/R09L.missed[URBAH].altitude.ftMsl", "as": "feet"},
+      {"item": "Inbound course of hold at URBAH", "printed": "264°", "value": "approach:KGFK/R09L.missed[URBAH].hold.inboundCourseMag", "as": "course"}
+    ]
+  },
+  {
+    "airport": "KGFK", "chart": "RNAV (GPS) RWY 17L", "revision": "26190",
+    "checks": [
+      {"item": "Final approach course", "printed": "174°", "value": "approach:KGFK/R17L.missed[CA].courseMag", "as": "course"},
+      {"item": "Rwy Ldg", "printed": "3901", "value": "runway:KGFK/17L/35R.lengthFt", "as": "feet"},
+      {"item": "TDZE", "printed": "843", "value": "runway:KGFK/17L.touchdownZoneElevationFtMsl", "as": "feet"},
+      {"item": "Apt Elev", "printed": "845", "value": "airport:KGFK.elevationFtMsl", "as": "feet"},
+      {"item": "Glidepath angle", "printed": "3.00°", "value": "approach:KGFK/R17L.final[MAP].descentAngleDeg", "as": "angle"},
+      {"item": "Glidepath TCH", "printed": "40", "value": "runway:KGFK/17L.electronicTch.heightFt", "as": "feet"},
+      {"item": "Altitude at ODIEE (FAF)", "printed": "2400", "value": "approach:KGFK/R17L.final[ODIEE].altitude.ftMsl", "as": "feet"},
+      {"item": "Distance HOKKS to ODIEE", "printed": "6.8", "value": "distance(waypoint:KGFK/HOKKS, waypoint:KGFK/ODIEE)", "as": "nmi"},
+      {"item": "Altitude at SSNOE", "printed": "1380", "value": "approach:KGFK/R17L.final[SSNOE].altitude.ftMsl", "as": "feet"},
+      {"item": "Missed approach altitude", "printed": "2600", "value": "approach:KGFK/R17L.missed[BAYYG].altitude.ftMsl", "as": "feet"},
+      {"item": "Inbound course of hold at BAYYG", "printed": "354°", "value": "approach:KGFK/R17L.missed[BAYYG].hold.inboundCourseMag", "as": "course"}
+    ]
+  },
+  {
+    "airport": "KGFK", "chart": "RNAV (GPS) RWY 17R", "revision": "26190",
+    "checks": [
+      {"item": "Final approach course", "printed": "174°", "value": "approach:KGFK/R17R.missed[CA].courseMag", "as": "course"},
+      {"item": "Rwy Ldg", "printed": "7351", "value": "runway:KGFK/17R/35L.lengthFt", "as": "feet"},
+      {"item": "TDZE", "printed": "843", "value": "runway:KGFK/17R.touchdownZoneElevationFtMsl", "as": "feet"},
+      {"item": "Apt Elev", "printed": "845", "value": "airport:KGFK.elevationFtMsl", "as": "feet"},
+      {"item": "Glidepath angle", "printed": "3.00°", "value": "approach:KGFK/R17R.final[MAP].descentAngleDeg", "as": "angle"},
+      {"item": "Glidepath TCH", "printed": "53", "value": "runway:KGFK/17R.electronicTch.heightFt", "as": "feet"},
+      {"item": "Altitude at RULLO (FAF)", "printed": "2500", "value": "approach:KGFK/R17R.final[RULLO].altitude.ftMsl", "as": "feet"},
+      {"item": "Distance FODIB to RULLO", "printed": "6.5", "value": "distance(waypoint:KGFK/FODIB, waypoint:KGFK/RULLO)", "as": "nmi"},
+      {"item": "Missed approach altitude", "printed": "2600", "value": "approach:KGFK/R17R.missed[ERIXE].altitude.ftMsl", "as": "feet"},
+      {"item": "Inbound course of hold at ERIXE", "printed": "354°", "value": "approach:KGFK/R17R.missed[ERIXE].hold.inboundCourseMag", "as": "course"}
+    ]
+  },
+  {
+    "airport": "KGFK", "chart": "RNAV (GPS) RWY 27R", "revision": "26190",
+    "checks": [
+      {"item": "Final approach course", "printed": "264°", "value": "approach:KGFK/R27R.missed[CA].courseMag", "as": "course"},
+      {"item": "Rwy Ldg", "printed": "6701", "value": "runway:KGFK/09L/27R.lengthFt", "as": "feet"},
+      {"item": "TDZE", "printed": "843", "value": "runway:KGFK/27R.touchdownZoneElevationFtMsl", "as": "feet"},
+      {"item": "Apt Elev", "printed": "845", "value": "airport:KGFK.elevationFtMsl", "as": "feet"},
+      {"item": "Glidepath angle", "printed": "3.00°", "value": "approach:KGFK/R27R.final[MAP].descentAngleDeg", "as": "angle"},
+      {"item": "Glidepath TCH", "printed": "44", "value": "runway:KGFK/27R.electronicTch.heightFt", "as": "feet"},
+      {"item": "Altitude at JMKNG (FAF)", "printed": "2400", "value": "approach:KGFK/R27R.final[JMKNG].altitude.ftMsl", "as": "feet"},
+      {"item": "Distance URBAH to JMKNG", "printed": "6.1", "value": "distance(waypoint:KGFK/URBAH, waypoint:KGFK/JMKNG)", "as": "nmi"},
+      {"item": "Altitude at ROKKS", "printed": "1380", "value": "approach:KGFK/R27R.final[ROKKS].altitude.ftMsl", "as": "feet"},
+      {"item": "Missed approach altitude", "printed": "4000", "value": "approach:KGFK/R27R.missed[DUCEV].altitude.ftMsl", "as": "feet"},
+      {"item": "Inbound course of hold at DUCEV", "printed": "084°", "value": "approach:KGFK/R27R.missed[DUCEV].hold.inboundCourseMag", "as": "course"}
+    ]
+  },
+  {
+    "airport": "KGFK", "chart": "RNAV (GPS) RWY 35L", "revision": "26190",
+    "checks": [
+      {"item": "Final approach course", "printed": "354°", "value": "approach:KGFK/R35L.missed[CA].courseMag", "as": "course"},
+      {"item": "Rwy Ldg", "printed": "7351", "value": "runway:KGFK/17R/35L.lengthFt", "as": "feet"},
+      {"item": "TDZE", "printed": "845", "value": "runway:KGFK/35L.touchdownZoneElevationFtMsl", "as": "feet"},
+      {"item": "Apt Elev", "printed": "845", "value": "airport:KGFK.elevationFtMsl", "as": "feet"},
+      {"item": "Glidepath angle", "printed": "3.00°", "value": "approach:KGFK/R35L.final[MAP].descentAngleDeg", "as": "angle"},
+      {"item": "Altitude at JAGBI (FAF)", "printed": "2600", "value": "approach:KGFK/R35L.final[JAGBI].altitude.ftMsl", "as": "feet"},
+      {"item": "Distance ERIXE to JAGBI", "printed": "6", "value": "distance(waypoint:KGFK/ERIXE, waypoint:KGFK/JAGBI)", "as": "nmi"},
+      {"item": "Missed approach altitude", "printed": "2600", "value": "approach:KGFK/R35L.missed[FODIB].altitude.ftMsl", "as": "feet"},
+      {"item": "Inbound course of hold at FODIB", "printed": "174°", "value": "approach:KGFK/R35L.missed[FODIB].hold.inboundCourseMag", "as": "course"}
+    ]
+  },
+  {
+    "airport": "KGFK", "chart": "RNAV (GPS) RWY 35R", "revision": "26190",
+    "checks": [
+      {"item": "Final approach course", "printed": "354°", "value": "approach:KGFK/R35R.missed[CA].courseMag", "as": "course"},
+      {"item": "Rwy Ldg", "printed": "3901", "value": "runway:KGFK/17L/35R.lengthFt", "as": "feet"},
+      {"item": "TDZE", "printed": "844", "value": "runway:KGFK/35R.touchdownZoneElevationFtMsl", "as": "feet"},
+      {"item": "Apt Elev", "printed": "845", "value": "airport:KGFK.elevationFtMsl", "as": "feet"},
+      {"item": "Glidepath angle", "printed": "3.00°", "value": "approach:KGFK/R35R.final[MAP].descentAngleDeg", "as": "angle"},
+      {"item": "Glidepath TCH", "printed": "40", "value": "runway:KGFK/35R.electronicTch.heightFt", "as": "feet"},
+      {"item": "Altitude at NORTT (FAF)", "printed": "2400", "value": "approach:KGFK/R35R.final[NORTT].altitude.ftMsl", "as": "feet"},
+      {"item": "Distance BAYYG to NORTT", "printed": "6.2", "value": "distance(waypoint:KGFK/BAYYG, waypoint:KGFK/NORTT)", "as": "nmi"},
+      {"item": "Altitude at YASHR", "printed": "1400", "value": "approach:KGFK/R35R.final[YASHR].altitude.ftMsl", "as": "feet"},
+      {"item": "Missed approach altitude", "printed": "2600", "value": "approach:KGFK/R35R.missed[HOKKS].altitude.ftMsl", "as": "feet"},
+      {"item": "Inbound course of hold at HOKKS", "printed": "174°", "value": "approach:KGFK/R35R.missed[HOKKS].hold.inboundCourseMag", "as": "course"}
+    ]
+  },
+  {
+    "airport": "KGFK", "chart": "AIRPORT DIAGRAM", "revision": "26246",
+    "checks": [
+      {"item": "Field elevation", "printed": "845", "value": "airport:KGFK.elevationFtMsl", "as": "feet"},
+      {"item": "Magnetic variation (east)", "printed": "6°", "value": "airport:KGFK.variationOfRecord", "as": "variation"},
+      {"item": "Year of variation", "printed": "1985", "value": "airport:KGFK.variationOfRecordEpochYear", "as": "number"},
+      {"item": "Length of 17R/35L", "printed": "7351", "value": "runway:KGFK/17R/35L.lengthFt", "as": "feet"},
+      {"item": "Width of 17R/35L", "printed": "150", "value": "runway:KGFK/17R/35L.widthFt", "as": "feet"},
+      {"item": "Length of 09L/27R", "printed": "6701", "value": "runway:KGFK/09L/27R.lengthFt", "as": "feet"},
+      {"item": "Width of 09L/27R", "printed": "100", "value": "runway:KGFK/09L/27R.widthFt", "as": "feet"},
+      {"item": "Length of 17L/35R", "printed": "3901", "value": "runway:KGFK/17L/35R.lengthFt", "as": "feet"},
+      {"item": "Width of 17L/35R", "printed": "75", "value": "runway:KGFK/17L/35R.widthFt", "as": "feet"},
+      {"item": "Length of 09R/27L", "printed": "3300", "value": "runway:KGFK/09R/27L.lengthFt", "as": "feet"},
+      {"item": "Width of 09R/27L", "printed": "60", "value": "runway:KGFK/09R/27L.widthFt", "as": "feet"},
+      {"item": "Elevation at 17R threshold", "printed": "843", "value": "runway:KGFK/17R.thresholdElevationFtMsl", "as": "feet"},
+      {"item": "Magnetic bearing of 17R", "printed": "174°", "value": "runway:KGFK/17R.magneticBearing", "as": "course"},
+      {"item": "Elevation at 35L threshold", "printed": "845", "value": "runway:KGFK/35L.thresholdElevationFtMsl", "as": "feet"},
+      {"item": "Magnetic bearing of 35L", "printed": "354°", "value": "runway:KGFK/35L.magneticBearing", "as": "course"},
+      {"item": "Elevation at 09L threshold", "printed": "845", "value": "runway:KGFK/09L.thresholdElevationFtMsl", "as": "feet"},
+      {"item": "Magnetic bearing of 09L", "printed": "084°", "value": "runway:KGFK/09L.magneticBearing", "as": "course"},
+      {"item": "Elevation at 27R threshold", "printed": "843", "value": "runway:KGFK/27R.thresholdElevationFtMsl", "as": "feet"},
+      {"item": "Magnetic bearing of 27R", "printed": "264°", "value": "runway:KGFK/27R.magneticBearing", "as": "course"},
+      {"item": "Elevation at 17L threshold", "printed": "842", "value": "runway:KGFK/17L.thresholdElevationFtMsl", "as": "feet"},
+      {"item": "Magnetic bearing of 17L", "printed": "174°", "value": "runway:KGFK/17L.magneticBearing", "as": "course"},
+      {"item": "Elevation at 35R threshold", "printed": "843", "value": "runway:KGFK/35R.thresholdElevationFtMsl", "as": "feet"},
+      {"item": "Magnetic bearing of 35R", "printed": "354°", "value": "runway:KGFK/35R.magneticBearing", "as": "course"},
+      {"item": "Elevation at 09R threshold", "printed": "844", "value": "runway:KGFK/09R.thresholdElevationFtMsl", "as": "feet"},
+      {"item": "Magnetic bearing of 09R", "printed": "084°", "value": "runway:KGFK/09R.magneticBearing", "as": "course"},
+      {"item": "Elevation at 27L threshold", "printed": "844", "value": "runway:KGFK/27L.thresholdElevationFtMsl", "as": "feet"},
+      {"item": "Magnetic bearing of 27L", "printed": "264°", "value": "runway:KGFK/27L.magneticBearing", "as": "course"},
+      {"item": "Clearance delivery", "printed": "135.725", "value": "airport:KGFK.frequencies[CD].frequencyKhz", "as": "mhz"}
+    ]
+  },
+  {
+    "airport": "KFAR", "chart": "ILS OR LOC RWY 18", "revision": "26358",
+    "checks": [
+      {"item": "Localizer frequency", "printed": "108.9", "value": "localizer:KFAR/IAAM.frequencyKhz", "as": "mhz"},
+      {"item": "Final approach course", "printed": "176°", "value": "localizer:KFAR/IAAM.courseMag", "as": "course"},
+      {"item": "Rwy Ldg", "printed": "9001", "value": "runway:KFAR/18/36.lengthFt", "as": "feet"},
+      {"item": "TDZE", "printed": "900", "value": "runway:KFAR/18.touchdownZoneElevationFtMsl", "as": "feet"},
+      {"item": "Apt Elev", "printed": "901", "value": "airport:KFAR.elevationFtMsl", "as": "feet"},
+      {"item": "Glideslope angle", "printed": "3.00°", "value": "localizer:KFAR/IAAM.glideslope.angleDeg", "as": "angle"},
+      {"item": "Glideslope TCH", "printed": "51", "value": "localizer:KFAR/IAAM.glideslope.thresholdCrossingHeightFt", "as": "feet"},
+      {"item": "VGSI angle", "printed": "3.00", "value": "runway:KFAR/18.vgsi.angleDeg", "as": "angleBare"},
+      {"item": "VGSI TCH", "printed": "68", "value": "runway:KFAR/18.vgsi.tchFt", "as": "feet"},
+      {"item": "KENIE locator frequency", "printed": "365", "value": "ndb:K3/AA.frequencyKhz", "as": "khz"},
+      {"item": "FAR VOR frequency", "printed": "116.2", "value": "vhf:K3/FAR.frequencyKhz", "as": "mhz"},
+      {"item": "FAR DME channel", "printed": "109", "value": "vhf:K3/FAR.channel", "as": "channel"},
+      {"item": "GFK VOR frequency", "printed": "114.3", "value": "vhf:K3/GFK.frequencyKhz", "as": "mhz"},
+      {"item": "GFK DME channel", "printed": "90", "value": "vhf:K3/GFK.channel", "as": "channel"},
+      {"item": "ATIS", "printed": "124.5", "value": "airport:KFAR.frequencies[ATIS].frequencyKhz", "as": "mhz"},
+      {"item": "Approach control", "printed": "120.4", "value": "airport:KFAR.frequencies[APCH].frequencyKhz", "as": "mhz"},
+      {"item": "Tower", "printed": "133.8", "value": "airport:KFAR.frequencies[LCL].frequencyKhz", "as": "mhz"},
+      {"item": "Ground", "printed": "121.9", "value": "airport:KFAR.frequencies[GND].frequencyKhz", "as": "mhz"}
+    ]
+  },
+  {
+    "airport": "KFAR", "chart": "ILS OR LOC RWY 36", "revision": "26358",
+    "checks": [
+      {"item": "Localizer frequency", "printed": "110.3", "value": "localizer:KFAR/IFAR.frequencyKhz", "as": "mhz"},
+      {"item": "Localizer DME channel", "printed": "40", "value": "localizer:KFAR/IFAR.dme.channel", "as": "channel"},
+      {"item": "Final approach course", "printed": "356°", "value": "localizer:KFAR/IFAR.courseMag", "as": "course"},
+      {"item": "Rwy Ldg", "printed": "9001", "value": "runway:KFAR/18/36.lengthFt", "as": "feet"},
+      {"item": "TDZE", "printed": "899", "value": "runway:KFAR/36.touchdownZoneElevationFtMsl", "as": "feet"},
+      {"item": "Apt Elev", "printed": "901", "value": "airport:KFAR.elevationFtMsl", "as": "feet"},
+      {"item": "Glideslope angle", "printed": "3.00°", "value": "localizer:KFAR/IFAR.glideslope.angleDeg", "as": "angle"},
+      {"item": "Glideslope TCH", "printed": "55", "value": "localizer:KFAR/IFAR.glideslope.thresholdCrossingHeightFt", "as": "feet"},
+      {"item": "VGSI angle", "printed": "3.00", "value": "runway:KFAR/36.vgsi.angleDeg", "as": "angleBare"},
+      {"item": "VGSI TCH", "printed": "71", "value": "runway:KFAR/36.vgsi.tchFt", "as": "feet"},
+      {"item": "Arc start radial (DAYAV)", "printed": "210°", "value": "approach:KFAR/I36.transitions[AA].legs[WOLUV].arc.startRadialMag", "as": "course"},
+      {"item": "Arc end radial (WOLUV)", "printed": "160", "value": "approach:KFAR/I36.transitions[AA].legs[WOLUV].arc.endRadialMag", "as": "radial"},
+      {"item": "Arc radius", "printed": "7", "value": "approach:KFAR/I36.transitions[AA].legs[WOLUV].arc.radiusNmi", "as": "nmi"},
+      {"item": "Altitude on the arc", "printed": "2800", "value": "approach:KFAR/I36.transitions[AA].legs[WOLUV].altitude.ftMsl", "as": "feet"},
+      {"item": "WOLUV on the localizer DME", "printed": "17.9", "value": "approach:KFAR/I36.final[WOLUV].navaidFix.distanceNmi", "as": "nmi"},
+      {"item": "OBTIE on the localizer DME", "printed": "7.5", "value": "approach:KFAR/I36.final[OBTIE].navaidFix.distanceNmi", "as": "nmi"},
+      {"item": "Distance WOLUV to OBTIE", "printed": "10.4", "value": "approach:KFAR/I36.final[OBTIE].distanceNmi", "as": "nmi"},
+      {"item": "Glideslope altitude at OBTIE", "printed": "2800", "value": "approach:KFAR/I36.final[OBTIE].altitude.glideslopeFtMsl", "as": "feet"},
+      {"item": "FAF to MAP", "printed": "5.8", "value": "approach:KFAR/I36.final[MAP].distanceNmi", "as": "nmi"},
+      {"item": "MAP on the localizer DME", "printed": "1.7", "value": "approach:KFAR/I36.final[MAP].navaidFix.distanceNmi", "as": "nmi"},
+      {"item": "Missed approach altitude", "printed": "2500", "value": "approach:KFAR/I36.missed[AA].altitude.ftMsl", "as": "feet"},
+      {"item": "Inbound course of hold at KENIE", "printed": "176°", "value": "approach:KFAR/I36.missed[AA].hold.inboundCourseMag", "as": "course"},
+      {"item": "KENIE locator frequency", "printed": "365", "value": "ndb:K3/AA.frequencyKhz", "as": "khz"},
+      {"item": "FAR VOR frequency", "printed": "116.2", "value": "vhf:K3/FAR.frequencyKhz", "as": "mhz"},
+      {"item": "FAR DME channel", "printed": "109", "value": "vhf:K3/FAR.channel", "as": "channel"}
+    ]
+  },
+  {
+    "airport": "KFAR", "chart": "VOR RWY 36", "revision": "26358",
+    "checks": [
+      {"item": "FAR VOR frequency", "printed": "116.2", "value": "vhf:K3/FAR.frequencyKhz", "as": "mhz"},
+      {"item": "FAR DME channel", "printed": "109", "value": "vhf:K3/FAR.channel", "as": "channel"},
+      {"item": "Final approach course", "printed": "360°", "value": "approach:KFAR/S36.final[MAP].courseMag", "as": "course"},
+      {"item": "Rwy Ldg", "printed": "9001", "value": "runway:KFAR/18/36.lengthFt", "as": "feet"},
+      {"item": "TDZE", "printed": "899", "value": "runway:KFAR/36.touchdownZoneElevationFtMsl", "as": "feet"},
+      {"item": "Apt Elev", "printed": "901", "value": "airport:KFAR.elevationFtMsl", "as": "feet"},
+      {"item": "Arc start radial (HONET)", "printed": "270", "value": "approach:KFAR/S36.transitions[HONET].legs[KINNO].arc.startRadialMag", "as": "radial"},
+      {"item": "Arc start radial (WAGNI)", "printed": "101", "value": "approach:KFAR/S36.transitions[WAGNI].legs[KINNO].arc.startRadialMag", "as": "radial"},
+      {"item": "Arc end radial (KINNO)", "printed": "180", "value": "approach:KFAR/S36.transitions[HONET].legs[KINNO].arc.endRadialMag", "as": "radial"},
+      {"item": "Arc radius", "printed": "10", "value": "approach:KFAR/S36.transitions[HONET].legs[KINNO].arc.radiusNmi", "as": "nmi"},
+      {"item": "Altitude on the arc", "printed": "3500", "value": "approach:KFAR/S36.transitions[HONET].legs[KINNO].altitude.ftMsl", "as": "feet"},
+      {"item": "STABS on the FAR DME", "printed": "7", "value": "approach:KFAR/S36.final[STABS].navaidFix.distanceNmi", "as": "nmi"},
+      {"item": "Altitude at STABS", "printed": "1600", "value": "approach:KFAR/S36.final[STABS].altitude.ftMsl", "as": "feet"},
+      {"item": "MAP on the FAR DME", "printed": "9.4", "value": "approach:KFAR/S36.final[MAP].navaidFix.distanceNmi", "as": "nmi"},
+      {"item": "Holding pattern leg time", "printed": "1 min", "value": "approach:KFAR/S36.transitions[FAR].legs[FAR].hold.legMinutes", "as": "minutes"},
+      {"item": "Missed approach altitude", "printed": "3500", "value": "approach:KFAR/S36.missed[FAR].altitude.ftMsl", "as": "feet"},
+      {"item": "Inbound course of hold at FAR", "printed": "360°", "value": "approach:KFAR/S36.missed[FAR].hold.inboundCourseMag", "as": "course"}
+    ]
+  },
+  {
+    "airport": "KFAR", "chart": "RNAV (GPS) RWY 09", "revision": "26358",
+    "checks": [
+      {"item": "Final approach course", "printed": "086°", "value": "approach:KFAR/R09.missed[CA].courseMag", "as": "course"},
+      {"item": "Rwy Ldg", "printed": "6302", "value": "runway:KFAR/09/27.lengthFt", "as": "feet"},
+      {"item": "TDZE", "printed": "900", "value": "runway:KFAR/09.touchdownZoneElevationFtMsl", "as": "feet"},
+      {"item": "Apt Elev", "printed": "901", "value": "airport:KFAR.elevationFtMsl", "as": "feet"},
+      {"item": "Glidepath angle", "printed": "3.00°", "value": "approach:KFAR/R09.final[MAP].descentAngleDeg", "as": "angle"},
+      {"item": "Glidepath TCH", "printed": "42", "value": "runway:KFAR/09.electronicTch.heightFt", "as": "feet"},
+      {"item": "Altitude at EFIQU (FAF)", "printed": "2600", "value": "approach:KFAR/R09.final[EFIQU].altitude.ftMsl", "as": "feet"},
+      {"item": "Distance IDVIY to EFIQU", "printed": "7", "value": "distance(waypoint:KFAR/IDVIY, waypoint:KFAR/EFIQU)", "as": "nmi"},
+      {"item": "Missed approach altitude", "printed": "3500", "value": "approach:KFAR/R09.missed[IJKOM].altitude.ftMsl", "as": "feet"},
+      {"item": "Inbound course of hold at IJKOM", "printed": "267°", "value": "approach:KFAR/R09.missed[IJKOM].hold.inboundCourseMag", "as": "course"}
+    ]
+  },
+  {
+    "airport": "KFAR", "chart": "RNAV (GPS) RWY 18", "revision": "26358",
+    "checks": [
+      {"item": "Final approach course", "printed": "176°", "value": "approach:KFAR/R18.missed[CA].courseMag", "as": "course"},
+      {"item": "Rwy Ldg", "printed": "9001", "value": "runway:KFAR/18/36.lengthFt", "as": "feet"},
+      {"item": "TDZE", "printed": "900", "value": "runway:KFAR/18.touchdownZoneElevationFtMsl", "as": "feet"},
+      {"item": "Apt Elev", "printed": "901", "value": "airport:KFAR.elevationFtMsl", "as": "feet"},
+      {"item": "Glidepath angle", "printed": "3.00°", "value": "approach:KFAR/R18.final[MAP].descentAngleDeg", "as": "angle"},
+      {"item": "Glidepath TCH", "printed": "51", "value": "runway:KFAR/18.electronicTch.heightFt", "as": "feet"},
+      {"item": "Altitude at ROTOE (FAF)", "printed": "2600", "value": "approach:KFAR/R18.final[ROTOE].altitude.ftMsl", "as": "feet"},
+      {"item": "Distance MULEE to ROTOE", "printed": "6.5", "value": "distance(waypoint:KFAR/MULEE, waypoint:KFAR/ROTOE)", "as": "nmi"},
+      {"item": "Altitude at CINUX", "printed": "1360", "value": "approach:KFAR/R18.final[CINUX].altitude.ftMsl", "as": "feet"},
+      {"item": "Missed approach altitude", "printed": "3500", "value": "approach:KFAR/R18.missed[KOBME].altitude.ftMsl", "as": "feet"},
+      {"item": "Inbound course of hold at KOBME", "printed": "356°", "value": "approach:KFAR/R18.missed[KOBME].hold.inboundCourseMag", "as": "course"}
+    ]
+  },
+  {
+    "airport": "KFAR", "chart": "RNAV (GPS) RWY 27", "revision": "26358",
+    "checks": [
+      {"item": "Final approach course", "printed": "267°", "value": "approach:KFAR/R27.missed[CA].courseMag", "as": "course"},
+      {"item": "Rwy Ldg", "printed": "6302", "value": "runway:KFAR/09/27.lengthFt", "as": "feet"},
+      {"item": "TDZE", "printed": "899", "value": "runway:KFAR/27.touchdownZoneElevationFtMsl", "as": "feet"},
+      {"item": "Apt Elev", "printed": "901", "value": "airport:KFAR.elevationFtMsl", "as": "feet"},
+      {"item": "Glidepath angle", "printed": "3.00°", "value": "approach:KFAR/R27.final[MAP].descentAngleDeg", "as": "angle"},
+      {"item": "Glidepath TCH", "printed": "42", "value": "runway:KFAR/27.electronicTch.heightFt", "as": "feet"},
+      {"item": "Altitude at EHRUX (FAF)", "printed": "2600", "value": "approach:KFAR/R27.final[EHRUX].altitude.ftMsl", "as": "feet"},
+      {"item": "Distance IJKOM to EHRUX", "printed": "7", "value": "distance(waypoint:KFAR/IJKOM, waypoint:KFAR/EHRUX)", "as": "nmi"},
+      {"item": "Missed approach altitude", "printed": "3500", "value": "approach:KFAR/R27.missed[IDVIY].altitude.ftMsl", "as": "feet"},
+      {"item": "Inbound course of hold at IDVIY", "printed": "086°", "value": "approach:KFAR/R27.missed[IDVIY].hold.inboundCourseMag", "as": "course"}
+    ]
+  },
+  {
+    "airport": "KFAR", "chart": "RNAV (GPS) RWY 36", "revision": "26358",
+    "checks": [
+      {"item": "Final approach course", "printed": "356°", "value": "approach:KFAR/R36.missed[CA].courseMag", "as": "course"},
+      {"item": "Rwy Ldg", "printed": "9001", "value": "runway:KFAR/18/36.lengthFt", "as": "feet"},
+      {"item": "TDZE", "printed": "899", "value": "runway:KFAR/36.touchdownZoneElevationFtMsl", "as": "feet"},
+      {"item": "Apt Elev", "printed": "901", "value": "airport:KFAR.elevationFtMsl", "as": "feet"},
+      {"item": "Glidepath angle", "printed": "3.00°", "value": "approach:KFAR/R36.final[MAP].descentAngleDeg", "as": "angle"},
+      {"item": "Glidepath TCH", "printed": "55", "value": "runway:KFAR/36.electronicTch.heightFt", "as": "feet"},
+      {"item": "Altitude at HUBET (FAF)", "printed": "2600", "value": "approach:KFAR/R36.final[HUBET].altitude.ftMsl", "as": "feet"},
+      {"item": "Distance KOBME to HUBET", "printed": "6.5", "value": "distance(waypoint:KFAR/KOBME, waypoint:KFAR/HUBET)", "as": "nmi"},
+      {"item": "Missed approach altitude", "printed": "3500", "value": "approach:KFAR/R36.missed[MULEE].altitude.ftMsl", "as": "feet"},
+      {"item": "Inbound course of hold at MULEE", "printed": "176°", "value": "approach:KFAR/R36.missed[MULEE].hold.inboundCourseMag", "as": "course"}
+    ]
+  },
+  {
+    "airport": "KFAR", "chart": "AIRPORT DIAGRAM", "revision": "26358",
+    "checks": [
+      {"item": "Field elevation", "printed": "901", "value": "airport:KFAR.elevationFtMsl", "as": "feet"},
+      {"item": "Magnetic variation (east)", "printed": "4°", "value": "airport:KFAR.variationOfRecord", "as": "variation"},
+      {"item": "Year of variation", "printed": "2005", "value": "airport:KFAR.variationOfRecordEpochYear", "as": "number"},
+      {"item": "Length of 18/36", "printed": "9001", "value": "runway:KFAR/18/36.lengthFt", "as": "feet"},
+      {"item": "Width of 18/36", "printed": "150", "value": "runway:KFAR/18/36.widthFt", "as": "feet"},
+      {"item": "Length of 09/27", "printed": "6302", "value": "runway:KFAR/09/27.lengthFt", "as": "feet"},
+      {"item": "Width of 09/27", "printed": "100", "value": "runway:KFAR/09/27.widthFt", "as": "feet"},
+      {"item": "Length of 13/31", "printed": "3801", "value": "runway:KFAR/13/31.lengthFt", "as": "feet"},
+      {"item": "Width of 13/31", "printed": "75", "value": "runway:KFAR/13/31.widthFt", "as": "feet"},
+      {"item": "Elevation at 18 threshold", "printed": "900", "value": "runway:KFAR/18.thresholdElevationFtMsl", "as": "feet"},
+      {"item": "Magnetic bearing of 18", "printed": "176°", "value": "runway:KFAR/18.magneticBearing", "as": "course"},
+      {"item": "Elevation at 36 threshold", "printed": "899", "value": "runway:KFAR/36.thresholdElevationFtMsl", "as": "feet"},
+      {"item": "Magnetic bearing of 36", "printed": "356°", "value": "runway:KFAR/36.magneticBearing", "as": "course"},
+      {"item": "Elevation at 09 threshold", "printed": "896", "value": "runway:KFAR/09.thresholdElevationFtMsl", "as": "feet"},
+      {"item": "Magnetic bearing of 09", "printed": "086°", "value": "runway:KFAR/09.magneticBearing", "as": "course"},
+      {"item": "Elevation at 27 threshold", "printed": "899", "value": "runway:KFAR/27.thresholdElevationFtMsl", "as": "feet"},
+      {"item": "Magnetic bearing of 27", "printed": "266°", "value": "runway:KFAR/27.magneticBearing", "as": "course"},
+      {"item": "Elevation at 13 threshold", "printed": "901", "value": "runway:KFAR/13.thresholdElevationFtMsl", "as": "feet"},
+      {"item": "Magnetic bearing of 13", "printed": "133°", "value": "runway:KFAR/13.magneticBearing", "as": "course"},
+      {"item": "Elevation at 31 threshold", "printed": "899", "value": "runway:KFAR/31.thresholdElevationFtMsl", "as": "feet"},
+      {"item": "Magnetic bearing of 31", "printed": "313°", "value": "runway:KFAR/31.magneticBearing", "as": "course"},
+      {"item": "Clearance delivery", "printed": "121.9", "value": "airport:KFAR.frequencies[CD].frequencyKhz", "as": "mhz"}
+    ]
+  }
+]

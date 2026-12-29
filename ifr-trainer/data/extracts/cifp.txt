@@ -1,0 +1,320 @@
+HDR|HDR01FAACIFP18      001P013203981082613  03-DEC-202612:18:09  U.S.A. DOT FAA                                                6D1B9ABD
+HDR|HDR02                                 FEDERAL AVIATION ADMINISTRATION                                                               
+HDR|HDR03                                 AERONAUTICAL INFORMATION SERVICES                                                             
+HDR|HDR04                                 CODED INSTRUMENT FLIGHT PROCEDURES VOLUME 2613  EFFECTIVE 24 DEC 2026                         
+HDR|HDR05                                 REPORT DATA ERRORS TO FAA                 TEL 800 638 8972                                    
+25201|SUSAD        DTL   K3011120VDTW N46493189W095531436    N46493189W095531436E0020013850     NARDETROIT LAKES                 251962102
+25204|SUSAD        DVL   K3011475 DHW                    DVL N48065480W098544506E0041014482     NARDEVILS LAKE                   251992605
+25271|SUSAD        FAR   K3011620VDHW N46451201W096510475    N46451201W096510475E0090009092     NARFARGO                         252661805
+25279|SUSAD        FFM   K3011040VDTW N46172167W096092452    N46172167W096092452E0050012010     NARFERGUS FALLS                  252741605
+25333|SUSAD        GFK   K3011430VDHW N47571740W097110733    N47571740W097110733E0090008402     NARGRAND FORKS                   253282106
+25397|SUSAD        HML   K3011240 THW                    HML N48520907W097070445E0090007972     NARHUMBOLDT                      253922112
+25478|SUSAD        JMS   K3011450VDLW N46555834W098404357    N46555834W098404357E0040014931     NARJAMESTOWN                     254731713
+25740|SUSAD        PKD   K3011060 DLW                    PKD N46535311W095041564E0012014721     NARPARK RAPIDS                   257352403
+25787|SUSAD        RDR   K3011640 THW                    RDR N47572540W097242168E0030009042     NARRED RIVER                     257822306
+25938|SUSAD        TVF   K3011445VDLW N48040953W096111131    N48040953W096111131E0080011141     NARTHIEF RIVER FALLS             259332609
+26275|SUSAD KFARK3 IFAR  K3011030 ITW                    IFARN46561378W096490169E0040009000     NARHECTOR INTL                   262701711
+26314|SUSAD KGFKK3 IGFK  K3010910 ITW                    IGFKN47574329W097104859E0060008470     NARGRAND FORKS INTL              263091706
+26873|SUSADB       AA    K3003650HOLW N47003259W096485466                       E0040           NARKENIE                         268681805
+26965|SUSADB       FF    K3003370HOMW N46131134W096032767                       E0050           NARHAMRE                         269601908
+26983|SUSADB       GF    K3003450HOLW N47504727W097105346                       E0060           NARHISER                         269781708
+27420|SUSAEAENRT   AGECU K30    W     N47513073W097240292                       E0030     NAR           AGECU-MIL                274152504
+27538|SUSAEAENRT   AKERZ K30    W     N46471100W096390700                       E0024     NAR           AKERZ                    275332605
+27544|SUSAEAENRT   AKKIF K30    W   L N47374560W096305963                       E0023     NAR           AKKIF                    275392504
+27922|SUSAEAENRT   APIYO K30    R     N48090115W097072371                       E0027     NAR           APIYO                    279172605
+27938|SUSAEAENRT   APRIW K30    C   L N46562028W096235573                       E0022     NAR           APRIW                    279332605
+28544|SUSAEAENRT   BAPVE K30    R     N47522724W097233509                       E0030     NAR           BAPVE-MIL                285392403
+28913|SUSAEAENRT   BETRA K30    C   L N47322092W096200232                       E0021     NAR           BETRA                    289082605
+29021|SUSAEAENRT   BIGBA K30    R     N47423086W097220237                       E0029     NAR           BIGBA-MIL                290162605
+29095|SUSAEAENRT   BISCA K30    W   L N47594577W097360926                       E0031     NAR           BISCA                    290902605
+29158|SUSAEAENRT   BLANN K30    R     N47223799W097185869                       E0029     NAR           BLANN-MIL                291532605
+29198|SUSAEAENRT   BLITS K30    R     N48021065W097093436                       E0028     NAR           BLITS                    291932504
+29306|SUSAEAENRT   BODDI K30    R     N48122139W097222440                       E0029     NAR           BODDI-MIL                293012605
+29895|SUSAEAENRT   BUUBU K30    R     N47502796W097231650                       E0030     NAR           BUUBU-MIL                298902403
+30171|SUSAEAENRT   CANLI K30    R     N47512525W097240293                       E0030     NAR           CANLI-MIL                301662504
+30591|SUSAEAENRT   CENVI K30    W     N48082177W097234690                       E0030     NAR           CENVI                    305862403
+31201|SUSAEAENRT   CHAFE K30    C   L N46483387W097232446                       E0030     NAR           CHAFE                    311962504
+31383|SUSAEAENRT   CICLO K30    W     N46485358W096553275                       E0026     NAR           CICLO                    313782605
+31407|SUSAEAENRT   CIGNA K30    R     N48031549W097240293                       E0030     NAR           CIGNA-MIL                314022504
+31422|SUSAEAENRT   CIKVA K30    W     N46520365W096530095                       E0026     NAR           CIKVA                    314172504
+32459|SUSAEAENRT   CUSTM K30    W     N48062000W097260000                       E0030     NAR           CUSTM-MIL                324542607
+32721|SUSAEAENRT   DAYAV K30    R   L N46394505W096572749                       E0027     NAR           DAYAV                    327162403
+33094|SUSAEAENRT   DITRE K30    C   L N47590265W097284728                       E0030     NAR           DITRE                    330892605
+33623|SUSAEAENRT   DUMBE K30    C     N47422936W097261782                       E0030     NAR           DUMBE-MIL                336182605
+34089|SUSAEAENRT   ELECI K30    R     N48172456W097240291                       E0030     NAR           ELECI-MIL                340842403
+34179|SUSAEAENRT   ELVAW K30    R     N47545444W097104273                       E0028     NAR           ELVAW                    341742504
+34710|SUSAEAENRT   FAMDA K30    R     N47372619W097240291                       E0030     NAR           FAMDA-MIL                347052504
+34777|SUSAEAENRT   FARKS K30    C     N47242635W097021899                       E0027     NAR           FARKS                    347722605
+34792|SUSAEAENRT   FAROB K30    W     N48133400W097415700                       E0032     NAR           FAROB                    347872504
+34834|SUSAEAENRT   FATLA K30    W     N46504855W096532657                       E0026     NAR           FATLA                    348292605
+34994|SUSAEAENRT   FEMAT K30    R     N47403158W097214390                       E0029     NAR           FEMAT-MIL                349892605
+35773|SUSAEAENRT   FRISK K30    C     N48122469W097244515                       E0030     NAR           FRISK-MIL                357682504
+36094|SUSAEAENRT   GELPE K30    W     N48061795W097330454                       E0031     NAR           GELPE                    360892504
+36095|SUSAEAENRT   GEMBE K30    R     N48042354W097232709                       E0030     NAR           GEMBE-MIL                360902403
+36324|SUSAEAENRT   GLIIB K30    C     N48092484W097240291                       E0030     NAR           GLIIB-MIL                363192403
+36486|SUSAEAENRT   GORGY K30    R     N47070070W096465787                       E0025     NAR           GORGY                    364812605
+36656|SUSAEAENRT   GRIIF K30    W     N47525500W097333000                       E0031     NAR           GRIIF-MIL                366512607
+36979|SUSAEAENRT   HAKEN K30    R     N48142085W097220869                       E0029     NAR           HAKEN-MIL                369742605
+37084|SUSAEAENRT   HANNY K30    W     N47050500W096434000                       E0025     NAR           HANNY                    370792405
+37388|SUSAEAENRT   HEHRS K30    W     N46532400W097040100                       E0027     NAR           HEHRS                    373832605
+37859|SUSAEAENRT   HISER K30    R     N47504702W097105272                       E0028     NAR           HISER                    378542605
+38001|SUSAEAENRT   HOGER K30    W     N48031126W097240291                       E0030     NAR           HOGER-MIL                379962504
+38112|SUSAEAENRT   HONET K30    R   L N46464305W097052752                       E0028     NAR           HONET                    381072403
+38118|SUSAEAENRT   HONNE K30    C     N47452596W097240294                       E0030     NAR           HONNE-MIL                381132504
+39009|SUSAEAENRT   IRILE K30    C   L N47011528W096273957                       E0023     NAR           IRILE                    390042403
+40104|SUSAEAENRT   JIXIR K30    W   L N47485352W096534476                       E0026     NAR           JIXIR                    400992504
+40177|SUSAEAENRT   JOCOR K30    C   L N47373930W097053426                       E0027     NAR           JOCOR                    401722605
+40201|SUSAEAENRT   JOEEI K30    W     N47562500W097275800                       E0030     NAR           JOEEI-MIL                401962607
+41136|SUSAEAENRT   KEETN K30    W     N46355453W096513763                       E0026     NAR           KEETN                    411312611
+41187|SUSAEAENRT   KENIE K30    R     N47003350W096485468                       E0025     NAR           KENIE                    411822605
+41443|SUSAEAENRT   KIDSE K30    R     N47560848W097240294                       E0030     NAR           KIDSE-MIL                414382504
+41694|SUSAEAENRT   KLIIF K30    R     N47571752W097344644                       E0031     NAR           KLIIF-MIL                416892605
+42285|SUSAEAENRT   KTKAT K30    W     N47405570W097241651                       E0030     NAR           KTKAT                    422802504
+43975|SUSAEAENRT   MANZA K30    R     N48023508W097105217                       E0028     NAR           MANZA                    439702504
+44727|SUSAEAENRT   MOLEY K30    W     N47594500W097275500                       E0030     NAR           MOLEY-MIL                447222607
+44947|SUSAEAENRT   MUDBE K30    R     N47560192W097240861                       E0030     NAR           MUDBE-MIL                449422504
+45050|SUSAEAENRT   MUSLL K30    W     N46502731W096501348                       E0026     NAR           MUSLL                    450452406
+45901|SUSAEAENRT   ODSEW K30    W     N46431936W096584437                       E0027     NAR           ODSEW                    458962504
+45966|SUSAEAENRT   OGICO K30    W     N46460305W097024695                       E0027     NAR           OGICO                    459612605
+46216|SUSAEAENRT   ONAYU K30    R     N47581290W097105238                       E0028     NAR           ONAYU                    462112504
+46243|SUSAEAENRT   ONNAE K30    R     N48030933W097091571                       E0028     NAR           ONNAE                    462382504
+46287|SUSAEAENRT   OPETE K30    W     N48131698W097234495                       E0030     NAR           OPETE                    462822403
+46774|SUSAEAENRT   PARCR K30    R     N48003035W097413742                       E0032     NAR           PARCR-MIL                467692504
+46790|SUSAEAENRT   PAROC K30    R     N47591293W097240765                       E0030     NAR           PAROC-MIL                467852504
+46844|SUSAEAENRT   PAWSS K30    C   L N47045105W096562719                       E0026     NAR           PAWSS                    468392605
+47106|SUSAEAENRT   PHLID K30    W     N46541851W096565557                       E0026     NAR           PHLID                    471012605
+47440|SUSAEAENRT   POLLY K30    R     N47502081W097095131                       E0028     NAR           POLLY                    474352504
+48162|SUSAEAENRT   REDTD K30    W     N46540011W097020065                       E0027     NAR           REDTD                    481572605
+48256|SUSAEAENRT   REPPR K30    W     N48021000W097333000                       E0031     NAR           REPPR-MIL                482512607
+48499|SUSAEAENRT   ROAXE K30    W     N47490000W097260000                       E0030     NAR           ROAXE-MIL                484942607
+48586|SUSAEAENRT   ROLAG K30    C   L N46481336W096140453                       E0021     NAR           ROLAG                    485812504
+48616|SUSAEAENRT   RONIE K30    R     N47464176W097024612                       E0027     NAR           RONIE                    486112504
+48646|SUSAEAENRT   ROPBO K30    C   L N47592174W096533192                       E0026     NAR           ROPBO                    486412403
+48866|SUSAEAENRT   RUSTD K30    W   L N46253193W096542320                       E0026     NAR           RUSTD                    488612605
+49453|SUSAEAENRT   SHELS K30    C   L N47261635W096465083                       E0025     NAR           SHELS                    494482504
+50483|SUSAEAENRT   SVEEN K30    W     N47593000W097221800                       E0029     NAR           SVEEN-MIL                504782607
+50666|SUSAEAENRT   TANKP K30    W     N46574762W096572229                       E0026     NAR           TANKP                    506612605
+50831|SUSAEAENRT   TECDU K30    W     N46462985W096581036                       E0027     NAR           TECDU                    508262403
+51080|SUSAEAENRT   TIMMI K30    R     N48074640W097022623                       E0027     NAR           TIMMI                    510752504
+51464|SUSAEAENRT   TTAIL K30    W   H N46412800W096410900                       E0024     NAR           TTAIL                    514592605
+51758|SUSAEAENRT   UGACU K30    C   L N48021166W096284994                       E0022     NAR           UGACU                    517532605
+51854|SUSAEAENRT   UNIZY K30    C   L N47323524W097475050                       E0033     NAR           UNIZY                    518492504
+53050|SUSAEAENRT   WAGNI K30    R   L N46414616W096372568                       E0024     NAR           WAGNI                    530452605
+53139|SUSAEAENRT   WAMGA K30    R     N47591260W097240291                       E0030     NAR           WAMGA-MIL                531342504
+53924|SUSAEAENRT   WIRDE K30    C   L N46363770W096331223                       E0023     NAR           WIRDE                    539192605
+54454|SUSAEAENRT   WUSIK K30    R     N47591462W097105233                       E0028     NAR           WUSIK                    544492504
+54469|SUSAEAENRT   WUTSO K30    W   L N48145973W097094894                       E0028     NAR           WUTSO                    544642504
+54728|SUSAEAENRT   YILUV K30    R   L N46363426W096170026                       E0021     NAR           YILUV                    547232605
+55076|SUSAEAENRT   ZARMA K30    W     N47463888W097241195                       E0030     NAR           ZARMA                    550712504
+188498|SUSAP KFARK3AFAR     0     090YHN46551430W096485670E004000901         1800018000C    MNAR    HECTOR INTL                   884941805
+188499|SUSAP KFARK3CCINUX K30    W     N46571628W096485705                       E0025     NAR           CINUX                    884952605
+188500|SUSAP KFARK3CEFIQU K30    W     N46554001W096571520                       E0026     NAR           EFIQU                    884962605
+188501|SUSAP KFARK3CEHRUX K30    W     N46553425W096403140                       E0024     NAR           EHRUX                    884972605
+188502|SUSAP KFARK3CHUBET K30    W     N46492417W096490270                       E0025     NAR           HUBET                    884982605
+188503|SUSAP KFARK3CIBORE K30    W     N47073662W096573682                       E0026     NAR           IBORE                    884992605
+188504|SUSAP KFARK3CIDVIY K30    W     N46554232W097072813                       E0028     NAR           IDVIY                    885002504
+188505|SUSAP KFARK3CIJKOM K30    W     N46552953W096301876                       E0023     NAR           IJKOM                    885012605
+188506|SUSAP KFARK3CKINNO K30    R     N46351977W096532089                       E0026     NAR           KINNO                    885022605
+188507|SUSAP KFARK3CKOBME K30    W     N46425435W096490734                       E0025     NAR           KOBME                    885032605
+188508|SUSAP KFARK3CMULEE K30    W     N47073401W096484962                       E0025     NAR           MULEE                    885042605
+188509|SUSAP KFARK3COBTIE K30    R     N46484189W096490320                       E0025     NAR           OBTIE                    885052605
+188510|SUSAP KFARK3CRIDUE K30    W     N46425697W096575053                       E0027     NAR           RIDUE                    885062403
+188511|SUSAP KFARK3CROTOE K30    W     N47010449W096485431                       E0025     NAR           ROTOE                    885072605
+188512|SUSAP KFARK3CSTABS K30    R     N46520698W096493126                       E0025     NAR           STABS                    885082605
+188513|SUSAP KFARK3CTULOE K30    W     N46425107W096402417                       E0024     NAR           TULOE                    885092605
+188514|SUSAP KFARK3CWOLUV K30    R     N46381969W096491062                       E0025     NAR           WOLUV                    885102605
+188515|SUSAP KFARK3CZUMPI K30    W     N47073072W096400243                       E0024     NAR           ZUMPI                    885112605
+188516|SUSAP KFARK3FI36   AAA    010AA   K3PN0N       IF                                             18000                 0 DS   885122412
+188517|SUSAP KFARK3FI36   AAA    020FAR  K3D 0V       TF                                 + 02800                           0 DS   885132412
+188518|SUSAP KFARK3FI36   AAA    030DAYAVK3EA0E  A    TF                                 + 02800                           0 DS   885142412
+188519|SUSAP KFARK3FI36   AAA    040WOLUVK3PC0EE BL   AF FAR K3      160200702099    D   + 02800                           0 DS   885152412
+188520|SUSAP KFARK3FI36   I      010WOLUVK3PC0E  I    IF IFARK3      17650179        PI  J 028000280018000                 0 NS   885161310
+188521|SUSAP KFARK3FI36   I      020OBTIEK3PC0E  F    CF IFARK3      1765007535600104PI  H 0280002800            FAR   K3D 0 NS   885172106
+188522|SUSAP KFARK3FI36   I      030RW36 K3PG0GY M    CF IFARK3      1765001735600058PI    00954             -300          0 NS   885181711
+188523|SUSAP KFARK3FI36   I      040AA   K3PN0NYM     DF                                 + 02500                           0 NS   885191112
+188524|SUSAP KFARK3FI36   I      050AA   K3PN0NE  R   HM                     1765T010    + 02500                           0 NS   885201112
+188525|SUSAP KFARK3FL36   AAA    010AA   K3PN0N       IF                                             18000                 0 DS   885212412
+188526|SUSAP KFARK3FL36   AAA    020FAR  K3D 0V       TF                                 + 02800                           0 DS   885222412
+188527|SUSAP KFARK3FL36   AAA    030DAYAVK3EA0E  A    TF                                 + 02800                           0 DS   885232412
+188528|SUSAP KFARK3FL36   AAA    040WOLUVK3PC0EE BL   AF FAR K3      160200702099    D   + 02800                           0 DS   885242412
+188529|SUSAP KFARK3FL36   L      010WOLUVK3PC0E  I    IF IFARK3      17650179        PI  + 02800     18000                 0 NS   885251404
+188530|SUSAP KFARK3FL36   L      020OBTIEK3PC0E  F    CF IFARK3      1765007535600104PI  + 02800                 FAR   K3D 0 NS   885261711
+188531|SUSAP KFARK3FL36   L      030RW36 K3PG0GY M    CF IFARK3      1765001735600058PI    00954             -301          0 NS   885271711
+188532|SUSAP KFARK3FL36   L      040AA   K3PN0NYM     DF                                 + 02500                           0 NS   885281404
+188533|SUSAP KFARK3FL36   L      050AA   K3PN0NE  R   HM                     1765T010    + 02500                           0 NS   885291404
+188534|SUSAP KFARK3FR09   AIDVIY 010IDVIYK3PC0EE AR   HF                     08630040    + 03500     18000                 A JS   885301310
+188535|SUSAP KFARK3FR09   R      010IDVIYK3PC0E  I    IF                                 + 03500     18000                 A JS   885311310
+188536|SUSAP KFARK3FR09   R      020EFIQUK3PC1E  F 010TF                                 + 02600                           A JS   885322412
+188537|SUSAP KFARK3FR09   R      020EFIQUK3PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   885331310
+188538|SUSAP KFARK3FR09   R      030RW09 K3PG0GY M 031TF                                   00938             -300          A JS   885342412
+188539|SUSAP KFARK3FR09   R      040         0  M     CA                     0864        + 01150                           A JS   885351506
+188540|SUSAP KFARK3FR09   R      050IJKOMK3PC0EY   010DF                                 + 03500                           A JS   885362412
+188541|SUSAP KFARK3FR09   R      060IJKOMK3PC0EE  R   HM                     26670040    + 03500                           A JS   885371310
+188542|SUSAP KFARK3FR18   AIBORE 010IBOREK3PC0E  A    IF                                             18000                 A JS   885381310
+188543|SUSAP KFARK3FR18   AIBORE 020MULEEK3PC0EE B 010TF                                 + 03500                           A JS   885392412
+188544|SUSAP KFARK3FR18   AMULEE 010MULEEK3PC0EE AR   HF                     17650080    + 03500     18000                 A JS   885401310
+188545|SUSAP KFARK3FR18   AZUMPI 010ZUMPIK3PC0E  A    IF                                             18000                 A JS   885411310
+188546|SUSAP KFARK3FR18   AZUMPI 020MULEEK3PC0EE B 010TF                                 + 03500                           A JS   885422412
+188547|SUSAP KFARK3FR18   R      010MULEEK3PC0E  I    IF                                 + 03500     18000                 A JS   885431310
+188548|SUSAP KFARK3FR18   R      020ROTOEK3PC1E  F 010TF                                 + 02600                           A JS   885442412
+188549|SUSAP KFARK3FR18   R      020ROTOEK3PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   885451310
+188550|SUSAP KFARK3FR18   R      021CINUXK3PC0E S  031TF                                 V 0136001366        -300          A JS   885462412
+188551|SUSAP KFARK3FR18   R      030RW18 K3PG0GY M 031TF                                   00951             -300          A JS   885472412
+188552|SUSAP KFARK3FR18   R      040         0  M     CA                     1765        + 01100                           A JS   885481004
+188553|SUSAP KFARK3FR18   R      050KOBMEK3PC0EY   010DF                                 + 03500                           A JS   885491310
+188554|SUSAP KFARK3FR18   R      060KOBMEK3PC0EE  R   HM                     35650080    + 03500                           A JS   885502412
+188555|SUSAP KFARK3FR27   AIJKOM 010IJKOMK3PC0EE AR   HF                     26670040    + 03500     18000                 A JS   885511310
+188556|SUSAP KFARK3FR27   R      010IJKOMK3PC0E  I    IF                                 + 03500     18000                 A JS   885521310
+188557|SUSAP KFARK3FR27   R      020EHRUXK3PC1E  F 010TF                                 + 02600                           A JS   885532412
+188558|SUSAP KFARK3FR27   R      020EHRUXK3PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   885541310
+188559|SUSAP KFARK3FR27   R      030RW27 K3PG0GY M 031TF                                   00941             -300          A JS   885552412
+188560|SUSAP KFARK3FR27   R      040         0  M     CA                     2666        + 01149                           A JS   885561506
+188561|SUSAP KFARK3FR27   R      050IDVIYK3PC0EY   010DF                                 + 03500                           A JS   885572412
+188562|SUSAP KFARK3FR27   R      060IDVIYK3PC0EE  R   HM                     08630040    + 03500                           A JS   885581310
+188563|SUSAP KFARK3FR36   AKOBME 010KOBMEK3PC0EE AR   HF                     35600080    + 03500     18000                 A JS   885591310
+188564|SUSAP KFARK3FR36   ARIDUE 010RIDUEK3PC0E  A    IF                                             18000                 A JS   885601310
+188565|SUSAP KFARK3FR36   ARIDUE 020KOBMEK3PC0EE B 010TF                                 + 03500                           A JS   885612412
+188566|SUSAP KFARK3FR36   ATULOE 010TULOEK3PC0E  A    IF                                             18000                 A JS   885621310
+188567|SUSAP KFARK3FR36   ATULOE 020KOBMEK3PC0EE B 010TF                                 + 03500                           A JS   885632412
+188568|SUSAP KFARK3FR36   R      010KOBMEK3PC0E  I    IF                                 + 03500     18000                 A JS   885641310
+188569|SUSAP KFARK3FR36   R      020HUBETK3PC1E  F 010TF                                 + 02600                           A JS   885652412
+188570|SUSAP KFARK3FR36   R      020HUBETK3PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   885661310
+188571|SUSAP KFARK3FR36   R      030RW36 K3PG0GY M 031TF                                   00954             -300          A JS   885672412
+188572|SUSAP KFARK3FR36   R      040         0  M     CA                     3560        + 01150                           A JS   885680804
+188573|SUSAP KFARK3FR36   R      050MULEEK3PC0EY   010DF                                 + 03500                           A JS   885692412
+188574|SUSAP KFARK3FR36   R      060MULEEK3PC0EE  R   HM                     17650080    + 03500                           A JS   885701507
+188575|SUSAP KFARK3FS36   AFAR   010FAR  K3D 0VE AR   HF FAR K3      000000003598T010D   + 03500     18000                 0 NS   885712412
+188576|SUSAP KFARK3FS36   AHONET 010HONETK3EA0E  A    IF                                             18000                 0 DS   885722412
+188577|SUSAP KFARK3FS36   AHONET 020KINNOK3PC0E  BL   AF FAR K3      180001002698    D   + 03500                           0 DS   885732412
+188578|SUSAP KFARK3FS36   AHONET 030FAR  K3D 0VE      TF                                 + 03500                           0 DS   885742412
+188579|SUSAP KFARK3FS36   AWAGNI 010WAGNIK3EA0E  A    IF                                             18000                 0 DS   885752412
+188580|SUSAP KFARK3FS36   AWAGNI 020KINNOK3PC0E  BR   AF FAR K3      180001001010    D   + 03500                           0 DS   885762412
+188581|SUSAP KFARK3FS36   AWAGNI 030FAR  K3D 0VE      TF                                 + 03500                           0 DS   885772412
+188582|SUSAP KFARK3FS36   S      020FAR  K3D 0V  F    IF FAR K3      00000000        D   + 03500     18000       FAR   K3D 0 NS   885781401
+188583|SUSAP KFARK3FS36   S      021STABSK3PC0E S     CF FAR K3      3598007035980070D   + 01600                           0 NS   885792412
+188584|SUSAP KFARK3FS36   S      030RW36 K3PG0GY M    CF FAR K3      3598009435980024D     00954              000          0 NS   885802412
+188585|SUSAP KFARK3FS36   S      040         0  M     CA                     3598        + 01301                           0 NS   885811401
+188586|SUSAP KFARK3FS36   S      050FAR  K3D 0VY  L   DF                                 + 03500                           0 NS   885821401
+188587|SUSAP KFARK3FS36   S      060FAR  K3D 0VE  R   HM                     3598T010    + 03500                           0 NS   885831401
+188588|SUSAP KFARK3GRW09    0063020860 N46553770W096493837               00896000042100R                                          885841309
+188589|SUSAP KFARK3GRW13    0038011330 N46545085W096491736               00901000050075D                                          885851301
+188590|SUSAP KFARK3GRW18    0090011760 N46555832W096485799               00900000051150I                                          885861113
+188591|SUSAP KFARK3GRW27    0063022660 N46553718W096480758               00899000042100R                                          885871805
+188592|SUSAP KFARK3GRW31    0038013130 N46542327W096484024               00899000050075D                                          885881612
+188593|SUSAP KFARK3GRW36    0090013560 N46542949W096485905         +0247700899000055150IIFAR1                                     885891711
+188594|SUSAP KFARK3IIFAR1   011030RW36 N46561263W0964857813565N46543982W0964853021449 10500384300E00405500897                     885902412
+200366|SUSAP KGFKK3AGFK     0     073YHN47565233W097103247E006000845         1800018000C    MNAR    GRAND FORKS INTL              003632607
+200367|SUSAP KGFKK3CARIDE K30    W     N47570835W097191368                       E0029     NAR           ARIDE                    003642605
+200368|SUSAP KGFKK3CBALEE K30    W     N47570858W097140537                       E0028     NAR           BALEE                    003652605
+200369|SUSAP KGFKK3CBAYYG K30    W     N47452901W097095906                       E0028     NAR           BAYYG                    003662506
+200370|SUSAP KGFKK3CDUCEV K30    W     N47570726W097275506                       E0030     NAR           DUCEV                    003672605
+200371|SUSAP KGFKK3CERIXE K30    W     N47450556W097105280                       E0028     NAR           ERIXE                    003682605
+200372|SUSAP KGFKK3CEYWUS K30    C     N48080320W096534190                       E0026     NAR           EYWUS                    003692403
+200373|SUSAP KGFKK3CFODIB K30    W     N48090702W097105206                       E0028     NAR           FODIB                    003702504
+200374|SUSAP KGFKK3CHOKKS K30    W     N48083833W097095766                       E0028     NAR           HOKKS                    003712506
+200375|SUSAP KGFKK3CIGIME K30    W     N47450543W097181738                       E0029     NAR           IGIME                    003722605
+200376|SUSAP KGFKK3CJAGBI K30    W     N47510549W097105261                       E0028     NAR           JAGBI                    003732605
+200377|SUSAP KGFKK3CJMKNG K30    W     N47570830W097025986                       E0027     NAR           JMKNG                    003742504
+200378|SUSAP KGFKK3CNORTT K30    W     N47514078W097095868                       E0028     NAR           NORTT                    003752506
+200379|SUSAP KGFKK3CODIEE K30    W     N48015071W097095807                       E0028     NAR           ODIEE                    003762506
+200380|SUSAP KGFKK3CROKKS K30    W     N47570855W097074575                       E0028     NAR           ROKKS                    003772411
+200381|SUSAP KGFKK3CRULLO K30    W     N48023528W097105226                       E0028     NAR           RULLO                    003782504
+200382|SUSAP KGFKK3CSSNOE K30    W     N47583866W097095826                       E0028     NAR           SSNOE                    003792506
+200383|SUSAP KGFKK3CURBAH K30    W     N47570738W096535538                       E0026     NAR           URBAH                    003802504
+200384|SUSAP KGFKK3CWIXAG K30    W     N48090646W097010066                       E0027     NAR           WIXAG                    003812403
+200385|SUSAP KGFKK3CYASHR K30    W     N47544907W097095849                       E0028     NAR           YASHR                    003822506
+200386|SUSAP KGFKK3FR09L  ABISCA 010BISCAK3EA0E  A    IF                                             18000                 A JS   003831106
+200387|SUSAP KGFKK3FR09L  ABISCA 020DUCEVK3PC0EE B 010TF                                 + 04000                           A JS   003842004
+200388|SUSAP KGFKK3FR09L  AGFK   010GFK  K3D 0V       IF                                             18000                 A JS   003851106
+200389|SUSAP KGFKK3FR09L  AGFK   020DUCEVK3PC0EY   010TF                                 + 04000                           A JS   003862004
+200390|SUSAP KGFKK3FR09L  AGFK   030DUCEVK3PC0EE AR   HF                     08380040    + 04000                           A JS   003871310
+200391|SUSAP KGFKK3FR09L  AUNIZY 010UNIZYK3EA0E  A    IF                                             18000                 A JS   003881106
+200392|SUSAP KGFKK3FR09L  AUNIZY 020DUCEVK3PC0EE B 010TF                                 + 04000                           A JS   003892004
+200393|SUSAP KGFKK3FR09L  R      010DUCEVK3PC0E  I    IF                                 + 04000     18000                 A JS   003901310
+200394|SUSAP KGFKK3FR09L  R      020ARIDEK3PC1E  F 010TF                                 + 02500                 RW09L K3PGA JS   003912004
+200395|SUSAP KGFKK3FR09L  R      020ARIDEK3PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   003921310
+200396|SUSAP KGFKK3FR09L  R      021BALEEK3PC0E S  031TF                                 V 0140001400        -300          A JS   003932411
+200397|SUSAP KGFKK3FR09L  R      030RW09LK3PG0GY M 031TF                                   00890             -300          A JS   003942411
+200398|SUSAP KGFKK3FR09L  R      040         0  M     CA                     0839        + 01045                           A JS   003952411
+200399|SUSAP KGFKK3FR09L  R      050URBAHK3PC0EY   010DF                                 + 02800                           A JS   003961310
+200400|SUSAP KGFKK3FR09L  R      060URBAHK3PC0EE  R   HM                     26420040    + 02800                           A JS   003972004
+200401|SUSAP KGFKK3FR17L  AGFK   010GFK  K3D 0V       IF                                             18000                 A JS   003982506
+200402|SUSAP KGFKK3FR17L  AGFK   020HOKKSK3PC0EY   010TF                                 + 02600                           A JS   003992506
+200403|SUSAP KGFKK3FR17L  AGFK   030HOKKSK3PC0EE AR   HF                     17400040    + 02600                           A JS   004002506
+200404|SUSAP KGFKK3FR17L  AWUTSO 010WUTSOK3EA0E  A    IF                                             18000                 A JS   004012506
+200405|SUSAP KGFKK3FR17L  AWUTSO 020HOKKSK3PC0EE B 010TF                                 + 02600                           A JS   004022506
+200406|SUSAP KGFKK3FR17L  R      010HOKKSK3PC0E  I    IF                                 + 02600     18000                 A JS   004032506
+200407|SUSAP KGFKK3FR17L  R      020ODIEEK3PC1E  F 010TF                                 + 02400                 RW17L K3PGA JS   004042506
+200408|SUSAP KGFKK3FR17L  R      020ODIEEK3PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   004052506
+200409|SUSAP KGFKK3FR17L  R      021SSNOEK3PC0E S  031TF                                 V 0138001380        -300          A JS   004062506
+200410|SUSAP KGFKK3FR17L  R      030RW17LK3PG0GY M 031TF                                   00882             -300          A JS   004072506
+200411|SUSAP KGFKK3FR17L  R      040         0  M     CA                     1740        + 01093                           A JS   004082506
+200412|SUSAP KGFKK3FR17L  R      050BAYYGK3PC0EY   010DF                                 + 02600                           A JS   004092506
+200413|SUSAP KGFKK3FR17L  R      060BAYYGK3PC0EE  R   HM                     35400040    + 02600                           A JS   004102506
+200414|SUSAP KGFKK3FR17R  AEYWUS 010EYWUSK3PC0E       IF                                             18000                 A JS   004112308
+200415|SUSAP KGFKK3FR17R  AEYWUS 020WIXAGK3PC0E  A 010TF                                 + 02600                           A JS   004122311
+200416|SUSAP KGFKK3FR17R  AEYWUS 030FODIBK3PC0EE B 010TF                                 + 02600                           A JS   004132311
+200417|SUSAP KGFKK3FR17R  AGFK   010GFK  K3D 0V       IF                                             18000                 A JS   004140804
+200418|SUSAP KGFKK3FR17R  AGFK   020FODIBK3PC0EY   010TF                                 + 02600                           A JS   004152311
+200419|SUSAP KGFKK3FR17R  AGFK   030FODIBK3PC0EE AR   HF                     17400040    + 02600                           A JS   004161901
+200420|SUSAP KGFKK3FR17R  AWUTSO 010WUTSOK3EA0E  A    IF                                             18000                 A JS   004170804
+200421|SUSAP KGFKK3FR17R  AWUTSO 020FODIBK3PC0EE B 010TF                                 + 02600                           A JS   004182311
+200422|SUSAP KGFKK3FR17R  R      010FODIBK3PC0E  I    IF                                 + 02600     18000                 A JS   004191310
+200423|SUSAP KGFKK3FR17R  R      020RULLOK3PC1E  F 010TF                                 + 02500                 RW17R K3PGA JS   004202311
+200424|SUSAP KGFKK3FR17R  R      020RULLOK3PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   004211310
+200425|SUSAP KGFKK3FR17R  R      030RW17RK3PG0GY M 031TF                                   00896             -300          A JS   004222311
+200426|SUSAP KGFKK3FR17R  R      040         0  M     CA                     1740        + 01043                           A JS   004231901
+200427|SUSAP KGFKK3FR17R  R      050ERIXEK3PC0EY   010DF                                 + 02600                           A JS   004241901
+200428|SUSAP KGFKK3FR17R  R      060ERIXEK3PC0EE  R   HM                     35400040    + 02600                           A JS   004251901
+200429|SUSAP KGFKK3FR27R  AEYWUS 010EYWUSK3PC0E  A    IF                                             18000                 A JS   004262308
+200430|SUSAP KGFKK3FR27R  AEYWUS 020URBAHK3PC0EE B 010TF                                 + 02800                           A JS   004272004
+200431|SUSAP KGFKK3FR27R  AGFK   010GFK  K3D 0V       IF                                             18000                 A JS   004281106
+200432|SUSAP KGFKK3FR27R  AGFK   020URBAHK3PC0EY   010TF                                 + 02800                           A JS   004292004
+200433|SUSAP KGFKK3FR27R  AGFK   030URBAHK3PC0EE AR   HF                     26420040    + 02800                           A JS   004301310
+200434|SUSAP KGFKK3FR27R  AJIXIR 010JIXIRK3EA0E  A    IF                                             18000                 A JS   004311106
+200435|SUSAP KGFKK3FR27R  AJIXIR 020URBAHK3PC0EE B 010TF                                 + 02800                           A JS   004322004
+200436|SUSAP KGFKK3FR27R  R      010URBAHK3PC0E  I    IF                                 + 02800     18000                 A JS   004331310
+200437|SUSAP KGFKK3FR27R  R      020JMKNGK3PC1E  F 010TF                                 + 02400                 RW27R K3PGA JS   004342004
+200438|SUSAP KGFKK3FR27R  R      020JMKNGK3PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   004352411
+200439|SUSAP KGFKK3FR27R  R      021ROKKSK3PC0E S  031TF                                 V 0138001380        -300          A JS   004362411
+200440|SUSAP KGFKK3FR27R  R      030RW27RK3PG0GY M 031TF                                   00887             -300          A JS   004372411
+200441|SUSAP KGFKK3FR27R  R      040         0  M     CA                     2641        + 01043                           A JS   004382411
+200442|SUSAP KGFKK3FR27R  R      050DUCEVK3PC0EY   010DF                                 + 04000                           A JS   004391310
+200443|SUSAP KGFKK3FR27R  R      060DUCEVK3PC0EE  R   HM                     08380040    + 04000                           A JS   004402004
+200444|SUSAP KGFKK3FR35L  AGFK   010GFK  K3D 0V       IF                                             18000                 A JS   004412311
+200445|SUSAP KGFKK3FR35L  AGFK   020ERIXEK3PC0EY   020TF                                 + 02600                           A JS   004422311
+200446|SUSAP KGFKK3FR35L  AGFK   030ERIXEK3PC0EE AR   HF                     35400040    + 02600                           A JS   004432311
+200447|SUSAP KGFKK3FR35L  ASHELS 010SHELSK3EA0E       IF                                             18000                 A JS   004442311
+200448|SUSAP KGFKK3FR35L  ASHELS 020JOCORK3EA0E  A 020TF                                 + 02600                           A JS   004452311
+200449|SUSAP KGFKK3FR35L  ASHELS 030ERIXEK3PC0EE B 010TF                                 + 02600                           A JS   004462311
+200450|SUSAP KGFKK3FR35L  AUNIZY 010UNIZYK3EA0E       IF                                             18000                 A JS   004472311
+200451|SUSAP KGFKK3FR35L  AUNIZY 020IGIMEK3PC0E  A 020TF                                 + 03000                           A JS   004482311
+200452|SUSAP KGFKK3FR35L  AUNIZY 030ERIXEK3PC0EE B 010TF                                 + 02600                           A JS   004492311
+200453|SUSAP KGFKK3FR35L  R      010ERIXEK3PC0E  I    IF                                 + 02600     18000                 A JS   004502311
+200454|SUSAP KGFKK3FR35L  R      020JAGBIK3PC1E  F 010TF                                 + 02600                 RW35L K3PGA JS   004512311
+200455|SUSAP KGFKK3FR35L  R      020JAGBIK3PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   004522311
+200456|SUSAP KGFKK3FR35L  R      030RW35LK3PG0GY M 031TF                                   00900             -300          A JS   004532311
+200457|SUSAP KGFKK3FR35L  R      040         0  M     CA                     3540        + 01095                           A JS   004542311
+200458|SUSAP KGFKK3FR35L  R      050FODIBK3PC0EY   010DF                                 + 02600                           A JS   004552311
+200459|SUSAP KGFKK3FR35L  R      060FODIBK3PC0EE  R   HM                     17400040    + 02600                           A JS   004562311
+200460|SUSAP KGFKK3FR35R  AGFK   010GFK  K3D 0V       IF                                             18000                 A JS   004572506
+200461|SUSAP KGFKK3FR35R  AGFK   020BAYYGK3PC0EY   010TF                                 + 02600                           A JS   004582506
+200462|SUSAP KGFKK3FR35R  AGFK   030BAYYGK3PC0EE AR   HF                     35400040    + 02600                           A JS   004592506
+200463|SUSAP KGFKK3FR35R  AJOCOR 010JOCORK3EA0E  A    IF                                             18000                 A JS   004602506
+200464|SUSAP KGFKK3FR35R  AJOCOR 020BAYYGK3PC0EE B 010TF                                 + 02600                           A JS   004612506
+200465|SUSAP KGFKK3FR35R  R      010BAYYGK3PC0E  I    IF                                 + 02600     18000                 A JS   004622506
+200466|SUSAP KGFKK3FR35R  R      020NORTTK3PC1E  F 010TF                                 + 02400                 RW35R K3PGA JS   004632506
+200467|SUSAP KGFKK3FR35R  R      020NORTTK3PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   004642506
+200468|SUSAP KGFKK3FR35R  R      021YASHRK3PC0E S  031TF                                 V 0140001400        -300          A JS   004652506
+200469|SUSAP KGFKK3FR35R  R      030RW35RK3PG0GY M 031TF                                   00883             -300          A JS   004662506
+200470|SUSAP KGFKK3FR35R  R      040         0  M     CA                     3540        + 01044                           A JS   004672506
+200471|SUSAP KGFKK3FR35R  R      050HOKKSK3PC0EY   010DF                                 + 02600                           A JS   004682506
+200472|SUSAP KGFKK3FR35R  R      060HOKKSK3PC0EE  R   HM                     17400040    + 02600                           A JS   004692506
+200473|SUSAP KGFKK3GRW09L   0067010840 N47570861W097114236         +0230800845000045100R                                          004702607
+200474|SUSAP KGFKK3GRW09R   0033000840 N47561677W097101053               00844000050060D                                          004711512
+200475|SUSAP KGFKK3GRW17L   0039011740 N47570486W097095836         +0229800842000040075R                                          004722506
+200476|SUSAP KGFKK3GRW17R   0073511740 N47573328W097105241         +0230200843000053150R                                          004731901
+200477|SUSAP KGFKK3GRW27L   0033002640 N47561675W097092206               00844000050060D                                          004741706
+200478|SUSAP KGFKK3GRW27R   0067012640 N47570861W097100393         +0230100843000044100R                                          004752607
+200479|SUSAP KGFKK3GRW35L   0073513540 N47562074W097105246         +0230600845000061150I                                          004761903
+200480|SUSAP KGFKK3GRW35R   0039013540 N47562636W097095840         +0230200843000040075R                                          004772506

@@ -1,0 +1,372 @@
+{
+  "airport": "KGFK",
+  "charts": [
+    {
+      "chartName": "ILS OR LOC RWY 35L",
+      "pdfFile": "05187IL35L.PDF",
+      "amendment": "12E",
+      "amendmentDate": "2025-06-12",
+      "transcribedFromCycle": "2613",
+      "transcribedBy": "Claude (AI), read by eye from the rendered FAA PDF",
+      "verification": null,
+      "approaches": [
+        {
+          "procedures": ["I35L", "L35L"],
+          "transitions": [
+            {
+              "ident": "GFK",
+              "legs": [
+                {"path": "IF", "fix": "vhf:K3/GFK"},
+                {
+                  "path": "CF",
+                  "fix": "waypoint:K3/HISER",
+                  "courseMag": 170,
+                  "distanceNmi": 6.5,
+                  "altitude": {"kind": "atOrAbove", "ftMsl": 3600}
+                },
+                {
+                  "path": "PI",
+                  "fix": "waypoint:K3/HISER",
+                  "altitude": {"kind": "atOrAbove", "ftMsl": 2600},
+                  "procedureTurn": {"outboundCourseMag": 174, "turnOutboundMag": 129, "turnInboundMag": 309, "remainWithinNmi": 10}
+                }
+              ]
+            },
+            {
+              "ident": "HISER",
+              "legs": [
+                {
+                  "path": "IF",
+                  "fix": "waypoint:K3/HISER",
+                  "roles": ["IAF"],
+                  "navaidFix": {"navaid": "localizer:KGFK/IGFK", "bearingMag": null, "distanceNmi": 6.9}
+                },
+                {
+                  "path": "PI",
+                  "fix": "waypoint:K3/HISER",
+                  "altitude": {"kind": "atOrAbove", "ftMsl": 2600},
+                  "procedureTurn": {"outboundCourseMag": 174, "turnOutboundMag": 129, "turnInboundMag": 309, "remainWithinNmi": 10}
+                }
+              ]
+            }
+          ],
+          "final": [
+            {
+              "path": "CF",
+              "fix": "waypoint:K3/HISER",
+              "roles": ["FAF"],
+              "navaidFix": {"navaid": "localizer:KGFK/IGFK", "bearingMag": null, "distanceNmi": 6.9},
+              "courseMag": 354,
+              "altitude": {"kind": "atOrAbove", "ftMsl": 2600, "glideslopeFtMsl": 2536}
+            },
+            {
+              "path": "CF",
+              "fix": "runway:KGFK/35L",
+              "roles": ["MAP"],
+              "navaidFix": {"navaid": "localizer:KGFK/IGFK", "bearingMag": null, "distanceNmi": 1.4},
+              "courseMag": 354,
+              "distanceNmi": 5.6
+            }
+          ],
+          "missed": [
+            {"path": "CA", "courseMag": 354, "altitude": {"kind": "atOrAbove", "ftMsl": 3600}},
+            {"path": "DF", "fix": "vhf:K3/GFK", "turn": "R"},
+            {
+              "path": "HM",
+              "fix": "vhf:K3/GFK",
+              "hold": {"inboundCourseMag": 178, "turn": "L", "legMinutes": null, "legNmi": null}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chartName": "LOC BC RWY 17R",
+      "pdfFile": "05187LBC17R.PDF",
+      "amendment": "13B",
+      "amendmentDate": "2024-12-26",
+      "transcribedFromCycle": "2613",
+      "transcribedBy": "Claude (AI), read by eye from the rendered FAA PDF",
+      "verification": null,
+      "approaches": [
+        {
+          "procedures": ["B17R"],
+          "transitions": [
+            {
+              "ident": "GFK",
+              "legs": [
+                {"path": "IF", "fix": "vhf:K3/GFK"},
+                {
+                  "path": "CF",
+                  "fix": "waypoint:K3/MANZA",
+                  "courseMag": 353,
+                  "distanceNmi": 5.3,
+                  "altitude": {"kind": "atOrAbove", "ftMsl": 3600}
+                },
+                {
+                  "path": "PI",
+                  "fix": "waypoint:K3/MANZA",
+                  "altitude": {"kind": "atOrAbove", "ftMsl": 2500},
+                  "procedureTurn": {"outboundCourseMag": 354, "turnOutboundMag": 39, "turnInboundMag": 219, "remainWithinNmi": 10}
+                }
+              ]
+            },
+            {
+              "ident": "MANZA",
+              "legs": [
+                {
+                  "path": "IF",
+                  "fix": "waypoint:K3/MANZA",
+                  "roles": ["IAF"],
+                  "navaidFix": {"navaid": "localizer:KGFK/IGFK", "bearingMag": null, "distanceNmi": 4.9}
+                },
+                {
+                  "path": "PI",
+                  "fix": "waypoint:K3/MANZA",
+                  "altitude": {"kind": "atOrAbove", "ftMsl": 2500},
+                  "procedureTurn": {"outboundCourseMag": 354, "turnOutboundMag": 39, "turnInboundMag": 219, "remainWithinNmi": 10}
+                }
+              ]
+            }
+          ],
+          "final": [
+            {
+              "path": "CF",
+              "fix": "waypoint:K3/MANZA",
+              "roles": ["FAF"],
+              "navaidFix": {"navaid": "localizer:KGFK/IGFK", "bearingMag": null, "distanceNmi": 4.9},
+              "courseMag": 174,
+              "altitude": {"kind": "atOrAbove", "ftMsl": 2500}
+            },
+            {
+              "path": "CF",
+              "fix": "waypoint:K3/WUSIK",
+              "roles": ["stepdown"],
+              "navaidFix": {"navaid": "localizer:KGFK/IGFK", "bearingMag": null, "distanceNmi": 1.5},
+              "courseMag": 174,
+              "distanceNmi": 3.4,
+              "altitude": {"kind": "atOrAbove", "ftMsl": 1300},
+              "descentAngleDeg": 3.0
+            },
+            {
+              "path": "CF",
+              "fix": "waypoint:K3/ONAYU",
+              "roles": ["MAP"],
+              "navaidFix": {"navaid": "localizer:KGFK/IGFK", "bearingMag": null, "distanceNmi": 0.5},
+              "courseMag": 174,
+              "distanceNmi": 1,
+              "descentAngleDeg": 3.0
+            }
+          ],
+          "missed": [
+            {
+              "path": "CF",
+              "fix": "waypoint:K3/HISER",
+              "navaidFix": {"navaid": "localizer:KGFK/IGFK", "bearingMag": null, "distanceNmi": 6.9},
+              "courseMag": 174,
+              "altitude": {"kind": "atOrAbove", "ftMsl": 2600}
+            },
+            {
+              "path": "HM",
+              "fix": "ndb:K3/GF",
+              "hold": {"inboundCourseMag": 354, "turn": "R", "legMinutes": null, "legNmi": null}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chartName": "VOR RWY 17R",
+      "pdfFile": "05187V17R.PDF",
+      "amendment": "6C",
+      "amendmentDate": "2024-12-26",
+      "transcribedFromCycle": "2613",
+      "transcribedBy": "Claude (AI), read by eye from the rendered FAA PDF",
+      "verification": null,
+      "approaches": [
+        {
+          "procedures": ["S17R"],
+          "transitions": [
+            {
+              "ident": "DITRE",
+              "legs": [
+                {
+                  "path": "IF",
+                  "fix": "waypoint:K3/DITRE",
+                  "roles": ["IAF"],
+                  "navaidFix": {"navaid": "vhf:K3/GFK", "bearingMag": 270, "distanceNmi": 12}
+                },
+                {
+                  "path": "AF",
+                  "fix": "waypoint:K3/APIYO",
+                  "roles": ["IF"],
+                  "navaidFix": {"navaid": "vhf:K3/GFK", "bearingMag": 3, "distanceNmi": 12},
+                  "turn": "R",
+                  "altitude": {"kind": "atOrAbove", "ftMsl": 2500},
+                  "arc": {"center": "vhf:K3/GFK", "radiusNmi": 12, "startRadialMag": 270, "endRadialMag": 3}
+                },
+                {
+                  "path": "CF",
+                  "fix": "waypoint:K3/BLITS",
+                  "navaidFix": {"navaid": "vhf:K3/GFK", "bearingMag": 3, "distanceNmi": 5},
+                  "courseMag": 183,
+                  "distanceNmi": 7,
+                  "altitude": {"kind": "atOrAbove", "ftMsl": 2400}
+                }
+              ]
+            },
+            {
+              "ident": "ROPBO",
+              "legs": [
+                {
+                  "path": "IF",
+                  "fix": "waypoint:K3/ROPBO",
+                  "roles": ["IAF"],
+                  "navaidFix": {"navaid": "vhf:K3/GFK", "bearingMag": 71, "distanceNmi": 12}
+                },
+                {
+                  "path": "AF",
+                  "fix": "waypoint:K3/APIYO",
+                  "roles": ["IF"],
+                  "navaidFix": {"navaid": "vhf:K3/GFK", "bearingMag": 3, "distanceNmi": 12},
+                  "turn": "L",
+                  "altitude": {"kind": "atOrAbove", "ftMsl": 2500},
+                  "arc": {"center": "vhf:K3/GFK", "radiusNmi": 12, "startRadialMag": 71, "endRadialMag": 3}
+                },
+                {
+                  "path": "CF",
+                  "fix": "waypoint:K3/BLITS",
+                  "navaidFix": {"navaid": "vhf:K3/GFK", "bearingMag": 3, "distanceNmi": 5},
+                  "courseMag": 183,
+                  "distanceNmi": 7,
+                  "altitude": {"kind": "atOrAbove", "ftMsl": 2400}
+                }
+              ]
+            },
+            {
+              "ident": "GFK",
+              "legs": [
+                {"path": "IF", "fix": "vhf:K3/GFK"},
+                {
+                  "path": "CF",
+                  "fix": "waypoint:K3/BLITS",
+                  "navaidFix": {"navaid": "vhf:K3/GFK", "bearingMag": 3, "distanceNmi": 5},
+                  "courseMag": 3,
+                  "distanceNmi": 5,
+                  "altitude": {"kind": "atOrAbove", "ftMsl": 2400}
+                },
+                {
+                  "path": "PI",
+                  "fix": "waypoint:K3/BLITS",
+                  "altitude": {"kind": "atOrAbove", "ftMsl": 2400},
+                  "procedureTurn": {"outboundCourseMag": 3, "turnOutboundMag": 48, "turnInboundMag": 228, "remainWithinNmi": 10}
+                }
+              ]
+            },
+            {
+              "ident": "BLITS",
+              "legs": [
+                {
+                  "path": "IF",
+                  "fix": "waypoint:K3/BLITS",
+                  "roles": ["IAF"],
+                  "navaidFix": {"navaid": "vhf:K3/GFK", "bearingMag": 3, "distanceNmi": 5}
+                },
+                {
+                  "path": "PI",
+                  "fix": "waypoint:K3/BLITS",
+                  "altitude": {"kind": "atOrAbove", "ftMsl": 2400},
+                  "procedureTurn": {"outboundCourseMag": 3, "turnOutboundMag": 48, "turnInboundMag": 228, "remainWithinNmi": 10}
+                }
+              ]
+            }
+          ],
+          "final": [
+            {
+              "path": "CF",
+              "fix": "waypoint:K3/BLITS",
+              "roles": ["FAF"],
+              "navaidFix": {"navaid": "vhf:K3/GFK", "bearingMag": 3, "distanceNmi": 5},
+              "courseMag": 183,
+              "altitude": {"kind": "atOrAbove", "ftMsl": 2400}
+            },
+            {
+              "path": "CF",
+              "fix": null,
+              "roles": ["MAP"],
+              "navaidFix": {"navaid": "vhf:K3/GFK", "bearingMag": 3, "distanceNmi": 0.3},
+              "courseMag": 183,
+              "distanceNmi": 4.7,
+              "descentAngleDeg": 3.02
+            }
+          ],
+          "missed": [
+            {"path": "FA", "fix": "vhf:K3/GFK", "courseMag": 170, "altitude": {"kind": "atOrAbove", "ftMsl": 3600}},
+            {"path": "DF", "fix": "vhf:K3/GFK", "turn": "L"},
+            {
+              "path": "HM",
+              "fix": "vhf:K3/GFK",
+              "hold": {"inboundCourseMag": 350, "turn": "R", "legMinutes": null, "legNmi": null}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chartName": "VOR RWY 35L",
+      "pdfFile": "05187V35L.PDF",
+      "amendment": "7C",
+      "amendmentDate": "2024-12-26",
+      "transcribedFromCycle": "2613",
+      "transcribedBy": "Claude (AI), read by eye from the rendered FAA PDF",
+      "verification": null,
+      "approaches": [
+        {
+          "procedures": ["S35L"],
+          "transitions": [
+            {
+              "ident": "GFK",
+              "legs": [
+                {"path": "IF", "fix": "vhf:K3/GFK", "roles": ["IAF"]},
+                {
+                  "path": "PI",
+                  "fix": "vhf:K3/GFK",
+                  "altitude": {"kind": "atOrAbove", "ftMsl": 2500},
+                  "procedureTurn": {"outboundCourseMag": 164, "turnOutboundMag": 119, "turnInboundMag": 299, "remainWithinNmi": 10}
+                }
+              ]
+            }
+          ],
+          "final": [
+            {
+              "path": "CF",
+              "fix": "waypoint:K3/ELVAW",
+              "roles": ["stepdown"],
+              "navaidFix": {"navaid": "vhf:K3/GFK", "bearingMag": 164, "distanceNmi": 2.4},
+              "courseMag": 344,
+              "altitude": {"kind": "atOrAbove", "ftMsl": 1360}
+            },
+            {
+              "path": "CF",
+              "fix": "vhf:K3/GFK",
+              "roles": ["MAP"],
+              "courseMag": 344,
+              "distanceNmi": 2.4,
+              "descentAngleDeg": 3.01
+            }
+          ],
+          "missed": [
+            {"path": "CA", "courseMag": 344, "altitude": {"kind": "atOrAbove", "ftMsl": 1300}},
+            {"path": "FA", "fix": "vhf:K3/GFK", "courseMag": 0, "altitude": {"kind": "atOrAbove", "ftMsl": 3600}},
+            {"path": "DF", "fix": "vhf:K3/GFK", "turn": "R"},
+            {
+              "path": "HM",
+              "fix": "vhf:K3/GFK",
+              "hold": {"inboundCourseMag": 350, "turn": "R", "legMinutes": null, "legNmi": null}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

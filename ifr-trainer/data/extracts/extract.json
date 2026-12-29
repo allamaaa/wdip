@@ -1,0 +1,189 @@
+{
+  "cycle": "2613",
+  "effectiveDate": "2026-12-24",
+  "region": "kgfk-kfar",
+  "charts": [
+    {
+      "airport": "KFAR",
+      "code": "IAP",
+      "name": "ILS OR LOC RWY 18",
+      "pdfFile": "00144IL18.PDF",
+      "amendment": "0F",
+      "amendmentDate": "2026-09-03"
+    },
+    {
+      "airport": "KFAR",
+      "code": "IAP",
+      "name": "ILS OR LOC RWY 36",
+      "pdfFile": "00144IL36.PDF",
+      "amendment": "2A",
+      "amendmentDate": "2019-01-03"
+    },
+    {
+      "airport": "KFAR",
+      "code": "IAP",
+      "name": "RNAV (GPS) RWY 09",
+      "pdfFile": "00144R9.PDF",
+      "amendment": "1C",
+      "amendmentDate": "2019-01-03"
+    },
+    {
+      "airport": "KFAR",
+      "code": "IAP",
+      "name": "RNAV (GPS) RWY 18",
+      "pdfFile": "00144R18.PDF",
+      "amendment": "1D",
+      "amendmentDate": "2026-09-03"
+    },
+    {
+      "airport": "KFAR",
+      "code": "IAP",
+      "name": "RNAV (GPS) RWY 27",
+      "pdfFile": "00144R27.PDF",
+      "amendment": "1C",
+      "amendmentDate": "2019-01-03"
+    },
+    {
+      "airport": "KFAR",
+      "code": "IAP",
+      "name": "RNAV (GPS) RWY 36",
+      "pdfFile": "00144R36.PDF",
+      "amendment": "0D",
+      "amendmentDate": "2026-09-03"
+    },
+    {
+      "airport": "KFAR",
+      "code": "IAP",
+      "name": "VOR RWY 36",
+      "pdfFile": "00144V36.PDF",
+      "amendment": "0F",
+      "amendmentDate": "2026-09-03"
+    },
+    {
+      "airport": "KFAR",
+      "code": "APD",
+      "name": "AIRPORT DIAGRAM",
+      "pdfFile": "00144AD.PDF",
+      "amendment": null,
+      "amendmentDate": null
+    },
+    {
+      "airport": "KGFK",
+      "code": "IAP",
+      "name": "ILS OR LOC RWY 35L",
+      "pdfFile": "05187IL35L.PDF",
+      "amendment": "12E",
+      "amendmentDate": "2025-06-12"
+    },
+    {
+      "airport": "KGFK",
+      "code": "IAP",
+      "name": "RNAV (GPS) RWY 09L",
+      "pdfFile": "05187R9L.PDF",
+      "amendment": "2",
+      "amendmentDate": "2024-10-31"
+    },
+    {
+      "airport": "KGFK",
+      "code": "IAP",
+      "name": "RNAV (GPS) RWY 17L",
+      "pdfFile": "05187R17L.PDF",
+      "amendment": "0",
+      "amendmentDate": "2025-06-12"
+    },
+    {
+      "airport": "KGFK",
+      "code": "IAP",
+      "name": "RNAV (GPS) RWY 17R",
+      "pdfFile": "05187R17R.PDF",
+      "amendment": "1B",
+      "amendmentDate": "2024-12-26"
+    },
+    {
+      "airport": "KGFK",
+      "code": "IAP",
+      "name": "RNAV (GPS) RWY 27R",
+      "pdfFile": "05187R27R.PDF",
+      "amendment": "3",
+      "amendmentDate": "2024-10-31"
+    },
+    {
+      "airport": "KGFK",
+      "code": "IAP",
+      "name": "RNAV (GPS) RWY 35L",
+      "pdfFile": "05187R35L.PDF",
+      "amendment": "0D",
+      "amendmentDate": "2024-12-26"
+    },
+    {
+      "airport": "KGFK",
+      "code": "IAP",
+      "name": "RNAV (GPS) RWY 35R",
+      "pdfFile": "05187R35R.PDF",
+      "amendment": "0",
+      "amendmentDate": "2025-06-12"
+    },
+    {
+      "airport": "KGFK",
+      "code": "IAP",
+      "name": "LOC BC RWY 17R",
+      "pdfFile": "05187LBC17R.PDF",
+      "amendment": "13B",
+      "amendmentDate": "2024-12-26"
+    },
+    {
+      "airport": "KGFK",
+      "code": "IAP",
+      "name": "VOR RWY 17R",
+      "pdfFile": "05187V17R.PDF",
+      "amendment": "6C",
+      "amendmentDate": "2024-12-26"
+    },
+    {
+      "airport": "KGFK",
+      "code": "IAP",
+      "name": "VOR RWY 35L",
+      "pdfFile": "05187V35L.PDF",
+      "amendment": "7C",
+      "amendmentDate": "2024-12-26"
+    },
+    {
+      "airport": "KGFK",
+      "code": "APD",
+      "name": "AIRPORT DIAGRAM",
+      "pdfFile": "05187AD.PDF",
+      "amendment": null,
+      "amendmentDate": null
+    }
+  ],
+  "notInCifp": [
+    {
+      "airport": "KFAR",
+      "ident": "I18"
+    },
+    {
+      "airport": "KFAR",
+      "ident": "L18"
+    },
+    {
+      "airport": "KGFK",
+      "ident": "B17R"
+    },
+    {
+      "airport": "KGFK",
+      "ident": "I35L"
+    },
+    {
+      "airport": "KGFK",
+      "ident": "L35L"
+    },
+    {
+      "airport": "KGFK",
+      "ident": "S17R"
+    },
+    {
+      "airport": "KGFK",
+      "ident": "S35L"
+    }
+  ]
+}

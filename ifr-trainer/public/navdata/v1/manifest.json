@@ -1,0 +1,67 @@
+{
+ "schemaVersion": "1.0.0",
+ "notice": "For simulator practice only. Never use for real-world navigation.",
+ "cycle": "2613",
+ "region": {
+  "id": "kgfk-kfar",
+  "airports": [
+   "KGFK",
+   "KFAR"
+  ],
+  "navaidBufferNmi": 80,
+  "waypointBufferNmi": 30
+ },
+ "effectiveDate": "2026-12-24",
+ "expirationDate": "2027-01-21",
+ "datasets": [
+  {
+   "id": "cifp",
+   "title": "FAA Coded Instrument Flight Procedures (ARINC 424-18)",
+   "cycle": "2613",
+   "effectiveDate": "2026-12-24",
+   "url": "https://aeronav.faa.gov/Upload_313-d/cifp/CIFP_261224.zip",
+   "sha256": "e1cddcee5fdcc0aef1aae0e8767b822afc187c00afe8af304c75f4a69537f763",
+   "bytes": 9071392
+  },
+  {
+   "id": "nasr",
+   "title": "FAA NASR 28-Day Subscription (CSV)",
+   "cycle": "2613",
+   "effectiveDate": "2026-12-24",
+   "url": "https://nfdc.faa.gov/webContent/28DaySub/extra/24_Dec_2026_CSV.zip",
+   "sha256": "9acfd0b70ccf8759cf0a03a38d9b1fcc665c948683a67b16e16f07788d196e5b",
+   "bytes": 22619514
+  },
+  {
+   "id": "dtpp",
+   "title": "FAA Digital Terminal Procedures Publication metafile",
+   "cycle": "2613",
+   "effectiveDate": "2026-12-24",
+   "url": "https://aeronav.faa.gov/d-tpp/2613/xml_data/d-tpp_Metafile.xml",
+   "sha256": "4e80d28272c7d15b1ec20fdd7107def0cdbf4576d8ebdccd3c1d0f8e633e2846",
+   "bytes": 16233652
+  }
+ ],
+ "files": [
+  {
+   "path": "airports/KGFK.json",
+   "sha256": "c9406c3152f1a7fb39c885825e3b5769f19d228c308d101a9c4d881f9d8ae722",
+   "bytes": 150016
+  },
+  {
+   "path": "airports/KFAR.json",
+   "sha256": "a2c639a23d3d610b9ed650abdc3fdc9a7f3a8aa08da785c424c7eae1438996ed",
+   "bytes": 121027
+  },
+  {
+   "path": "navaids.json",
+   "sha256": "dd04cf582d2ea13dd3fbf6822bf9eecedfb00561070b6cd87c1dbf66f39828e7",
+   "bytes": 45204
+  },
+  {
+   "path": "waypoints.json",
+   "sha256": "eaaa28a2c47ad67db0c81690723ab81030d9c07679bc011afcbdd45ccc9aac7a",
+   "bytes": 143645
+  }
+ ]
+}

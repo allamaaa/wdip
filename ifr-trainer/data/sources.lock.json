@@ -1,0 +1,164 @@
+{
+  "cycle": "2613",
+  "effectiveDate": "2026-12-24",
+  "expirationDate": "2027-01-21",
+  "retrievedOn": "2026-12-29",
+  "datasets": [
+    {
+      "id": "cifp",
+      "title": "FAA Coded Instrument Flight Procedures (ARINC 424-18)",
+      "url": "https://aeronav.faa.gov/Upload_313-d/cifp/CIFP_261224.zip",
+      "sha256": "e1cddcee5fdcc0aef1aae0e8767b822afc187c00afe8af304c75f4a69537f763",
+      "bytes": 9071392
+    },
+    {
+      "id": "nasr",
+      "title": "FAA NASR 28-Day Subscription (CSV)",
+      "url": "https://nfdc.faa.gov/webContent/28DaySub/extra/24_Dec_2026_CSV.zip",
+      "sha256": "9acfd0b70ccf8759cf0a03a38d9b1fcc665c948683a67b16e16f07788d196e5b",
+      "bytes": 22619514
+    },
+    {
+      "id": "dtpp",
+      "title": "FAA Digital Terminal Procedures Publication metafile",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/xml_data/d-tpp_Metafile.xml",
+      "sha256": "4e80d28272c7d15b1ec20fdd7107def0cdbf4576d8ebdccd3c1d0f8e633e2846",
+      "bytes": 16233652
+    }
+  ],
+  "charts": [
+    {
+      "id": "00144IL18.PDF",
+      "title": "KFAR ILS OR LOC RWY 18",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/00144IL18.PDF",
+      "sha256": "962832056f04758b49c200e4f911915308f1ccc836890db07c1863eeb97cfd14",
+      "bytes": 262539
+    },
+    {
+      "id": "00144IL36.PDF",
+      "title": "KFAR ILS OR LOC RWY 36",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/00144IL36.PDF",
+      "sha256": "76bc2a7b29e422cf60c6a9fa57c531699b95a2aefa0823490eee77f2c1051a80",
+      "bytes": 297482
+    },
+    {
+      "id": "00144R9.PDF",
+      "title": "KFAR RNAV (GPS) RWY 09",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/00144R9.PDF",
+      "sha256": "f38ce356ee5751d188699b9a95ab22fb46d9e7bd4c46b7696d4dd8fd431f3679",
+      "bytes": 205071
+    },
+    {
+      "id": "00144R18.PDF",
+      "title": "KFAR RNAV (GPS) RWY 18",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/00144R18.PDF",
+      "sha256": "f08ad5df45e2f731c993e641c93937d7f83369fcc0ee6877f94cd29aae329254",
+      "bytes": 266647
+    },
+    {
+      "id": "00144R27.PDF",
+      "title": "KFAR RNAV (GPS) RWY 27",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/00144R27.PDF",
+      "sha256": "4fde49796923e9cfc3c31138cc23c0718c92cbf6feed52ad5cfda5f3d817bd98",
+      "bytes": 199775
+    },
+    {
+      "id": "00144R36.PDF",
+      "title": "KFAR RNAV (GPS) RWY 36",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/00144R36.PDF",
+      "sha256": "67a291756dfb6a1dea3f08e2e96107d9bab0f4947a8fd5081a12adcf8b288ce4",
+      "bytes": 260368
+    },
+    {
+      "id": "00144V36.PDF",
+      "title": "KFAR VOR RWY 36",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/00144V36.PDF",
+      "sha256": "83cf2101b4886165cb64853152d9483f66a312ea7970f5c37d71431f1e49483c",
+      "bytes": 254198
+    },
+    {
+      "id": "00144AD.PDF",
+      "title": "KFAR AIRPORT DIAGRAM",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/00144AD.PDF",
+      "sha256": "51717d193edb1f502463988a51bae165f47707d7f47f2f41b0bf3f7aa33400d2",
+      "bytes": 233650
+    },
+    {
+      "id": "05187IL35L.PDF",
+      "title": "KGFK ILS OR LOC RWY 35L",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/05187IL35L.PDF",
+      "sha256": "391b3079426d7ca758328e8683d04ce7ae35028da8e247521ef718a92acfa967",
+      "bytes": 315092
+    },
+    {
+      "id": "05187R9L.PDF",
+      "title": "KGFK RNAV (GPS) RWY 09L",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/05187R9L.PDF",
+      "sha256": "a1bb3cf3ab79bae7ac3b84ee947f4e51348225d2395c64f5e5edce0db14c69e0",
+      "bytes": 275092
+    },
+    {
+      "id": "05187R17L.PDF",
+      "title": "KGFK RNAV (GPS) RWY 17L",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/05187R17L.PDF",
+      "sha256": "6ab9976517f7ec297d957ba7b5913016adb352c27443320d47bf9c2aefe111db",
+      "bytes": 245206
+    },
+    {
+      "id": "05187R17R.PDF",
+      "title": "KGFK RNAV (GPS) RWY 17R",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/05187R17R.PDF",
+      "sha256": "bb9be59d48b7eb43e2ccfa37842bc998c443cc73278abd3e5e82b12cb8d6e950",
+      "bytes": 285554
+    },
+    {
+      "id": "05187R27R.PDF",
+      "title": "KGFK RNAV (GPS) RWY 27R",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/05187R27R.PDF",
+      "sha256": "397cf97dacfaa2d7f7e3f6c6d465803855ca5908a81bbb205afde702acb25fe9",
+      "bytes": 274663
+    },
+    {
+      "id": "05187R35L.PDF",
+      "title": "KGFK RNAV (GPS) RWY 35L",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/05187R35L.PDF",
+      "sha256": "d89eb109032676f2d2de19f8adcb2304e9f407c36cbfef516c174e9090f57ec1",
+      "bytes": 263303
+    },
+    {
+      "id": "05187R35R.PDF",
+      "title": "KGFK RNAV (GPS) RWY 35R",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/05187R35R.PDF",
+      "sha256": "b1511cc7a22259fc2418fac330082217aa1a67f69cbf438841e39f1b900e7b54",
+      "bytes": 240489
+    },
+    {
+      "id": "05187LBC17R.PDF",
+      "title": "KGFK LOC BC RWY 17R",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/05187LBC17R.PDF",
+      "sha256": "c65d656ca88da3358d5daeabb20e9c56fc699294af13a0606717516019e27347",
+      "bytes": 311730
+    },
+    {
+      "id": "05187V17R.PDF",
+      "title": "KGFK VOR RWY 17R",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/05187V17R.PDF",
+      "sha256": "492580b720df1e81628ef30658f36734a017995864dada9e3d039b3aca9e5d62",
+      "bytes": 259407
+    },
+    {
+      "id": "05187V35L.PDF",
+      "title": "KGFK VOR RWY 35L",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/05187V35L.PDF",
+      "sha256": "1c1253fb1659da27b18b69cba5ef901d77e3877d6fef409ceaf8233d28d3429c",
+      "bytes": 272389
+    },
+    {
+      "id": "05187AD.PDF",
+      "title": "KGFK AIRPORT DIAGRAM",
+      "url": "https://aeronav.faa.gov/d-tpp/2613/05187AD.PDF",
+      "sha256": "8da19832090082b215ed682a2651ec566ddcebaed0539244e66fe383d8a33d91",
+      "bytes": 230242
+    }
+  ]
+}

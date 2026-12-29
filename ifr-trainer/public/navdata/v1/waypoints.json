@@ -1,0 +1,6068 @@
+{
+ "schemaVersion": "1.0.0",
+ "notice": "For simulator practice only. Never use for real-world navigation.",
+ "cycle": "2613",
+ "waypoints": [
+  {
+   "key": "waypoint:K3/AGECU",
+   "ident": "AGECU",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.858536111,
+     "lonDeg": -97.400811111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 27420",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47513073W097240292"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.858536111,
+       "lonDeg": -97.400811111
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=AGECU,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 51 30.73 N 97 24 2.92 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 27420",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/AKERZ",
+   "ident": "AKERZ",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.786388889,
+     "lonDeg": -96.651944444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 27538",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46471100W096390700"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.786388889,
+       "lonDeg": -96.651944444
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=AKERZ,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 47 11 N 96 39 7 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.4,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 27538",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0024"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/AKKIF",
+   "ident": "AKKIF",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.629333333,
+     "lonDeg": -96.516563889
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 27544",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47374560W096305963"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.629333333,
+       "lonDeg": -96.516563889
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=AKKIF,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 37 45.6 N 96 30 59.63 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 27544",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0023"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/APIYO",
+   "ident": "APIYO",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.150319444,
+     "lonDeg": -97.123252778
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 27922",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48090115W097072371"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.150319444,
+       "lonDeg": -97.123252778
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=APIYO,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 9 1.15 N 97 7 23.71 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.7,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 27922",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0027"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/APRIW",
+   "ident": "APRIW",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.938966667,
+     "lonDeg": -96.398813889
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 27938",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46562028W096235573"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.938966667,
+       "lonDeg": -96.398813889
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=APRIW,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 56 20.28 N 96 23 55.73 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.2,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 27938",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0022"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/BAPVE",
+   "ident": "BAPVE",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.874233333,
+     "lonDeg": -97.393080556
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 28544",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47522724W097233509"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.874233333,
+       "lonDeg": -97.393080556
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=BAPVE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 52 27.24 N 97 23 35.09 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 28544",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/BETRA",
+   "ident": "BETRA",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.539144444,
+     "lonDeg": -96.333977778
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 28913",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47322092W096200232"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.539144444,
+       "lonDeg": -96.333977778
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=BETRA,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 32 20.92 N 96 20 2.32 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.1,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 28913",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0021"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/BIGBA",
+   "ident": "BIGBA",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.708572222,
+     "lonDeg": -97.367325
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 29021",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47423086W097220237"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.708572222,
+       "lonDeg": -97.367325
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=BIGBA,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 42 30.86 N 97 22 2.37 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.9,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 29021",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0029"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/BISCA",
+   "ident": "BISCA",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.996047222,
+     "lonDeg": -97.602572222
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 29095",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47594577W097360926"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.996047222,
+       "lonDeg": -97.602572222
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=BISCA,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 59 45.77 N 97 36 9.26 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3.1,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 29095",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0031"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/BLANN",
+   "ident": "BLANN",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.377219444,
+     "lonDeg": -97.316302778
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 29158",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47223799W097185869"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.377219444,
+       "lonDeg": -97.316302778
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=BLANN,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 22 37.99 N 97 18 58.69 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.9,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 29158",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0029"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/BLITS",
+   "ident": "BLITS",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.036291667,
+     "lonDeg": -97.159544444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 29198",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48021065W097093436"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.036291667,
+       "lonDeg": -97.159544444
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=BLITS,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 2 10.65 N 97 9 34.36 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 29198",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/BODDI",
+   "ident": "BODDI",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.205941667,
+     "lonDeg": -97.373444444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 29306",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48122139W097222440"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.205941667,
+       "lonDeg": -97.373444444
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=BODDI,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 12 21.39 N 97 22 24.4 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.9,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 29306",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0029"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/BUUBU",
+   "ident": "BUUBU",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.8411,
+     "lonDeg": -97.387916667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 29895",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47502796W097231650"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.8411,
+       "lonDeg": -97.387916667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=BUUBU,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 50 27.96 N 97 23 16.5 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 29895",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/CANLI",
+   "ident": "CANLI",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.857013889,
+     "lonDeg": -97.400813889
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 30171",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47512525W097240293"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.857013889,
+       "lonDeg": -97.400813889
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=CANLI,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 51 25.25 N 97 24 2.93 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 30171",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/CENVI",
+   "ident": "CENVI",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.139380556,
+     "lonDeg": -97.396361111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 30591",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48082177W097234690"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.139380556,
+       "lonDeg": -97.396361111
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=CENVI,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 8 21.77 N 97 23 46.9 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 30591",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/CHAFE",
+   "ident": "CHAFE",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.809408333,
+     "lonDeg": -97.390127778
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 31201",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46483387W097232446"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.809408333,
+       "lonDeg": -97.390127778
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=CHAFE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 48 33.87 N 97 23 24.46 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 31201",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/CICLO",
+   "ident": "CICLO",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.814883333,
+     "lonDeg": -96.925763889
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 31383",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46485358W096553275"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.814883333,
+       "lonDeg": -96.925763889
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=CICLO,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 48 53.58 N 96 55 32.75 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.6,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 31383",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0026"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/CIGNA",
+   "ident": "CIGNA",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.054302778,
+     "lonDeg": -97.400813889
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 31407",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48031549W097240293"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.054302778,
+       "lonDeg": -97.400813889
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=CIGNA,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 3 15.49 N 97 24 2.93 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 31407",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/CIKVA",
+   "ident": "CIKVA",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.867680556,
+     "lonDeg": -96.883597222
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 31422",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46520365W096530095"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.867680556,
+       "lonDeg": -96.883597222
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=CIKVA,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 52 3.65 N 96 53 0.95 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.6,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 31422",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0026"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/CUSTM",
+   "ident": "CUSTM",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.105555556,
+     "lonDeg": -97.433333333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 32459",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48062000W097260000"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.105555556,
+       "lonDeg": -97.433333333
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=CUSTM,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 6 20 N 97 26 0 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 32459",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/DAYAV",
+   "ident": "DAYAV",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.662513889,
+     "lonDeg": -96.957636111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 32721",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46394505W096572749"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.662513889,
+       "lonDeg": -96.957636111
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=DAYAV,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 39 45.05 N 96 57 27.49 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.7,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 32721",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0027"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/DITRE",
+   "ident": "DITRE",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.984069444,
+     "lonDeg": -97.4798
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 33094",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47590265W097284728"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.984069444,
+       "lonDeg": -97.4798
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=DITRE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 59 2.65 N 97 28 47.28 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 33094",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/DUMBE",
+   "ident": "DUMBE",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.708155556,
+     "lonDeg": -97.438283333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 33623",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47422936W097261782"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.708155556,
+       "lonDeg": -97.438283333
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=DUMBE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 42 29.36 N 97 26 17.82 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 33623",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/ELECI",
+   "ident": "ELECI",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.290155556,
+     "lonDeg": -97.400808333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 34089",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48172456W097240291"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.290155556,
+       "lonDeg": -97.400808333
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=ELECI,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 17 24.56 N 97 24 2.91 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 34089",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/ELVAW",
+   "ident": "ELVAW",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.915122222,
+     "lonDeg": -97.178536111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 34179",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47545444W097104273"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.915122222,
+       "lonDeg": -97.178536111
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=ELVAW,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 54 54.44 N 97 10 42.73 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 34179",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/FAMDA",
+   "ident": "FAMDA",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.623941667,
+     "lonDeg": -97.400808333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 34710",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47372619W097240291"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.623941667,
+       "lonDeg": -97.400808333
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=FAMDA,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 37 26.19 N 97 24 2.91 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 34710",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/FARKS",
+   "ident": "FARKS",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.407319444,
+     "lonDeg": -97.038608333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 34777",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47242635W097021899"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.407319444,
+       "lonDeg": -97.038608333
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=FARKS,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 24 26.35 N 97 2 18.99 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.7,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 34777",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0027"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/FAROB",
+   "ident": "FAROB",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.226111111,
+     "lonDeg": -97.699166667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 34792",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48133400W097415700"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.226111111,
+       "lonDeg": -97.699166667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=FAROB,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 13 34 N 97 41 57 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3.2,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 34792",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0032"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/FATLA",
+   "ident": "FATLA",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.846819444,
+     "lonDeg": -96.890713889
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 34834",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46504855W096532657"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.846819444,
+       "lonDeg": -96.890713889
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=FATLA,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 50 48.55 N 96 53 26.57 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.6,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 34834",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0026"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/FEMAT",
+   "ident": "FEMAT",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.675438889,
+     "lonDeg": -97.362194444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 34994",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47403158W097214390"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.675438889,
+       "lonDeg": -97.362194444
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=FEMAT,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 40 31.58 N 97 21 43.9 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.9,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 34994",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0029"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/FRISK",
+   "ident": "FRISK",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.206858333,
+     "lonDeg": -97.412541667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 35773",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48122469W097244515"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.206858333,
+       "lonDeg": -97.412541667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=FRISK,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 12 24.69 N 97 24 45.15 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 35773",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/GELPE",
+   "ident": "GELPE",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.104986111,
+     "lonDeg": -97.551261111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 36094",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48061795W097330454"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.104986111,
+       "lonDeg": -97.551261111
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=GELPE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 6 17.95 N 97 33 4.54 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3.1,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 36094",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0031"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/GEMBE",
+   "ident": "GEMBE",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.073205556,
+     "lonDeg": -97.390858333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 36095",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48042354W097232709"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.073205556,
+       "lonDeg": -97.390858333
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=GEMBE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 4 23.54 N 97 23 27.09 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 36095",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/GLIIB",
+   "ident": "GLIIB",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.1569,
+     "lonDeg": -97.400808333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 36324",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48092484W097240291"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.1569,
+       "lonDeg": -97.400808333
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=GLIIB,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 9 24.84 N 97 24 2.91 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 36324",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/GORGY",
+   "ident": "GORGY",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.116861111,
+     "lonDeg": -96.782741667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 36486",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47070070W096465787"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.116861111,
+       "lonDeg": -96.782741667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=GORGY,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 7 0.7 N 96 46 57.87 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.5,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 36486",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0025"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/GRIIF",
+   "ident": "GRIIF",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.881944444,
+     "lonDeg": -97.558333333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 36656",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47525500W097333000"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.881944444,
+       "lonDeg": -97.558333333
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=GRIIF,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 52 55 N 97 33 30 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3.1,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 36656",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0031"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/HAKEN",
+   "ident": "HAKEN",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.239125,
+     "lonDeg": -97.369080556
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 36979",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48142085W097220869"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.239125,
+       "lonDeg": -97.369080556
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=HAKEN,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 14 20.85 N 97 22 8.69 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.9,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 36979",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0029"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/HANNY",
+   "ident": "HANNY",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.084722222,
+     "lonDeg": -96.727777778
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 37084",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47050500W096434000"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.084722222,
+       "lonDeg": -96.727777778
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=HANNY,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 5 5 N 96 43 40 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.5,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 37084",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0025"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/HEHRS",
+   "ident": "HEHRS",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.89,
+     "lonDeg": -97.066944444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 37388",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46532400W097040100"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.89,
+       "lonDeg": -97.066944444
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=HEHRS,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 53 24 N 97 4 1 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.7,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 37388",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0027"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/HISER",
+   "ident": "HISER",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.846394444,
+     "lonDeg": -97.181311111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 37859",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47504702W097105272"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.846394444,
+       "lonDeg": -97.181311111
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=HISER,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 50 47.02 N 97 10 52.72 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 37859",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/HOGER",
+   "ident": "HOGER",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.053127778,
+     "lonDeg": -97.400808333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 38001",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48031126W097240291"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.053127778,
+       "lonDeg": -97.400808333
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=HOGER,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 3 11.26 N 97 24 2.91 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 38001",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/HONET",
+   "ident": "HONET",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.778625,
+     "lonDeg": -97.090977778
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 38112",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46464305W097052752"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.778625,
+       "lonDeg": -97.090977778
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=HONET,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 46 43.05 N 97 5 27.52 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 38112",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/HONNE",
+   "ident": "HONNE",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.757211111,
+     "lonDeg": -97.400816667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 38118",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47452596W097240294"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.757211111,
+       "lonDeg": -97.400816667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=HONNE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 45 25.96 N 97 24 2.94 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 38118",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/IRILE",
+   "ident": "IRILE",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.020911111,
+     "lonDeg": -96.460991667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 39009",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47011528W096273957"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.020911111,
+       "lonDeg": -96.460991667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=IRILE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 1 15.28 N 96 27 39.57 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 39009",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0023"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/JIXIR",
+   "ident": "JIXIR",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.814866667,
+     "lonDeg": -96.895766667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 40104",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47485352W096534476"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.814866667,
+       "lonDeg": -96.895766667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=JIXIR,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 48 53.52 N 96 53 44.76 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.6,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 40104",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0026"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/JOCOR",
+   "ident": "JOCOR",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.627583333,
+     "lonDeg": -97.09285
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 40177",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47373930W097053426"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.627583333,
+       "lonDeg": -97.09285
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=JOCOR,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 37 39.3 N 97 5 34.26 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.7,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 40177",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0027"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/JOEEI",
+   "ident": "JOEEI",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.940277778,
+     "lonDeg": -97.466111111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 40201",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47562500W097275800"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.940277778,
+       "lonDeg": -97.466111111
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=JOEEI,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 56 25 N 97 27 58 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 40201",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/KEETN",
+   "ident": "KEETN",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.598480556,
+     "lonDeg": -96.860452778
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 41136",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46355453W096513763"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.598480556,
+       "lonDeg": -96.860452778
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=KEETN,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 35 54.53 N 96 51 37.63 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.6,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 41136",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0026"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/KENIE",
+   "ident": "KENIE",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.009305556,
+     "lonDeg": -96.815188889
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 41187",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47003350W096485468"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.009305556,
+       "lonDeg": -96.815188889
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=KENIE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 0 33.5 N 96 48 54.68 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.5,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 41187",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0025"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/KIDSE",
+   "ident": "KIDSE",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.935688889,
+     "lonDeg": -97.400816667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 41443",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47560848W097240294"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.935688889,
+       "lonDeg": -97.400816667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=KIDSE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 56 8.48 N 97 24 2.94 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 41443",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/KLIIF",
+   "ident": "KLIIF",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.954866667,
+     "lonDeg": -97.579566667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 41694",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47571752W097344644"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.954866667,
+       "lonDeg": -97.579566667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=KLIIF,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 57 17.52 N 97 34 46.44 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3.1,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 41694",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0031"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/KTKAT",
+   "ident": "KTKAT",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.682138889,
+     "lonDeg": -97.404586111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 42285",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47405570W097241651"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.682138889,
+       "lonDeg": -97.404586111
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=KTKAT,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 40 55.7 N 97 24 16.51 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 42285",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/MANZA",
+   "ident": "MANZA",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.043077778,
+     "lonDeg": -97.181158333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 43975",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48023508W097105217"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.043077778,
+       "lonDeg": -97.181158333
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=MANZA,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 2 35.08 N 97 10 52.17 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 43975",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/MOLEY",
+   "ident": "MOLEY",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.995833333,
+     "lonDeg": -97.465277778
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 44727",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47594500W097275500"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.995833333,
+       "lonDeg": -97.465277778
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=MOLEY,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 59 45 N 97 27 55 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 44727",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/MUDBE",
+   "ident": "MUDBE",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.933866667,
+     "lonDeg": -97.402391667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 44947",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47560192W097240861"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.933866667,
+       "lonDeg": -97.402391667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=MUDBE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 56 1.92 N 97 24 8.61 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 44947",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/MUSLL",
+   "ident": "MUSLL",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.840919444,
+     "lonDeg": -96.837077778
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 45050",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46502731W096501348"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.840919444,
+       "lonDeg": -96.837077778
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=MUSLL,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 50 27.31 N 96 50 13.48 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.6,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 45050",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0026"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/ODSEW",
+   "ident": "ODSEW",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.722044444,
+     "lonDeg": -96.978991667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 45901",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46431936W096584437"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.722044444,
+       "lonDeg": -96.978991667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=ODSEW,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 43 19.36 N 96 58 44.37 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.7,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 45901",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0027"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/OGICO",
+   "ident": "OGICO",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.767513889,
+     "lonDeg": -97.046375
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 45966",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46460305W097024695"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.767513889,
+       "lonDeg": -97.046375
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=OGICO,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 46 3.05 N 97 2 46.95 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.7,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 45966",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0027"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/ONAYU",
+   "ident": "ONAYU",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.97025,
+     "lonDeg": -97.181216667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 46216",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47581290W097105238"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.97025,
+       "lonDeg": -97.181216667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=ONAYU,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 58 12.9 N 97 10 52.38 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 46216",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/ONNAE",
+   "ident": "ONNAE",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.052591667,
+     "lonDeg": -97.154363889
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 46243",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48030933W097091571"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.052591667,
+       "lonDeg": -97.154363889
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=ONNAE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 3 9.33 N 97 9 15.71 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 46243",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/OPETE",
+   "ident": "OPETE",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.221383333,
+     "lonDeg": -97.395819444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 46287",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48131698W097234495"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.221383333,
+       "lonDeg": -97.395819444
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=OPETE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 13 16.98 N 97 23 44.95 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 46287",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/PARCR",
+   "ident": "PARCR",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.008430556,
+     "lonDeg": -97.693727778
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 46774",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48003035W097413742"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.008430556,
+       "lonDeg": -97.693727778
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=PARCR,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 0 30.35 N 97 41 37.42 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3.2,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 46774",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0032"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/PAROC",
+   "ident": "PAROC",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.986925,
+     "lonDeg": -97.402125
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 46790",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47591293W097240765"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.986925,
+       "lonDeg": -97.402125
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=PAROC,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 59 12.93 N 97 24 7.65 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 46790",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/PAWSS",
+   "ident": "PAWSS",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.080847222,
+     "lonDeg": -96.940886111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 46844",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47045105W096562719"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.080847222,
+       "lonDeg": -96.940886111
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=PAWSS,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 4 51.05 N 96 56 27.19 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.6,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 46844",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0026"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/PHLID",
+   "ident": "PHLID",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.905141667,
+     "lonDeg": -96.948769444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 47106",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46541851W096565557"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.905141667,
+       "lonDeg": -96.948769444
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=PHLID,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 54 18.51 N 96 56 55.57 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.6,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 47106",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0026"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/POLLY",
+   "ident": "POLLY",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.839113889,
+     "lonDeg": -97.164252778
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 47440",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47502081W097095131"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.839113889,
+       "lonDeg": -97.164252778
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=POLLY,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 50 20.81 N 97 9 51.31 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 47440",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/REDTD",
+   "ident": "REDTD",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.900030556,
+     "lonDeg": -97.033513889
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 48162",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46540011W097020065"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.900030556,
+       "lonDeg": -97.033513889
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=REDTD,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 54 0.11 N 97 2 0.65 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.7,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 48162",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0027"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/REPPR",
+   "ident": "REPPR",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.036111111,
+     "lonDeg": -97.558333333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 48256",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48021000W097333000"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.036111111,
+       "lonDeg": -97.558333333
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=REPPR,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 2 10 N 97 33 30 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3.1,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 48256",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0031"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/ROAXE",
+   "ident": "ROAXE",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.816666667,
+     "lonDeg": -97.433333333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 48499",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47490000W097260000"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.816666667,
+       "lonDeg": -97.433333333
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=ROAXE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 49 0 N 97 26 0 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 48499",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/ROLAG",
+   "ident": "ROLAG",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.803711111,
+     "lonDeg": -96.234591667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 48586",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46481336W096140453"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.803711111,
+       "lonDeg": -96.234591667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=ROLAG,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 48 13.36 N 96 14 4.53 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.1,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 48586",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0021"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/RONIE",
+   "ident": "RONIE",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.778266667,
+     "lonDeg": -97.046144444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 48616",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47464176W097024612"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.778266667,
+       "lonDeg": -97.046144444
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=RONIE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 46 41.76 N 97 2 46.12 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.7,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 48616",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0027"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/ROPBO",
+   "ident": "ROPBO",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.989372222,
+     "lonDeg": -96.8922
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 48646",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47592174W096533192"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.989372222,
+       "lonDeg": -96.8922
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=ROPBO,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 59 21.74 N 96 53 31.92 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.6,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 48646",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0026"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/RUSTD",
+   "ident": "RUSTD",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.425536111,
+     "lonDeg": -96.906444444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 48866",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46253193W096542320"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.425536111,
+       "lonDeg": -96.906444444
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=RUSTD,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 25 31.93 N 96 54 23.2 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.6,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 48866",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0026"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/SHELS",
+   "ident": "SHELS",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.437875,
+     "lonDeg": -96.780786111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 49453",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47261635W096465083"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.437875,
+       "lonDeg": -96.780786111
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=SHELS,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 26 16.35 N 96 46 50.83 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.5,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 49453",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0025"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/SVEEN",
+   "ident": "SVEEN",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.991666667,
+     "lonDeg": -97.371666667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 50483",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47593000W097221800"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.991666667,
+       "lonDeg": -97.371666667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=SVEEN,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 59 30 N 97 22 18 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.9,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 50483",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0029"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/TANKP",
+   "ident": "TANKP",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.963227778,
+     "lonDeg": -96.956191667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 50666",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46574762W096572229"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.963227778,
+       "lonDeg": -96.956191667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=TANKP,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 57 47.62 N 96 57 22.29 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.6,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 50666",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0026"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/TECDU",
+   "ident": "TECDU",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.774958333,
+     "lonDeg": -96.969544444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 50831",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46462985W096581036"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.774958333,
+       "lonDeg": -96.969544444
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=TECDU,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 46 29.85 N 96 58 10.36 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.7,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 50831",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0027"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/TIMMI",
+   "ident": "TIMMI",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.129555556,
+     "lonDeg": -97.040619444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 51080",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48074640W097022623"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.129555556,
+       "lonDeg": -97.040619444
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=TIMMI,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 7 46.4 N 97 2 26.23 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.7,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 51080",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0027"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/TTAIL",
+   "ident": "TTAIL",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.691111111,
+     "lonDeg": -96.685833333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 51464",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46412800W096410900"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.691111111,
+       "lonDeg": -96.685833333
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=TTAIL,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 41 28 N 96 41 9 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.4,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 51464",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0024"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/UGACU",
+   "ident": "UGACU",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.036572222,
+     "lonDeg": -96.480538889
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 51758",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48021166W096284994"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.036572222,
+       "lonDeg": -96.480538889
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=UGACU,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 2 11.66 N 96 28 49.94 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.2,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 51758",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0022"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/UNIZY",
+   "ident": "UNIZY",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.543122222,
+     "lonDeg": -97.797361111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 51854",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47323524W097475050"
+    },
+    "corroboration": []
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3.3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 51854",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0033"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/WAGNI",
+   "ident": "WAGNI",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.696155556,
+     "lonDeg": -96.6238
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 53050",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46414616W096372568"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.696155556,
+       "lonDeg": -96.6238
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=WAGNI,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 41 46.16 N 96 37 25.68 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.4,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 53050",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0024"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/WAMGA",
+   "ident": "WAMGA",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.986833333,
+     "lonDeg": -97.400808333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 53139",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47591260W097240291"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.986833333,
+       "lonDeg": -97.400808333
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=WAMGA,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 59 12.6 N 97 24 2.91 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 53139",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/WIRDE",
+   "ident": "WIRDE",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.610472222,
+     "lonDeg": -96.553397222
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 53924",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46363770W096331223"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.610472222,
+       "lonDeg": -96.553397222
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=WIRDE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 36 37.7 N 96 33 12.23 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 53924",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0023"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/WUSIK",
+   "ident": "WUSIK",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.987394444,
+     "lonDeg": -97.181202778
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 54454",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47591462W097105233"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.987394444,
+       "lonDeg": -97.181202778
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=WUSIK,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 59 14.62 N 97 10 52.33 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 54454",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/WUTSO",
+   "ident": "WUTSO",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.249925,
+     "lonDeg": -97.163594444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 54469",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48145973W097094894"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.249925,
+       "lonDeg": -97.163594444
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=WUTSO,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 14 59.73 N 97 9 48.94 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 54469",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/YILUV",
+   "ident": "YILUV",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.609516667,
+     "lonDeg": -96.283405556
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 54728",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46363426W096170026"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.609516667,
+       "lonDeg": -96.283405556
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=YILUV,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 36 34.26 N 96 17 0.26 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.1,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 54728",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0021"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:K3/ZARMA",
+   "ident": "ZARMA",
+   "scope": "enroute",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.777466667,
+     "lonDeg": -97.403319444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 55076",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47463888W097241195"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.777466667,
+       "lonDeg": -97.403319444
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=ZARMA,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 46 38.88 N 97 24 11.95 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 55076",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KFAR/CINUX",
+   "ident": "CINUX",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.954522222,
+     "lonDeg": -96.815847222
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188499",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46571628W096485705"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.954522222,
+       "lonDeg": -96.815847222
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=CINUX,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 57 16.28 N 96 48 57.05 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.5,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188499",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0025"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KFAR/EFIQU",
+   "ident": "EFIQU",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.927780556,
+     "lonDeg": -96.954222222
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188500",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46554001W096571520"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.927780556,
+       "lonDeg": -96.954222222
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=EFIQU,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 55 40.01 N 96 57 15.2 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.6,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188500",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0026"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KFAR/EHRUX",
+   "ident": "EHRUX",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.926180556,
+     "lonDeg": -96.675388889
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188501",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46553425W096403140"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.926180556,
+       "lonDeg": -96.675388889
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=EHRUX,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 55 34.25 N 96 40 31.4 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.4,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188501",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0024"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KFAR/HUBET",
+   "ident": "HUBET",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.823380556,
+     "lonDeg": -96.817416667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188502",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46492417W096490270"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.823380556,
+       "lonDeg": -96.817416667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=HUBET,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 49 24.17 N 96 49 2.7 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.5,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188502",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0025"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KFAR/IBORE",
+   "ident": "IBORE",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.126838889,
+     "lonDeg": -96.960227778
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188503",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47073662W096573682"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.126838889,
+       "lonDeg": -96.960227778
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=IBORE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 7 36.62 N 96 57 36.82 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.6,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188503",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0026"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KFAR/IDVIY",
+   "ident": "IDVIY",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.928422222,
+     "lonDeg": -97.124480556
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188504",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46554232W097072813"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.928422222,
+       "lonDeg": -97.124480556
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=IDVIY,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 55 42.32 N 97 7 28.13 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188504",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KFAR/IJKOM",
+   "ident": "IJKOM",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.924869444,
+     "lonDeg": -96.505211111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188505",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46552953W096301876"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.924869444,
+       "lonDeg": -96.505211111
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=IJKOM,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 55 29.53 N 96 30 18.76 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188505",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0023"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KFAR/KINNO",
+   "ident": "KINNO",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.588825,
+     "lonDeg": -96.889136111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188506",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46351977W096532089"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.588825,
+       "lonDeg": -96.889136111
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=KINNO,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 35 19.77 N 96 53 20.89 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.6,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188506",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0026"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KFAR/KOBME",
+   "ident": "KOBME",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.715097222,
+     "lonDeg": -96.818705556
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188507",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46425435W096490734"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.715097222,
+       "lonDeg": -96.818705556
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=KOBME,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 42 54.35 N 96 49 7.34 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.5,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188507",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0025"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KFAR/MULEE",
+   "ident": "MULEE",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.126113889,
+     "lonDeg": -96.813783333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188508",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47073401W096484962"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.126113889,
+       "lonDeg": -96.813783333
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=MULEE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 7 34.01 N 96 48 49.62 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.5,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188508",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0025"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KFAR/OBTIE",
+   "ident": "OBTIE",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.811636111,
+     "lonDeg": -96.817555556
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188509",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46484189W096490320"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.811636111,
+       "lonDeg": -96.817555556
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=OBTIE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 48 41.89 N 96 49 3.2 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.5,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188509",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0025"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KFAR/RIDUE",
+   "ident": "RIDUE",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.715825,
+     "lonDeg": -96.964036111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188510",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46425697W096575053"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.715825,
+       "lonDeg": -96.964036111
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=RIDUE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 42 56.97 N 96 57 50.53 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.7,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188510",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0027"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KFAR/ROTOE",
+   "ident": "ROTOE",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.017913889,
+     "lonDeg": -96.815086111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188511",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47010449W096485431"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.017913889,
+       "lonDeg": -96.815086111
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=ROTOE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 1 4.49 N 96 48 54.31 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.5,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188511",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0025"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KFAR/STABS",
+   "ident": "STABS",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.868605556,
+     "lonDeg": -96.82535
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188512",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46520698W096493126"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.868605556,
+       "lonDeg": -96.82535
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=STABS,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 52 6.98 N 96 49 31.26 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.5,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188512",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0025"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KFAR/TULOE",
+   "ident": "TULOE",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.714186111,
+     "lonDeg": -96.673380556
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188513",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46425107W096402417"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.714186111,
+       "lonDeg": -96.673380556
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=TULOE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 42 51.07 N 96 40 24.17 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.4,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188513",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0024"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KFAR/WOLUV",
+   "ident": "WOLUV",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.638802778,
+     "lonDeg": -96.819616667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188514",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N46381969W096491062"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.638802778,
+       "lonDeg": -96.819616667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=WOLUV,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 38 19.69 N 96 49 10.62 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.5,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188514",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0025"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KFAR/ZUMPI",
+   "ident": "ZUMPI",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.1252,
+     "lonDeg": -96.667341667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188515",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47073072W096400243"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.1252,
+       "lonDeg": -96.667341667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=ZUMPI,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 7 30.72 N 96 40 2.43 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.4,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 188515",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0024"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KGFK/ARIDE",
+   "ident": "ARIDE",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.952319444,
+     "lonDeg": -97.320466667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200367",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47570835W097191368"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.952319444,
+       "lonDeg": -97.320466667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=ARIDE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 57 8.35 N 97 19 13.68 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.9,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200367",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0029"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KGFK/BALEE",
+   "ident": "BALEE",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.952383333,
+     "lonDeg": -97.234825
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200368",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47570858W097140537"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.952383333,
+       "lonDeg": -97.234825
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=BALEE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 57 8.58 N 97 14 5.37 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200368",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KGFK/BAYYG",
+   "ident": "BAYYG",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.758058333,
+     "lonDeg": -97.166405556
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200369",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47452901W097095906"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.758058333,
+       "lonDeg": -97.166405556
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=BAYYG,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 45 29.01 N 97 9 59.06 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200369",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KGFK/DUCEV",
+   "ident": "DUCEV",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.952016667,
+     "lonDeg": -97.465294444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200370",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47570726W097275506"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.952016667,
+       "lonDeg": -97.465294444
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=DUCEV,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 57 7.26 N 97 27 55.06 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200370",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KGFK/ERIXE",
+   "ident": "ERIXE",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.751544444,
+     "lonDeg": -97.181333333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200371",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47450556W097105280"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.751544444,
+       "lonDeg": -97.181333333
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=ERIXE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 45 5.56 N 97 10 52.8 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200371",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KGFK/EYWUS",
+   "ident": "EYWUS",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.134222222,
+     "lonDeg": -96.894972222
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200372",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48080320W096534190"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.134222222,
+       "lonDeg": -96.894972222
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=EYWUS,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 8 3.2 N 96 53 41.9 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.6,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200372",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0026"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KGFK/FODIB",
+   "ident": "FODIB",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.15195,
+     "lonDeg": -97.181127778
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200373",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48090702W097105206"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.15195,
+       "lonDeg": -97.181127778
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=FODIB,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 9 7.02 N 97 10 52.06 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200373",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KGFK/HOKKS",
+   "ident": "HOKKS",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.143980556,
+     "lonDeg": -97.166016667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200374",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48083833W097095766"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.143980556,
+       "lonDeg": -97.166016667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=HOKKS,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 8 38.33 N 97 9 57.66 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200374",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KGFK/IGIME",
+   "ident": "IGIME",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.751508333,
+     "lonDeg": -97.304827778
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200375",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47450543W097181738"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.751508333,
+       "lonDeg": -97.304827778
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=IGIME,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 45 5.43 N 97 18 17.38 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.9,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200375",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0029"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KGFK/JAGBI",
+   "ident": "JAGBI",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.851525,
+     "lonDeg": -97.181280556
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200376",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47510549W097105261"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.851525,
+       "lonDeg": -97.181280556
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=JAGBI,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 51 5.49 N 97 10 52.61 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200376",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KGFK/JMKNG",
+   "ident": "JMKNG",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.952305556,
+     "lonDeg": -97.049961111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200377",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47570830W097025986"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.952305556,
+       "lonDeg": -97.049961111
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=JMKNG,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 57 8.3 N 97 2 59.86 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.7,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200377",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0027"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KGFK/NORTT",
+   "ident": "NORTT",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.861327778,
+     "lonDeg": -97.1663
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200378",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47514078W097095868"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.861327778,
+       "lonDeg": -97.1663
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=NORTT,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 51 40.78 N 97 9 58.68 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200378",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KGFK/ODIEE",
+   "ident": "ODIEE",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.030752778,
+     "lonDeg": -97.166130556
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200379",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48015071W097095807"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.030752778,
+       "lonDeg": -97.166130556
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=ODIEE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 1 50.71 N 97 9 58.07 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200379",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KGFK/ROKKS",
+   "ident": "ROKKS",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.952375,
+     "lonDeg": -97.129375
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200380",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47570855W097074575"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.952375,
+       "lonDeg": -97.129375
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=ROKKS,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 57 8.55 N 97 7 45.75 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200380",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KGFK/RULLO",
+   "ident": "RULLO",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.043133333,
+     "lonDeg": -97.181183333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200381",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48023528W097105226"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.043133333,
+       "lonDeg": -97.181183333
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=RULLO,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 2 35.28 N 97 10 52.26 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200381",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KGFK/SSNOE",
+   "ident": "SSNOE",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.977405556,
+     "lonDeg": -97.166183333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200382",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47583866W097095826"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.977405556,
+       "lonDeg": -97.166183333
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=SSNOE,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 58 38.66 N 97 9 58.26 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200382",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KGFK/URBAH",
+   "ident": "URBAH",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.95205,
+     "lonDeg": -96.898716667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200383",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47570738W096535538"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.95205,
+       "lonDeg": -96.898716667
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=URBAH,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 57 7.38 N 96 53 55.38 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.6,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200383",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0026"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KGFK/WIXAG",
+   "ident": "WIXAG",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.151794444,
+     "lonDeg": -97.01685
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200384",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N48090646W097010066"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.151794444,
+       "lonDeg": -97.01685
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=WIXAG,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 9 6.46 N 97 1 0.66 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.7,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200384",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0027"
+    },
+    "corroboration": []
+   }
+  },
+  {
+   "key": "waypoint:KGFK/YASHR",
+   "ident": "YASHR",
+   "scope": "terminal",
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.913630556,
+     "lonDeg": -97.166247222
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200385",
+     "field": "waypoint position (cols 33-51)",
+     "raw": "N47544907W097095849"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.913630556,
+       "lonDeg": -97.166247222
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "FIX_BASE.csv",
+       "record": "FIX_ID=YASHR,ICAO_REGION_CODE=K3,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 54 49.07 N 97 9 58.49 W"
+      }
+     }
+    ]
+   },
+   "magneticVariation": {
+    "method": "published",
+    "value": 2.8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 200385",
+     "field": "dynamic magnetic variation (cols 75-79)",
+     "raw": "E0028"
+    },
+    "corroboration": []
+   }
+  }
+ ]
+}

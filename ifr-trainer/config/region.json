@@ -1,0 +1,6 @@
+{
+  "id": "kgfk-kfar",
+  "airports": ["KGFK", "KFAR"],
+  "navaidBufferNmi": 80,
+  "waypointBufferNmi": 30
+}

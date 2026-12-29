@@ -1,0 +1,1869 @@
+{
+ "schemaVersion": "1.0.0",
+ "notice": "For simulator practice only. Never use for real-world navigation.",
+ "cycle": "2613",
+ "vhf": [
+  {
+   "key": "vhf:K3/DTL",
+   "ident": "DTL",
+   "name": "DETROIT LAKES",
+   "type": "VOR/DME",
+   "provides": {
+    "azimuth": true,
+    "distance": true
+   },
+   "frequencyKhz": {
+    "method": "published",
+    "value": 111200,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25201",
+     "field": "VOR frequency (cols 23-27)",
+     "raw": "11120"
+    },
+    "corroboration": [
+     {
+      "value": 111200,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=DTL,NAV_TYPE=VOR/DME,CITY=DETROIT LAKES,COUNTRY_CODE=US",
+       "field": "FREQ",
+       "raw": "111.2"
+      }
+     }
+    ]
+   },
+   "channel": "49X",
+   "serviceVolume": {
+    "vor": "T",
+    "dme": "T"
+   },
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.825525,
+     "lonDeg": -95.887322222
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25201",
+     "field": "VOR position (cols 33-51)",
+     "raw": "N46493189W095531436"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.825523722,
+       "lonDeg": -95.887322694
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=DTL,NAV_TYPE=VOR/DME,CITY=DETROIT LAKES,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 49 31.8854 N 95 53 14.3617 W"
+      }
+     }
+    ]
+   },
+   "dmePosition": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.825525,
+     "lonDeg": -95.887322222
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25201",
+     "field": "DME position (cols 56-74)",
+     "raw": "N46493189W095531436"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.825523722,
+       "lonDeg": -95.887322694
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=DTL,NAV_TYPE=VOR/DME,CITY=DETROIT LAKES,COUNTRY_CODE=US",
+       "field": "TACAN_DME_LAT_DEG TACAN_DME_LAT_MIN TACAN_DME_LAT_SEC TACAN_DME_LAT_HEMIS TACAN_DME_LONG_DEG TACAN_DME_LONG_MIN TACAN_DME_LONG_SEC TACAN_DME_LONG_HEMIS",
+       "raw": "46 49 31.8854 N 95 53 14.3617 W"
+      }
+     }
+    ]
+   },
+   "stationDeclination": {
+    "method": "published",
+    "value": 2,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25201",
+     "field": "station declination (cols 75-79)",
+     "raw": "E0020"
+    },
+    "corroboration": [
+     {
+      "value": 2,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=DTL,NAV_TYPE=VOR/DME,CITY=DETROIT LAKES,COUNTRY_CODE=US",
+       "field": "MAG_VARN MAG_VARN_HEMIS",
+       "raw": "2 E"
+      }
+     }
+    ]
+   },
+   "stationDeclinationEpochYear": {
+    "method": "published",
+    "value": 2025,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "NAV_BASE.csv",
+     "record": "NAV_ID=DTL,NAV_TYPE=VOR/DME,CITY=DETROIT LAKES,COUNTRY_CODE=US",
+     "field": "MAG_VARN_YEAR",
+     "raw": "2025"
+    },
+    "corroboration": []
+   },
+   "elevationFtMsl": {
+    "method": "published",
+    "value": 1385,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25201",
+     "field": "DME elevation (cols 80-84)",
+     "raw": "01385"
+    },
+    "corroboration": [
+     {
+      "value": 1384.6,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=DTL,NAV_TYPE=VOR/DME,CITY=DETROIT LAKES,COUNTRY_CODE=US",
+       "field": "ELEV",
+       "raw": "1384.6"
+      }
+     }
+    ]
+   },
+   "status": "OPERATIONAL IFR",
+   "remarks": [
+    "VOR/DME UNMON."
+   ]
+  },
+  {
+   "key": "vhf:K3/DVL",
+   "ident": "DVL",
+   "name": "DEVILS LAKE",
+   "type": "DME",
+   "provides": {
+    "azimuth": false,
+    "distance": true
+   },
+   "frequencyKhz": {
+    "method": "published",
+    "value": 114750,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25204",
+     "field": "VOR frequency (cols 23-27)",
+     "raw": "11475"
+    },
+    "corroboration": [
+     {
+      "value": 114750,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=DVL,NAV_TYPE=DME,CITY=DEVILS LAKE,COUNTRY_CODE=US",
+       "field": "FREQ",
+       "raw": "114.75"
+      }
+     }
+    ]
+   },
+   "channel": "94Y",
+   "serviceVolume": {
+    "vor": null,
+    "dme": "DH"
+   },
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.115222222,
+     "lonDeg": -98.912516667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25204",
+     "field": "DME position (cols 56-74)",
+     "raw": "N48065480W098544506"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.115221306,
+       "lonDeg": -98.91251575
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=DVL,NAV_TYPE=DME,CITY=DEVILS LAKE,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 6 54.7967 N 98 54 45.0567 W"
+      }
+     }
+    ]
+   },
+   "dmePosition": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.115222222,
+     "lonDeg": -98.912516667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25204",
+     "field": "DME position (cols 56-74)",
+     "raw": "N48065480W098544506"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.115221306,
+       "lonDeg": -98.91251575
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=DVL,NAV_TYPE=DME,CITY=DEVILS LAKE,COUNTRY_CODE=US",
+       "field": "TACAN_DME_LAT_DEG TACAN_DME_LAT_MIN TACAN_DME_LAT_SEC TACAN_DME_LAT_HEMIS TACAN_DME_LONG_DEG TACAN_DME_LONG_MIN TACAN_DME_LONG_SEC TACAN_DME_LONG_HEMIS",
+       "raw": "48 6 54.7967 N 98 54 45.0567 W"
+      }
+     }
+    ]
+   },
+   "stationDeclination": {
+    "method": "unavailable",
+    "reason": "not applicable: a DME-only station has no azimuth reference"
+   },
+   "stationDeclinationEpochYear": {
+    "method": "unavailable",
+    "reason": "not applicable: a DME-only station has no azimuth reference"
+   },
+   "elevationFtMsl": {
+    "method": "published",
+    "value": 1448,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25204",
+     "field": "DME elevation (cols 80-84)",
+     "raw": "01448"
+    },
+    "corroboration": [
+     {
+      "value": 1448.3,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=DVL,NAV_TYPE=DME,CITY=DEVILS LAKE,COUNTRY_CODE=US",
+       "field": "ELEV",
+       "raw": "1448.3"
+      }
+     }
+    ]
+   },
+   "status": "OPERATIONAL IFR",
+   "remarks": []
+  },
+  {
+   "key": "vhf:K3/FAR",
+   "ident": "FAR",
+   "name": "FARGO",
+   "type": "VOR/DME",
+   "provides": {
+    "azimuth": true,
+    "distance": true
+   },
+   "frequencyKhz": {
+    "method": "published",
+    "value": 116200,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25271",
+     "field": "VOR frequency (cols 23-27)",
+     "raw": "11620"
+    },
+    "corroboration": [
+     {
+      "value": 116200,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=FAR,NAV_TYPE=VOR/DME,CITY=FARGO,COUNTRY_CODE=US",
+       "field": "FREQ",
+       "raw": "116.2"
+      }
+     }
+    ]
+   },
+   "channel": "109X",
+   "serviceVolume": {
+    "vor": "VH",
+    "dme": "DH"
+   },
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.753336111,
+     "lonDeg": -96.851319444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25271",
+     "field": "VOR position (cols 33-51)",
+     "raw": "N46451201W096510475"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.753336917,
+       "lonDeg": -96.851318972
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=FAR,NAV_TYPE=VOR/DME,CITY=FARGO,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 45 12.0129 N 96 51 4.7483 W"
+      }
+     }
+    ]
+   },
+   "dmePosition": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.753336111,
+     "lonDeg": -96.851319444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25271",
+     "field": "DME position (cols 56-74)",
+     "raw": "N46451201W096510475"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.753336917,
+       "lonDeg": -96.851318972
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=FAR,NAV_TYPE=VOR/DME,CITY=FARGO,COUNTRY_CODE=US",
+       "field": "TACAN_DME_LAT_DEG TACAN_DME_LAT_MIN TACAN_DME_LAT_SEC TACAN_DME_LAT_HEMIS TACAN_DME_LONG_DEG TACAN_DME_LONG_MIN TACAN_DME_LONG_SEC TACAN_DME_LONG_HEMIS",
+       "raw": "46 45 12.0129 N 96 51 4.7483 W"
+      }
+     }
+    ]
+   },
+   "stationDeclination": {
+    "method": "published",
+    "value": 9,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25271",
+     "field": "station declination (cols 75-79)",
+     "raw": "E0090"
+    },
+    "corroboration": [
+     {
+      "value": 9,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=FAR,NAV_TYPE=VOR/DME,CITY=FARGO,COUNTRY_CODE=US",
+       "field": "MAG_VARN MAG_VARN_HEMIS",
+       "raw": "9 E"
+      }
+     }
+    ]
+   },
+   "stationDeclinationEpochYear": {
+    "method": "published",
+    "value": 1965,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "NAV_BASE.csv",
+     "record": "NAV_ID=FAR,NAV_TYPE=VOR/DME,CITY=FARGO,COUNTRY_CODE=US",
+     "field": "MAG_VARN_YEAR",
+     "raw": "1965"
+    },
+    "corroboration": []
+   },
+   "elevationFtMsl": {
+    "method": "published",
+    "value": 909,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25271",
+     "field": "DME elevation (cols 80-84)",
+     "raw": "00909"
+    },
+    "corroboration": [
+     {
+      "value": 908.5,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=FAR,NAV_TYPE=VOR/DME,CITY=FARGO,COUNTRY_CODE=US",
+       "field": "ELEV",
+       "raw": "908.5"
+      }
+     }
+    ]
+   },
+   "status": "OPERATIONAL IFR",
+   "remarks": []
+  },
+  {
+   "key": "vhf:K3/FFM",
+   "ident": "FFM",
+   "name": "FERGUS FALLS",
+   "type": "VOR/DME",
+   "provides": {
+    "azimuth": true,
+    "distance": true
+   },
+   "frequencyKhz": {
+    "method": "published",
+    "value": 110400,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25279",
+     "field": "VOR frequency (cols 23-27)",
+     "raw": "11040"
+    },
+    "corroboration": [
+     {
+      "value": 110400,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=FFM,NAV_TYPE=VOR/DME,CITY=FERGUS FALLS,COUNTRY_CODE=US",
+       "field": "FREQ",
+       "raw": "110.4"
+      }
+     }
+    ]
+   },
+   "channel": "41X",
+   "serviceVolume": {
+    "vor": "T",
+    "dme": "T"
+   },
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.289352778,
+     "lonDeg": -96.156811111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25279",
+     "field": "VOR position (cols 33-51)",
+     "raw": "N46172167W096092452"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.289351944,
+       "lonDeg": -96.156811111
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=FFM,NAV_TYPE=VOR/DME,CITY=FERGUS FALLS,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 17 21.667 N 96 9 24.52 W"
+      }
+     }
+    ]
+   },
+   "dmePosition": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.289352778,
+     "lonDeg": -96.156811111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25279",
+     "field": "DME position (cols 56-74)",
+     "raw": "N46172167W096092452"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.289351944,
+       "lonDeg": -96.156811111
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=FFM,NAV_TYPE=VOR/DME,CITY=FERGUS FALLS,COUNTRY_CODE=US",
+       "field": "TACAN_DME_LAT_DEG TACAN_DME_LAT_MIN TACAN_DME_LAT_SEC TACAN_DME_LAT_HEMIS TACAN_DME_LONG_DEG TACAN_DME_LONG_MIN TACAN_DME_LONG_SEC TACAN_DME_LONG_HEMIS",
+       "raw": "46 17 21.667 N 96 9 24.52 W"
+      }
+     }
+    ]
+   },
+   "stationDeclination": {
+    "method": "published",
+    "value": 5,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25279",
+     "field": "station declination (cols 75-79)",
+     "raw": "E0050"
+    },
+    "corroboration": [
+     {
+      "value": 5,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=FFM,NAV_TYPE=VOR/DME,CITY=FERGUS FALLS,COUNTRY_CODE=US",
+       "field": "MAG_VARN MAG_VARN_HEMIS",
+       "raw": "5 E"
+      }
+     }
+    ]
+   },
+   "stationDeclinationEpochYear": {
+    "method": "published",
+    "value": 1995,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "NAV_BASE.csv",
+     "record": "NAV_ID=FFM,NAV_TYPE=VOR/DME,CITY=FERGUS FALLS,COUNTRY_CODE=US",
+     "field": "MAG_VARN_YEAR",
+     "raw": "1995"
+    },
+    "corroboration": []
+   },
+   "elevationFtMsl": {
+    "method": "published",
+    "value": 1201,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25279",
+     "field": "DME elevation (cols 80-84)",
+     "raw": "01201"
+    },
+    "corroboration": [
+     {
+      "value": 1201,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=FFM,NAV_TYPE=VOR/DME,CITY=FERGUS FALLS,COUNTRY_CODE=US",
+       "field": "ELEV",
+       "raw": "1201"
+      }
+     }
+    ]
+   },
+   "status": "OPERATIONAL RESTRICTED",
+   "remarks": [
+    "VOR/DME UNMONITORED.",
+    "VOR UNUSBL 150-160.",
+    "DME UNUSBL 123-133 BYD 16 NM; 134-284; 285-300 BYD 15 NM; 301-122.",
+    "THIRD PARTY SURVEY"
+   ]
+  },
+  {
+   "key": "vhf:K3/GFK",
+   "ident": "GFK",
+   "name": "GRAND FORKS",
+   "type": "VOR/DME",
+   "provides": {
+    "azimuth": true,
+    "distance": true
+   },
+   "frequencyKhz": {
+    "method": "published",
+    "value": 114300,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25333",
+     "field": "VOR frequency (cols 23-27)",
+     "raw": "11430"
+    },
+    "corroboration": [
+     {
+      "value": 114300,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=GFK,NAV_TYPE=VOR/DME,CITY=GRAND FORKS,COUNTRY_CODE=US",
+       "field": "FREQ",
+       "raw": "114.3"
+      }
+     }
+    ]
+   },
+   "channel": "90X",
+   "serviceVolume": {
+    "vor": "VH",
+    "dme": "DH"
+   },
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.954833333,
+     "lonDeg": -97.185369444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25333",
+     "field": "VOR position (cols 33-51)",
+     "raw": "N47571740W097110733"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.954833361,
+       "lonDeg": -97.185370444
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=GFK,NAV_TYPE=VOR/DME,CITY=GRAND FORKS,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 57 17.4001 N 97 11 7.3336 W"
+      }
+     }
+    ]
+   },
+   "dmePosition": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.954833333,
+     "lonDeg": -97.185369444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25333",
+     "field": "DME position (cols 56-74)",
+     "raw": "N47571740W097110733"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.954833361,
+       "lonDeg": -97.185370444
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=GFK,NAV_TYPE=VOR/DME,CITY=GRAND FORKS,COUNTRY_CODE=US",
+       "field": "TACAN_DME_LAT_DEG TACAN_DME_LAT_MIN TACAN_DME_LAT_SEC TACAN_DME_LAT_HEMIS TACAN_DME_LONG_DEG TACAN_DME_LONG_MIN TACAN_DME_LONG_SEC TACAN_DME_LONG_HEMIS",
+       "raw": "47 57 17.4001 N 97 11 7.3336 W"
+      }
+     }
+    ]
+   },
+   "stationDeclination": {
+    "method": "published",
+    "value": 9,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25333",
+     "field": "station declination (cols 75-79)",
+     "raw": "E0090"
+    },
+    "corroboration": [
+     {
+      "value": 9,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=GFK,NAV_TYPE=VOR/DME,CITY=GRAND FORKS,COUNTRY_CODE=US",
+       "field": "MAG_VARN MAG_VARN_HEMIS",
+       "raw": "9 E"
+      }
+     }
+    ]
+   },
+   "stationDeclinationEpochYear": {
+    "method": "published",
+    "value": 1965,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "NAV_BASE.csv",
+     "record": "NAV_ID=GFK,NAV_TYPE=VOR/DME,CITY=GRAND FORKS,COUNTRY_CODE=US",
+     "field": "MAG_VARN_YEAR",
+     "raw": "1965"
+    },
+    "corroboration": []
+   },
+   "elevationFtMsl": {
+    "method": "published",
+    "value": 840,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25333",
+     "field": "DME elevation (cols 80-84)",
+     "raw": "00840"
+    },
+    "corroboration": [
+     {
+      "value": 839.6,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=GFK,NAV_TYPE=VOR/DME,CITY=GRAND FORKS,COUNTRY_CODE=US",
+       "field": "ELEV",
+       "raw": "839.6"
+      }
+     }
+    ]
+   },
+   "status": "OPERATIONAL RESTRICTED",
+   "remarks": [
+    "VOR UNUSBL 055-065 BYD 40 NM; 080-085 BYD 40 NM; 140-145 BYD 60 NM BLW 4000 FT; 212-220 BYD 30 NM BLW 6000 FT; 345-355 BYD 40 NM.",
+    "DME UNUSBL 140-145 BYD 60 NM BLW 4000 FT."
+   ]
+  },
+  {
+   "key": "vhf:K3/HML",
+   "ident": "HML",
+   "name": "HUMBOLDT",
+   "type": "TACAN",
+   "provides": {
+    "azimuth": false,
+    "distance": true
+   },
+   "frequencyKhz": {
+    "method": "published",
+    "value": 112400,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25397",
+     "field": "VOR frequency (cols 23-27)",
+     "raw": "11240"
+    },
+    "corroboration": [
+     {
+      "value": 112400,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=HML,NAV_TYPE=TACAN,CITY=HUMBOLDT,COUNTRY_CODE=US",
+       "field": "FREQ",
+       "raw": "112.4"
+      }
+     }
+    ]
+   },
+   "channel": "71X",
+   "serviceVolume": {
+    "vor": null,
+    "dme": "H"
+   },
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.869186111,
+     "lonDeg": -97.117902778
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25397",
+     "field": "DME position (cols 56-74)",
+     "raw": "N48520907W097070445"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.869185333,
+       "lonDeg": -97.117902194
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=HML,NAV_TYPE=TACAN,CITY=HUMBOLDT,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 52 9.0672 N 97 7 4.4479 W"
+      }
+     }
+    ]
+   },
+   "dmePosition": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.869186111,
+     "lonDeg": -97.117902778
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25397",
+     "field": "DME position (cols 56-74)",
+     "raw": "N48520907W097070445"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.869185333,
+       "lonDeg": -97.117902194
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=HML,NAV_TYPE=TACAN,CITY=HUMBOLDT,COUNTRY_CODE=US",
+       "field": "TACAN_DME_LAT_DEG TACAN_DME_LAT_MIN TACAN_DME_LAT_SEC TACAN_DME_LAT_HEMIS TACAN_DME_LONG_DEG TACAN_DME_LONG_MIN TACAN_DME_LONG_SEC TACAN_DME_LONG_HEMIS",
+       "raw": "48 52 9.0672 N 97 7 4.4479 W"
+      }
+     }
+    ]
+   },
+   "stationDeclination": {
+    "method": "published",
+    "value": 9,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25397",
+     "field": "station declination (cols 75-79)",
+     "raw": "E0090"
+    },
+    "corroboration": [
+     {
+      "value": 9,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=HML,NAV_TYPE=TACAN,CITY=HUMBOLDT,COUNTRY_CODE=US",
+       "field": "MAG_VARN MAG_VARN_HEMIS",
+       "raw": "9 E"
+      }
+     }
+    ]
+   },
+   "stationDeclinationEpochYear": {
+    "method": "published",
+    "value": 1965,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "NAV_BASE.csv",
+     "record": "NAV_ID=HML,NAV_TYPE=TACAN,CITY=HUMBOLDT,COUNTRY_CODE=US",
+     "field": "MAG_VARN_YEAR",
+     "raw": "1965"
+    },
+    "corroboration": []
+   },
+   "elevationFtMsl": {
+    "method": "published",
+    "value": 797,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25397",
+     "field": "DME elevation (cols 80-84)",
+     "raw": "00797"
+    },
+    "corroboration": [
+     {
+      "value": 797.4,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=HML,NAV_TYPE=TACAN,CITY=HUMBOLDT,COUNTRY_CODE=US",
+       "field": "ELEV",
+       "raw": "797.4"
+      }
+     }
+    ]
+   },
+   "status": "OPERATIONAL RESTRICTED",
+   "remarks": [
+    "TACAN AZM UNUSBL 075-085 BLW 10000 FT; 086-254 BYD 35 NM BLW 3000 FT; 255-270; 271-074 BYD 35 NM BLW 3000 FT."
+   ]
+  },
+  {
+   "key": "vhf:K3/JMS",
+   "ident": "JMS",
+   "name": "JAMESTOWN",
+   "type": "VOR/DME",
+   "provides": {
+    "azimuth": true,
+    "distance": true
+   },
+   "frequencyKhz": {
+    "method": "published",
+    "value": 114500,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25478",
+     "field": "VOR frequency (cols 23-27)",
+     "raw": "11450"
+    },
+    "corroboration": [
+     {
+      "value": 114500,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=JMS,NAV_TYPE=VOR/DME,CITY=JAMESTOWN,COUNTRY_CODE=US",
+       "field": "FREQ",
+       "raw": "114.5"
+      }
+     }
+    ]
+   },
+   "channel": "92X",
+   "serviceVolume": {
+    "vor": "VL",
+    "dme": "L"
+   },
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.932872222,
+     "lonDeg": -98.678769444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25478",
+     "field": "VOR position (cols 33-51)",
+     "raw": "N46555834W098404357"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.932871639,
+       "lonDeg": -98.678769639
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=JMS,NAV_TYPE=VOR/DME,CITY=JAMESTOWN,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 55 58.3379 N 98 40 43.5707 W"
+      }
+     }
+    ]
+   },
+   "dmePosition": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.932872222,
+     "lonDeg": -98.678769444
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25478",
+     "field": "DME position (cols 56-74)",
+     "raw": "N46555834W098404357"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.932871639,
+       "lonDeg": -98.678769639
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=JMS,NAV_TYPE=VOR/DME,CITY=JAMESTOWN,COUNTRY_CODE=US",
+       "field": "TACAN_DME_LAT_DEG TACAN_DME_LAT_MIN TACAN_DME_LAT_SEC TACAN_DME_LAT_HEMIS TACAN_DME_LONG_DEG TACAN_DME_LONG_MIN TACAN_DME_LONG_SEC TACAN_DME_LONG_HEMIS",
+       "raw": "46 55 58.3379 N 98 40 43.5707 W"
+      }
+     }
+    ]
+   },
+   "stationDeclination": {
+    "method": "published",
+    "value": 4,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25478",
+     "field": "station declination (cols 75-79)",
+     "raw": "E0040"
+    },
+    "corroboration": [
+     {
+      "value": 4,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=JMS,NAV_TYPE=VOR/DME,CITY=JAMESTOWN,COUNTRY_CODE=US",
+       "field": "MAG_VARN MAG_VARN_HEMIS",
+       "raw": "4 E"
+      }
+     }
+    ]
+   },
+   "stationDeclinationEpochYear": {
+    "method": "published",
+    "value": 2020,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "NAV_BASE.csv",
+     "record": "NAV_ID=JMS,NAV_TYPE=VOR/DME,CITY=JAMESTOWN,COUNTRY_CODE=US",
+     "field": "MAG_VARN_YEAR",
+     "raw": "2020"
+    },
+    "corroboration": []
+   },
+   "elevationFtMsl": {
+    "method": "published",
+    "value": 1493,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25478",
+     "field": "DME elevation (cols 80-84)",
+     "raw": "01493"
+    },
+    "corroboration": [
+     {
+      "value": 1493,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=JMS,NAV_TYPE=VOR/DME,CITY=JAMESTOWN,COUNTRY_CODE=US",
+       "field": "ELEV",
+       "raw": "1493"
+      }
+     }
+    ]
+   },
+   "status": "OPERATIONAL RESTRICTED",
+   "remarks": [
+    "VOR UNUSBL 130-140 BYD 40 NM; 190-195 BYD 40 NM."
+   ]
+  },
+  {
+   "key": "vhf:K3/PKD",
+   "ident": "PKD",
+   "name": "PARK RAPIDS",
+   "type": "DME",
+   "provides": {
+    "azimuth": false,
+    "distance": true
+   },
+   "frequencyKhz": {
+    "method": "published",
+    "value": 110600,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25740",
+     "field": "VOR frequency (cols 23-27)",
+     "raw": "11060"
+    },
+    "corroboration": [
+     {
+      "value": 110600,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=PKD,NAV_TYPE=DME,CITY=PARK RAPIDS,COUNTRY_CODE=US",
+       "field": "FREQ",
+       "raw": "110.6"
+      }
+     }
+    ]
+   },
+   "channel": "43X",
+   "serviceVolume": {
+    "vor": null,
+    "dme": "L"
+   },
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.898086111,
+     "lonDeg": -95.071011111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25740",
+     "field": "DME position (cols 56-74)",
+     "raw": "N46535311W095041564"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.898085861,
+       "lonDeg": -95.071009833
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=PKD,NAV_TYPE=DME,CITY=PARK RAPIDS,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 53 53.1091 N 95 4 15.6354 W"
+      }
+     }
+    ]
+   },
+   "dmePosition": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.898086111,
+     "lonDeg": -95.071011111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25740",
+     "field": "DME position (cols 56-74)",
+     "raw": "N46535311W095041564"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.898085861,
+       "lonDeg": -95.071009833
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=PKD,NAV_TYPE=DME,CITY=PARK RAPIDS,COUNTRY_CODE=US",
+       "field": "TACAN_DME_LAT_DEG TACAN_DME_LAT_MIN TACAN_DME_LAT_SEC TACAN_DME_LAT_HEMIS TACAN_DME_LONG_DEG TACAN_DME_LONG_MIN TACAN_DME_LONG_SEC TACAN_DME_LONG_HEMIS",
+       "raw": "46 53 53.1091 N 95 4 15.6354 W"
+      }
+     }
+    ]
+   },
+   "stationDeclination": {
+    "method": "unavailable",
+    "reason": "not applicable: a DME-only station has no azimuth reference"
+   },
+   "stationDeclinationEpochYear": {
+    "method": "unavailable",
+    "reason": "not applicable: a DME-only station has no azimuth reference"
+   },
+   "elevationFtMsl": {
+    "method": "published",
+    "value": 1472,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25740",
+     "field": "DME elevation (cols 80-84)",
+     "raw": "01472"
+    },
+    "corroboration": [
+     {
+      "value": 1471.6,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=PKD,NAV_TYPE=DME,CITY=PARK RAPIDS,COUNTRY_CODE=US",
+       "field": "ELEV",
+       "raw": "1471.6"
+      }
+     }
+    ]
+   },
+   "status": "OPERATIONAL IFR",
+   "remarks": []
+  },
+  {
+   "key": "vhf:K3/RDR",
+   "ident": "RDR",
+   "name": "RED RIVER",
+   "type": "TACAN",
+   "provides": {
+    "azimuth": false,
+    "distance": true
+   },
+   "frequencyKhz": {
+    "method": "published",
+    "value": 116400,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25787",
+     "field": "VOR frequency (cols 23-27)",
+     "raw": "11640"
+    },
+    "corroboration": [
+     {
+      "value": 116400,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=RDR,NAV_TYPE=TACAN,CITY=GRAND FORKS,COUNTRY_CODE=US",
+       "field": "FREQ",
+       "raw": "116.4"
+      }
+     }
+    ]
+   },
+   "channel": "111X",
+   "serviceVolume": {
+    "vor": null,
+    "dme": "H"
+   },
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.957055556,
+     "lonDeg": -97.406022222
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25787",
+     "field": "DME position (cols 56-74)",
+     "raw": "N47572540W097242168"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.957055556,
+       "lonDeg": -97.406022222
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=RDR,NAV_TYPE=TACAN,CITY=GRAND FORKS,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 57 25.4 N 97 24 21.68 W"
+      }
+     }
+    ]
+   },
+   "dmePosition": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.957055556,
+     "lonDeg": -97.406022222
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25787",
+     "field": "DME position (cols 56-74)",
+     "raw": "N47572540W097242168"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.957055556,
+       "lonDeg": -97.406022222
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=RDR,NAV_TYPE=TACAN,CITY=GRAND FORKS,COUNTRY_CODE=US",
+       "field": "TACAN_DME_LAT_DEG TACAN_DME_LAT_MIN TACAN_DME_LAT_SEC TACAN_DME_LAT_HEMIS TACAN_DME_LONG_DEG TACAN_DME_LONG_MIN TACAN_DME_LONG_SEC TACAN_DME_LONG_HEMIS",
+       "raw": "47 57 25.4 N 97 24 21.68 W"
+      }
+     }
+    ]
+   },
+   "stationDeclination": {
+    "method": "published",
+    "value": 3,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25787",
+     "field": "station declination (cols 75-79)",
+     "raw": "E0030"
+    },
+    "corroboration": [
+     {
+      "value": 3,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=RDR,NAV_TYPE=TACAN,CITY=GRAND FORKS,COUNTRY_CODE=US",
+       "field": "MAG_VARN MAG_VARN_HEMIS",
+       "raw": "3 E"
+      }
+     }
+    ]
+   },
+   "stationDeclinationEpochYear": {
+    "method": "published",
+    "value": 2020,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "NAV_BASE.csv",
+     "record": "NAV_ID=RDR,NAV_TYPE=TACAN,CITY=GRAND FORKS,COUNTRY_CODE=US",
+     "field": "MAG_VARN_YEAR",
+     "raw": "2020"
+    },
+    "corroboration": []
+   },
+   "elevationFtMsl": {
+    "method": "published",
+    "value": 904,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25787",
+     "field": "DME elevation (cols 80-84)",
+     "raw": "00904"
+    },
+    "corroboration": [
+     {
+      "value": 903.6,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=RDR,NAV_TYPE=TACAN,CITY=GRAND FORKS,COUNTRY_CODE=US",
+       "field": "ELEV",
+       "raw": "903.6"
+      }
+     }
+    ]
+   },
+   "status": "OPERATIONAL RESTRICTED",
+   "remarks": [
+    "NO-NOTAM MP: 1200-1500Z++ MON, WED, FRI.",
+    "TACAN AZM UNUSBL 103-105 BYD 30 NM; 220-263 BLW 2600 FT; 220-263 BYD 15NM; 286-288 BYD 30 NM.",
+    "DME UNUSBL 209-219 BYD 30 NM; 220-263 BLW 2600 FT; 220-263 BYD 15NM."
+   ]
+  },
+  {
+   "key": "vhf:K3/TVF",
+   "ident": "TVF",
+   "name": "THIEF RIVER FALLS",
+   "type": "VOR/DME",
+   "provides": {
+    "azimuth": true,
+    "distance": true
+   },
+   "frequencyKhz": {
+    "method": "published",
+    "value": 114450,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25938",
+     "field": "VOR frequency (cols 23-27)",
+     "raw": "11445"
+    },
+    "corroboration": [
+     {
+      "value": 114450,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=TVF,NAV_TYPE=VOR/DME,CITY=THIEF RIVER FALLS,COUNTRY_CODE=US",
+       "field": "FREQ",
+       "raw": "114.45"
+      }
+     }
+    ]
+   },
+   "channel": "91Y",
+   "serviceVolume": {
+    "vor": "VL",
+    "dme": "L"
+   },
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.069313889,
+     "lonDeg": -96.186475
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25938",
+     "field": "VOR position (cols 33-51)",
+     "raw": "N48040953W096111131"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.069312667,
+       "lonDeg": -96.186474472
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=TVF,NAV_TYPE=VOR/DME,CITY=THIEF RIVER FALLS,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "48 4 9.5256 N 96 11 11.3081 W"
+      }
+     }
+    ]
+   },
+   "dmePosition": {
+    "method": "published",
+    "value": {
+     "latDeg": 48.069313889,
+     "lonDeg": -96.186475
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25938",
+     "field": "DME position (cols 56-74)",
+     "raw": "N48040953W096111131"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 48.069312667,
+       "lonDeg": -96.186474472
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=TVF,NAV_TYPE=VOR/DME,CITY=THIEF RIVER FALLS,COUNTRY_CODE=US",
+       "field": "TACAN_DME_LAT_DEG TACAN_DME_LAT_MIN TACAN_DME_LAT_SEC TACAN_DME_LAT_HEMIS TACAN_DME_LONG_DEG TACAN_DME_LONG_MIN TACAN_DME_LONG_SEC TACAN_DME_LONG_HEMIS",
+       "raw": "48 4 9.5256 N 96 11 11.3081 W"
+      }
+     }
+    ]
+   },
+   "stationDeclination": {
+    "method": "published",
+    "value": 8,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25938",
+     "field": "station declination (cols 75-79)",
+     "raw": "E0080"
+    },
+    "corroboration": [
+     {
+      "value": 8,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=TVF,NAV_TYPE=VOR/DME,CITY=THIEF RIVER FALLS,COUNTRY_CODE=US",
+       "field": "MAG_VARN MAG_VARN_HEMIS",
+       "raw": "8 E"
+      }
+     }
+    ]
+   },
+   "stationDeclinationEpochYear": {
+    "method": "published",
+    "value": 1965,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "NAV_BASE.csv",
+     "record": "NAV_ID=TVF,NAV_TYPE=VOR/DME,CITY=THIEF RIVER FALLS,COUNTRY_CODE=US",
+     "field": "MAG_VARN_YEAR",
+     "raw": "1965"
+    },
+    "corroboration": []
+   },
+   "elevationFtMsl": {
+    "method": "published",
+    "value": 1114,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 25938",
+     "field": "DME elevation (cols 80-84)",
+     "raw": "01114"
+    },
+    "corroboration": [
+     {
+      "value": 1114,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=TVF,NAV_TYPE=VOR/DME,CITY=THIEF RIVER FALLS,COUNTRY_CODE=US",
+       "field": "ELEV",
+       "raw": "1114"
+      }
+     }
+    ]
+   },
+   "status": "OPERATIONAL RESTRICTED",
+   "remarks": [
+    "VOR UNUSBL 316-330 BYD 9 NM;  316-330 BLW 6000 FT; 331-342 BYD 13 MN; 331-342 BLW 6100 FT; 343-346 BYD 57 NM; 343-346 BLW 6100 FT.",
+    "DME UNUSBL 316-330 BYD 9 NM;  316-330 BLW 6000 FT; 331-342 BYD 13 MN; 331-342 BLW 6100 FT; 343-346 BYD 57 NM; 343-346 BLW 6100 FT."
+   ]
+  }
+ ],
+ "ndb": [
+  {
+   "key": "ndb:K3/AA",
+   "ident": "AA",
+   "name": "KENIE",
+   "classCode": "HW/LOM",
+   "frequencyKhz": {
+    "method": "published",
+    "value": 365,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 26873",
+     "field": "NDB frequency (cols 23-27)",
+     "raw": "03650"
+    },
+    "corroboration": [
+     {
+      "value": 365,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=AA,NAV_TYPE=NDB,CITY=FARGO,COUNTRY_CODE=US",
+       "field": "FREQ",
+       "raw": "365"
+      }
+     }
+    ]
+   },
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.009052778,
+     "lonDeg": -96.815183333
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 26873",
+     "field": "NDB position (cols 33-51)",
+     "raw": "N47003259W096485466"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.009052167,
+       "lonDeg": -96.8151835
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=AA,NAV_TYPE=NDB,CITY=FARGO,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 0 32.5878 N 96 48 54.6606 W"
+      }
+     }
+    ]
+   },
+   "status": "OPERATIONAL IFR",
+   "remarks": []
+  },
+  {
+   "key": "ndb:K3/FF",
+   "ident": "FF",
+   "name": "HAMRE",
+   "classCode": "MHW/LOM",
+   "frequencyKhz": {
+    "method": "published",
+    "value": 337,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 26965",
+     "field": "NDB frequency (cols 23-27)",
+     "raw": "03370"
+    },
+    "corroboration": [
+     {
+      "value": 337,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=FF,NAV_TYPE=NDB,CITY=FERGUS FALLS,COUNTRY_CODE=US",
+       "field": "FREQ",
+       "raw": "337"
+      }
+     }
+    ]
+   },
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.219816667,
+     "lonDeg": -96.057686111
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 26965",
+     "field": "NDB position (cols 33-51)",
+     "raw": "N46131134W096032767"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 46.219816333,
+       "lonDeg": -96.057684639
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=FF,NAV_TYPE=NDB,CITY=FERGUS FALLS,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "46 13 11.3388 N 96 3 27.6647 W"
+      }
+     }
+    ]
+   },
+   "status": "OPERATIONAL IFR",
+   "remarks": []
+  },
+  {
+   "key": "ndb:K3/GF",
+   "ident": "GF",
+   "name": "HISER",
+   "classCode": "LOMW",
+   "frequencyKhz": {
+    "method": "published",
+    "value": 345,
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 26983",
+     "field": "NDB frequency (cols 23-27)",
+     "raw": "03450"
+    },
+    "corroboration": [
+     {
+      "value": 345,
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=GF,NAV_TYPE=NDB,CITY=GRAND FORKS,COUNTRY_CODE=US",
+       "field": "FREQ",
+       "raw": "345"
+      }
+     }
+    ]
+   },
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 47.846463889,
+     "lonDeg": -97.181516667
+    },
+    "source": {
+     "dataset": "cifp",
+     "cycle": "2613",
+     "file": "FAACIFP18",
+     "record": "line 26983",
+     "field": "NDB position (cols 33-51)",
+     "raw": "N47504727W097105346"
+    },
+    "corroboration": [
+     {
+      "value": {
+       "latDeg": 47.84646475,
+       "lonDeg": -97.181516917
+      },
+      "source": {
+       "dataset": "nasr",
+       "cycle": "2613",
+       "file": "NAV_BASE.csv",
+       "record": "NAV_ID=GF,NAV_TYPE=NDB,CITY=GRAND FORKS,COUNTRY_CODE=US",
+       "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+       "raw": "47 50 47.2731 N 97 10 53.4609 W"
+      }
+     }
+    ]
+   },
+   "status": "OPERATIONAL IFR",
+   "remarks": []
+  },
+  {
+   "key": "ndb:US/PK",
+   "ident": "PK",
+   "name": "SPIDA",
+   "classCode": "LOMW",
+   "frequencyKhz": {
+    "method": "published",
+    "value": 269,
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "NAV_BASE.csv",
+     "record": "NAV_ID=PK,NAV_TYPE=NDB,CITY=PARK RAPIDS,COUNTRY_CODE=US",
+     "field": "FREQ",
+     "raw": "269"
+    },
+    "corroboration": []
+   },
+   "position": {
+    "method": "published",
+    "value": {
+     "latDeg": 46.83403825,
+     "lonDeg": -94.975562639
+    },
+    "source": {
+     "dataset": "nasr",
+     "cycle": "2613",
+     "file": "NAV_BASE.csv",
+     "record": "NAV_ID=PK,NAV_TYPE=NDB,CITY=PARK RAPIDS,COUNTRY_CODE=US",
+     "field": "LAT_DEG LAT_MIN LAT_SEC LAT_HEMIS LONG_DEG LONG_MIN LONG_SEC LONG_HEMIS",
+     "raw": "46 50 2.5377 N 94 58 32.0255 W"
+    },
+    "corroboration": []
+   },
+   "status": "OPERATIONAL IFR",
+   "remarks": []
+  }
+ ]
+}
