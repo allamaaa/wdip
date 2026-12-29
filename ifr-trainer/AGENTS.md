@@ -52,6 +52,8 @@ Work on one milestone at a time. Stop after each and wait for the owner's explic
 - Instruments read `FlightState.sensors` only. `FlightState.truth` is for tests, scenery and crash detection.
 - Radio signals are the one exception: `src/nav/signals.ts` stands for the radio waves and gets the true position of the antennas. Receivers,
   indicators and the autopilot see only its results (`NavReading`), never a position.
+- The autopilot gets `AutopilotInputs` and returns servo positions, nothing else. Do not add a true position, airspeed or wind to that type. After a change to its
+  gains, run `npm run flight:report` and check speeds from 75 to 125 kt, not only the 90 kt of the tests.
 - Needle deflections are fractions of full scale. Positive is right and up. A needle points to where the aircraft must go.
 - After a change to `public/aircraft/kestrel170/`, record the native reference again (README, "Check") and run `npm run flight:report`.
 - Code in `src/` runs in the browser and must not import Node modules. Code in `tools/` runs in Node at build time.

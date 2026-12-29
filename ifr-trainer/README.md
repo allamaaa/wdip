@@ -3,9 +3,8 @@
 A browser-based instrument flight simulator for KGFK (Grand Forks) and KFAR (Fargo).
 **For simulator practice only. Never use it for real-world navigation.**
 
-State: Milestone 3. The aircraft can be flown on 2D instruments over flat ground, with working radios and ILS approaches. There is no scenery
-or autopilot yet. See
-`PROGRESS.md` for what is implemented, tested and unverified, `SPEC.md` for the complete specification, and `AGENTS.md` for the engineering rules.
+State: Milestone 4. The aircraft can be flown on 2D instruments over flat ground, by hand or with the autopilot, with working radios and ILS
+approaches. There is no scenery yet. See `PROGRESS.md` for what is implemented, tested and unverified, `SPEC.md` for the complete specification, and `AGENTS.md` for the engineering rules.
 
 ## Install
 
@@ -33,6 +32,8 @@ Or the production build: `npm run build`, then `npm run preview`. It needs a web
 | [ / ] | Flaps up / down one step |
 | T / G | Trim nose down / up |
 | Space | Brakes |
+| Z | Autopilot disconnect |
+| X | Control wheel steering: hold it, fly by hand, release it |
 | P | Pause |
 
 Every key can be changed under "Keys". Levers move with the mouse. Knobs turn with the mouse wheel, by dragging, or by clicking their
@@ -42,11 +43,16 @@ left or right side.
 standby frequency and the center the kHz. Or select the standby frequency, type a new one and press Enter. "Ident" plays the Morse
 identifier. NAV 1 / NAV 2 below "DME" selects the receiver for the distance. The knob on a course indicator sets its course.
 
+**Autopilot.** AP switches it on and FD shows only the flight director bars. HDG follows the magenta bug, NAV and APR the course on the indicator of the
+selected receiver, BC the back course (leave the front course set). ALT holds the altitude and VS a vertical speed, which UP and DN change. To climb: select the
+altitude, press VS, press UP. The display shows active modes above and armed modes below. It has no control of the power: keep the airspeed yourself.
+
 **Phones and tablets.** The joystick moves the yoke: pull it down to raise the nose. Tap a rudder button for a small push, or hold it for more.
 Throttle, trim and brakes are beside it. Scroll the panel for the radios, flaps and mixture.
 
 **To fly ILS 35L at KGFK:** choose "Localizer, 3 NM before the FAF" and runway 35L. NAV 1 is already on 109.10. Hold 2,600 ft until the
 glideslope needle comes down to the center, then descend at about 450 ft/min at 90 kt. In calm air the heading is 357.
+With the autopilot: press AP, ALT and APR, and set the throttle to about 55% when it starts down. Disconnect with Z at 200 ft above the ground.
 
 ## Check
 
@@ -126,10 +132,11 @@ src/navdata/          data schema (v1), browser loader, magnetic variation
 src/sim/              flight model, controls and flight session
 src/instruments/      six-pack and compass
 src/nav/              radio signals, receivers, tuning, Morse, approach start
-src/app/              the page: gauges, radio panel, keys, knobs, touch controls, sound
+src/autopilot/        autopilot and flight director
+src/app/              the page: gauges, radio and autopilot panels, keys, knobs, touch controls, sound
 site/                 progress website
 tools/pipeline/       fetch, extract, build, verify
-tools/flight/         test pilots, performance and approach report
+tools/flight/         test pilots, coupled flights, performance and approach report
 tools/reference/      records the native JSBSim reference
 tests/unit, tests/data, tests/sim   tests of the parts, of the complete data, and of the flight
 ```

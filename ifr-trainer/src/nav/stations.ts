@@ -4,7 +4,7 @@
  */
 import { toEnu, type LatLon } from "../geo/geodesy.ts";
 import type { Localizer, NavData, Sourced } from "../navdata/index.ts";
-import { DEG, type DegTrue, type VariationEastDeg } from "../units/angles.ts";
+import { DEG, type DegMag, type DegTrue, type VariationEastDeg } from "../units/angles.ts";
 import { METERS_PER_FOOT, type Feet, type FeetMsl, type Kilohertz } from "../units/quantity.ts";
 import { parseRestrictions, type Restriction } from "./restrictions.ts";
 import { SERVICE_VOLUMES, type ServiceVolume } from "./serviceVolumes.ts";
@@ -43,6 +43,8 @@ export interface Loc extends Site {
   readonly ident: string;
   readonly frequency: Kilohertz;
   readonly courseTrue: DegTrue;
+  /** The published front course, which the pilot sets on the indicator. Only the start uses it: the beam lies on `courseTrue`. */
+  readonly courseMag: DegMag | null;
   /** From the course line to full scale. */
   readonly halfWidthDeg: number;
   /** Limits of the back course, or null if it must not be used. */
@@ -142,7 +144,10 @@ export function buildStations(nav: NavData): Stations {
       const origin = (crossing - Math.tan(angleDeg * DEG) * (threshold.back - antenna.back)) as FeetMsl;
       glideslope = { angleDeg, position, origin, beforeLocalizer: antenna.back as Feet };
     });
-    const loc: Loc = { ...site, ident: l.ident, frequency, courseTrue, halfWidthDeg: need(l.courseWidthDeg, "course width") / 2, backCourse: backCourse(l), glideslope };
+    const loc: Loc = {
+      ...site, ident: l.ident, frequency, courseTrue, courseMag: l.courseMag.method === "unavailable" ? null : l.courseMag.value,
+      halfWidthDeg: need(l.courseWidthDeg, "course width") / 2, backCourse: backCourse(l), glideslope,
+    };
     locs.push(loc);
     const d = l.dme;
     if (d) attempt(`${l.key} DME`, () => dmes.push({

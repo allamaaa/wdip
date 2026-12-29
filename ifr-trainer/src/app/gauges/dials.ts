@@ -1,7 +1,8 @@
 import { BALL_LIMIT_DEG, STANDARD_RATE_DEG_SEC, type SixPackReading } from "../../instruments/sixPack.ts";
+import type { Annunciations } from "../../autopilot/autopilot.ts";
 import { AIRSPEED_LIMITS_KT, MAX_RPM } from "../../sim/aircraft.ts";
 import {
-  arc, BLACK, disc, GREEN, needle, ORANGE, point, polygon, RED, rotated, scale, text, tick, WHITE, YELLOW, type Dial,
+  arc, BLACK, disc, GREEN, MAGENTA, needle, ORANGE, point, polygon, RED, rotated, scale, text, tick, WHITE, YELLOW, type Dial,
 } from "./gauge.ts";
 
 const clamp = (v: number, limit: number): number => Math.min(limit, Math.max(-limit, v));
@@ -26,7 +27,9 @@ export const airspeedDial: Dial<SixPackReading> = {
 };
 
 const PITCH_UNITS_PER_DEG = 2.3;
-export const attitudeDial: Dial<SixPackReading> = {
+/** The bars stay in view when the aircraft is far from the commanded attitude. */
+const BAR_LIMITS = { pitchDeg: 14, rollDeg: 40 };
+export const attitudeDial: Dial<Pick<SixPackReading, "pitchDeg" | "rollDeg"> & { readonly bars: Annunciations["bars"] }> = {
   face() { /* everything moves */ },
   hands(ctx, r) {
     ctx.save();
@@ -53,6 +56,16 @@ export const attitudeDial: Dial<SixPackReading> = {
       for (const deg of [10, 20, 30, 60, 90]) for (const side of [-1, 1]) tick(ctx, side * deg, 76, deg >= 30 ? 89 : 84, deg >= 30 ? 2.6 : 1.6);
       polygon(ctx, [[0, -76], [-6, -88], [6, -88]], WHITE);
     });
+    if (r.bars) {
+      // The bars show the way to the commanded attitude: the pilot flies the wings up against them.
+      const up = clamp(r.bars.pitchDeg - r.pitchDeg, BAR_LIMITS.pitchDeg) * PITCH_UNITS_PER_DEG, turn = clamp(r.bars.rollDeg - r.rollDeg, BAR_LIMITS.rollDeg);
+      ctx.save();
+      ctx.translate(0, -up);
+      rotated(ctx, turn, () => {
+        for (const side of [-1, 1]) polygon(ctx, [[side * 3, -5], [side * 58, 9], [side * 58, 17], [side * 50, 17]].map(([x, y]) => [x!, y! - 7] as const), MAGENTA);
+      });
+      ctx.restore();
+    }
     ctx.restore();
     polygon(ctx, [[0, -75], [-6, -63], [6, -63]], ORANGE);
     ctx.strokeStyle = ORANGE;
@@ -136,7 +149,7 @@ export const turnCoordinatorDial: Dial<SixPackReading> = {
   },
 };
 
-export const headingDial: Dial<SixPackReading> = {
+export const headingDial: Dial<Pick<SixPackReading, "headingIndicated"> & { readonly headingBug: number }> = {
   face() { /* the card moves */ },
   hands(ctx, r) {
     rotated(ctx, -r.headingIndicated, () => {
@@ -145,6 +158,8 @@ export const headingDial: Dial<SixPackReading> = {
         const label = { 0: "N", 90: "E", 180: "S", 270: "W" }[deg] ?? String(deg / 10);
         rotated(ctx, deg, () => text(ctx, label, 0, -61, deg % 90 ? 15 : 19));
       }
+      // The bug sits on the edge of the card and turns with it.
+      rotated(ctx, r.headingBug, () => polygon(ctx, [[-9, -93], [9, -93], [9, -82], [4.5, -82], [0, -87], [-4.5, -82], [-9, -82]], MAGENTA));
     });
     for (let deg = 45; deg < 360; deg += 45) tick(ctx, deg, 96, 90, 2.4, ORANGE);
     polygon(ctx, [[0, -84], [-5, -96], [5, -96]], ORANGE);

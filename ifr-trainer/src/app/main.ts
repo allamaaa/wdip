@@ -4,6 +4,7 @@ import { geodesicDirect, geodesicInverse } from "../geo/geodesy.ts";
 import { fetchFrom, loadNavData, PRACTICE_NOTICE, requireValue, type NavData } from "../navdata/index.ts";
 import { variationModel } from "../navdata/variation.ts";
 import { FLAP_DETENTS_DEG, FUEL_LB_PER_GALLON, fetchAircraft, type AircraftSource } from "../sim/aircraft.ts";
+import { headingText } from "../autopilot/selectors.ts";
 import type { NavName, RadioSettings } from "../nav/radios.ts";
 import { approachStart, startRadios } from "../nav/start.ts";
 import { buildStations } from "../nav/stations.ts";
@@ -17,6 +18,8 @@ import {
 } from "./gauges/dials.ts";
 import { Gauge } from "./gauges/gauge.ts";
 import { navDial } from "./gauges/navDials.ts";
+import { soundDisconnectAlert } from "./audio.ts";
+import { AutopilotPanel } from "./autopilotPanel.ts";
 import { IdentAudio } from "./identAudio.ts";
 import { ACTION_NAMES, ACTIONS, assignKey, DEFAULT_KEYS, isTextEntry, Keyboard, keyLabel, parseKeyMap, type KeyMap } from "./keys.ts";
 import { makeKnob } from "./knob.ts";
@@ -110,6 +113,7 @@ async function startFlight(radios: RadioSettings | null): Promise<void> {
     const next = await begin(radios);
     session?.end();
     session = next;
+    autopilotPanel.reset();
     keyboard.held.clear();
     element("app", HTMLDivElement).hidden = false;
     element("start-dialog", HTMLDialogElement).close();
@@ -133,6 +137,7 @@ function pressed(action: Action): void {
   if (session.status !== "running") return;
   if (action === "flapsUp") session.controls.moveFlaps(-1);
   if (action === "flapsDown") session.controls.moveFlaps(1);
+  if (action === "autopilotDisconnect") session.autopilot.disconnect();
 }
 
 const savedKeys = (): string | null => { try { return localStorage.getItem(KEYS_STORAGE); } catch { return null; } };
@@ -143,15 +148,17 @@ keyboard.attach(window, () => session !== null && document.querySelector("dialog
 
 const canvas = (id: string): HTMLCanvasElement => element(id, HTMLCanvasElement);
 const sixPack = [
-  new Gauge(canvas("airspeed"), airspeedDial), new Gauge(canvas("attitude"), attitudeDial), new Gauge(canvas("altimeter"), altimeterDial),
-  new Gauge(canvas("turn"), turnCoordinatorDial), new Gauge(canvas("heading"), headingDial), new Gauge(canvas("vertical"), verticalSpeedDial),
+  new Gauge(canvas("airspeed"), airspeedDial), new Gauge(canvas("altimeter"), altimeterDial),
+  new Gauge(canvas("turn"), turnCoordinatorDial), new Gauge(canvas("vertical"), verticalSpeedDial),
 ];
+const attitude = new Gauge(canvas("attitude"), attitudeDial), heading = new Gauge(canvas("heading"), headingDial);
 const tachometer = new Gauge(canvas("tachometer"), tachometerDial);
 const navIndicators = {
   nav1: new Gauge(canvas("nav1-indicator"), navDial("NAV 1", true)), nav2: new Gauge(canvas("nav2-indicator"), navDial("NAV 2", false)),
 };
 const radioPanel = new RadioPanel(() => session?.radios ?? null);
-element("gauges", HTMLDivElement).append(...radioPanel.elements);
+const autopilotPanel = new AutopilotPanel(() => session?.autopilot ?? null, keyboard.held);
+element("gauges", HTMLDivElement).append(...radioPanel.elements, autopilotPanel.element);
 const identAudio = new IdentAudio();
 const SILENT: ReadonlySet<NavName> = new Set();
 
@@ -161,9 +168,15 @@ makeKnob(button("setting-knob"), (detents) => {
 makeKnob(button("obs1-knob"), (detents) => session?.radios.nav1.turnObs(detents));
 makeKnob(button("obs2-knob"), (detents) => session?.radios.nav2.turnObs(detents));
 makeKnob(button("heading-knob"), (detents) => session?.sixPack.turnHeadingCard(detents));
+makeKnob(button("bug-knob"), (detents) => session?.autopilot.setHeadingBug(session.autopilot.headingBug + detents));
+button("touch-disconnect").addEventListener("click", () => pressed("autopilotDisconnect"));
 
 for (const [id, lever] of [["throttle", "throttle"], ["touch-throttle", "throttle"], ["mixture", "mixture"], ["trim", "pitchTrim"]] as const) {
-  input(id).addEventListener("input", () => session?.controls.set({ [lever]: input(id).valueAsNumber }));
+  input(id).addEventListener("input", () => {
+    // Trimming by hand disconnects the autopilot, with this wheel as with the switch.
+    if (lever === "pitchTrim" && !keyboard.held.has("controlWheelSteering")) session?.autopilot.disconnect();
+    session?.controls.set({ [lever]: input(id).valueAsNumber });
+  });
 }
 const flapButtons = FLAP_DETENTS_DEG.map((deg) => {
   const b = document.createElement("button");
@@ -195,12 +208,15 @@ let describedAt = 0;
 function draw(now: number, s: Session): void {
   const r = s.instruments(), { sensors, timeSec } = s.state, c = s.controls.current;
   for (const gauge of sixPack) gauge.draw(r);
+  attitude.draw({ ...r, bars: s.autopilot.annunciations.bars });
+  heading.draw({ ...r, headingBug: s.autopilot.headingBug });
   tachometer.draw(sensors.engineRpm);
   for (const name of ["nav1", "nav2"] as const) {
     const { reading, settings } = s.radios[name];
     navIndicators[name].draw({ reading, obs: settings.obs });
   }
   radioPanel.draw();
+  autopilotPanel.draw(now, soundDisconnectAlert);
   show("compass", r.compass === null ? "---" : String(Math.round(r.compass) || 360).padStart(3, "0"));
   show("clock", `${twoDigits(timeSec / 3600)}:${twoDigits((timeSec / 60) % 60)}:${twoDigits(timeSec % 60)}`);
   for (const [id, value] of [["throttle", c.throttle], ["touch-throttle", c.throttle], ["mixture", c.mixture], ["trim", c.pitchTrim]] as const) {
@@ -225,7 +241,7 @@ function draw(now: number, s: Session): void {
     say("attitude", `Attitude pitch ${Math.round(r.pitchDeg) + 0}, bank ${Math.round(r.rollDeg) + 0} degrees`);
     say("altimeter", `Altitude ${r.altitudeFt.toFixed(0)} feet, setting ${r.altimeterSettingInHg.toFixed(2)}`);
     say("turn", `Turn rate ${r.turnRateDegSec.toFixed(1)} degrees per second, ball ${r.ballDeg.toFixed(0)}`);
-    say("heading", `Heading ${r.headingIndicated.toFixed(0)} degrees`);
+    say("heading", `Heading ${r.headingIndicated.toFixed(0)} degrees, bug ${headingText(s.autopilot.headingBug)}`);
     say("vertical", `Vertical speed ${r.verticalSpeedFpm.toFixed(0)} feet per minute`);
     for (const name of ["nav1", "nav2"] as const) {
       const { reading: n, settings } = s.radios[name], dots = (v: number, plus: string, minus: string): string => `${Math.abs(v * 5).toFixed(1)} dots ${v < 0 ? minus : plus}`;

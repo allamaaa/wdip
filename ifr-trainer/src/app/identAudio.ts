@@ -1,6 +1,7 @@
 /** Plays the Morse identifiers of the stations that the receivers hear. */
 import { morse, sentInSlot, SLOT_SEC } from "../nav/morse.ts";
 import type { NavName, Radios } from "../nav/radios.ts";
+import { audioIsOpen, openAudio } from "./audio.ts";
 
 const VOLUME = 0.12;
 /** Short ramps, so that the tones do not click. */
@@ -9,14 +10,12 @@ const RAMP_SEC = 0.004;
 interface Voice { readonly tone: OscillatorNode; readonly gain: GainNode; station: string; startSec: number; scheduled: string }
 
 export class IdentAudio {
-  #context: AudioContext | null = null;
   readonly #voices = new Map<NavName, Voice>();
 
   /** Call on every frame. `listening` is empty while the flight is paused. */
   update(radios: Radios, listening: ReadonlySet<NavName>): void {
-    if (listening.size === 0 && !this.#context) return; // Browsers allow sound only after a click.
-    const context = (this.#context ??= new AudioContext());
-    if (context.state === "suspended") void context.resume();
+    if (listening.size === 0 && !audioIsOpen()) return;
+    const context = openAudio();
     for (const name of ["nav1", "nav2"] as const) {
       const { ident, dmeIdent } = radios[name].reading, on = listening.has(name), now = context.currentTime;
       const station = on ? `${ident ?? ""}/${dmeIdent ?? ""}` : "";

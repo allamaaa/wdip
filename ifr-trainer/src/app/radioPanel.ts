@@ -1,24 +1,17 @@
 /** The radio stack on the page: NAV 1, NAV 2, COM, and the unit with DME, source selector and marker lights. */
 import type { NavName, Radios, Tuned } from "../nav/radios.ts";
 import { COM_BAND, frequencyText, NAV_BAND, parseFrequency, turnKilohertz, turnMegahertz, type Band } from "../nav/tuning.ts";
+import { create, setText } from "./elements.ts";
+import { EntryField } from "./entryField.ts";
 import { makeKnob } from "./knob.ts";
 
 const NAMES: Readonly<Record<NavName, string>> = { nav1: "NAV 1", nav2: "NAV 2" };
-
-function create<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text = "", label = ""): HTMLElementTagNameMap[K] {
-  const e = document.createElement(tag);
-  e.className = className;
-  e.textContent = text;
-  if (label) e.setAttribute("aria-label", label);
-  if (e instanceof HTMLButtonElement) e.type = "button";
-  return e;
-}
 
 /** One radio with an active and a standby frequency. The knobs and the keyboard change the standby frequency. */
 class Tuner {
   readonly element: HTMLElement;
   readonly #active: HTMLOutputElement;
-  readonly #standby: HTMLInputElement;
+  readonly #standby: EntryField;
   readonly #band: Band;
   readonly #get: () => Tuned | null;
   readonly #set: (t: Tuned) => void;
@@ -29,15 +22,15 @@ class Tuner {
     this.#set = set;
     this.element = create("section", "radio", "", `${name} radio`);
     this.#active = create("output", "active", "", `${name} active frequency`);
-    this.#standby = create("input", "standby", "", `${name} standby frequency: type it and press Enter`);
-    this.#standby.type = "text";
-    this.#standby.inputMode = "decimal";
-    this.#standby.autocomplete = "off";
-    this.#standby.maxLength = 7;
+    this.#standby = new EntryField("standby", `${name} standby frequency`, 7, () => { const t = get(); return t && frequencyText(t.standby, band); }, (typed) => {
+      const standby = parseFrequency(typed, band);
+      if (standby !== null) this.#tune(() => standby);
+      return standby !== null;
+    });
     const swap = create("button", "swap", "\u21C5", `${name}: swap active and standby`);
     const outer = create("button", "outer", "", `${name} megahertz knob`), inner = create("button", "inner", "", `${name} kilohertz knob`);
     const title = create("h2", "", name), knobs = create("div", "knobs"), readouts = create("div", "readouts");
-    readouts.append(this.#active, this.#standby);
+    readouts.append(this.#active, this.#standby.element);
     knobs.append(outer, inner);
     this.element.append(title, ...(extra ? [extra] : []), readouts, swap, knobs);
     swap.addEventListener("click", () => {
@@ -46,14 +39,6 @@ class Tuner {
     });
     makeKnob(outer, (detents) => this.#tune((t) => turnMegahertz(t.standby, detents, band)));
     makeKnob(inner, (detents) => this.#tune((t) => turnKilohertz(t.standby, detents, band)));
-    this.#standby.addEventListener("focus", () => this.#standby.select());
-    this.#standby.addEventListener("input", () => this.#standby.removeAttribute("aria-invalid"));
-    this.#standby.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") { if (this.#enter()) this.#standby.blur(); else this.#standby.select(); }
-      if (event.key === "Escape") { this.#restore(); this.#standby.blur(); }
-    });
-    // A phone's number pad has no Enter key, so leaving the field enters the frequency too. A wrong one is dropped.
-    this.#standby.addEventListener("blur", () => { this.#enter(); this.#restore(); });
   }
 
   #tune(next: (t: Tuned) => Tuned["standby"]): void {
@@ -61,28 +46,11 @@ class Tuner {
     if (t) this.#set({ active: t.active, standby: next(t) });
   }
 
-  #enter(): boolean {
-    const typed = parseFrequency(this.#standby.value, this.#band);
-    if (typed === null) {
-      this.#standby.setAttribute("aria-invalid", "true");
-      return false;
-    }
-    this.#tune(() => typed);
-    return true;
-  }
-
-  #restore(): void {
-    const t = this.#get();
-    this.#standby.removeAttribute("aria-invalid");
-    if (t) this.#standby.value = frequencyText(t.standby, this.#band);
-  }
-
   draw(): void {
     const t = this.#get();
     if (!t) return;
-    const active = frequencyText(t.active, this.#band);
-    if (this.#active.textContent !== active) this.#active.textContent = active;
-    if (document.activeElement !== this.#standby) this.#standby.value = frequencyText(t.standby, this.#band);
+    setText(this.#active, frequencyText(t.active, this.#band));
+    this.#standby.draw();
   }
 }
 
@@ -131,8 +99,7 @@ export class RadioPanel {
     const r = this.#radios();
     if (!r) return;
     for (const t of this.#tuners) t.draw();
-    const distance = r.dmeNmi === null ? "--.- NM" : `${r.dmeNmi.toFixed(1)} NM`;
-    if (this.#dme.textContent !== distance) this.#dme.textContent = distance;
+    setText(this.#dme, r.dmeNmi === null ? "--.- NM" : `${r.dmeNmi.toFixed(1)} NM`);
     for (const name of ["nav1", "nav2"] as const) this.#sources[name].setAttribute("aria-pressed", String(r.source === name));
     for (const type of ["OM", "MM", "IM"] as const) this.#lights[type].classList.toggle("on", r.markerLight === type);
   }

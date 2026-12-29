@@ -35,7 +35,7 @@ export interface IlsFlight {
 const limit = (v: number, most = 1): number => Math.min(most, Math.max(-most, v));
 const pedals = { left: new Set<Action>(["rudderLeft"]), right: new Set<Action>(["rudderRight"]), none: new Set<Action>() };
 
-class Tracker {
+export class Tracker {
   #max = 0;
   #squares = 0;
   #count = 0;

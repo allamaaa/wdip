@@ -45,6 +45,6 @@ test("the start on the localizer comes from the approach data, and only exists w
   expect(initialBearing).toBeCloseTo(start.courseTrue, 0);
   const others = [...nav.airports.values()].flatMap((a) => a.runways.flatMap((r) => r.ends.map((e) => e.key))).filter((k) => approachStart(nav, k) !== null).sort();
   expect(others).toEqual(["runway:KFAR/18", "runway:KFAR/36", "runway:KGFK/35L"]);
-  expect(startRadios(stations, start.position, "IGFK")).toMatchObject({ nav1: { active: 109100, standby: 114300 }, nav2: { active: 114300 }, source: "nav1" });
-  expect(startRadios(stations, start.position, null).nav1.active).toBe(114300);
+  expect(startRadios(stations, start.position, "IGFK")).toMatchObject({ nav1: { active: 109100, standby: 114300, obs: 354 }, nav2: { active: 114300, obs: 0 }, source: "nav1" });
+  expect(startRadios(stations, start.position, null).nav1).toMatchObject({ active: 114300, obs: 0 });
 });

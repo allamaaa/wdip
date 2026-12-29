@@ -12,6 +12,8 @@ export interface Dial<T> {
 }
 
 export const WHITE = "#f2f2ee", BLACK = "#0d0e0f", ORANGE = "#ff9a2e", GREEN = "#2fa84f", YELLOW = "#f0c52b", RED = "#dc3a2f";
+/** Everything that the autopilot commands: flight director bars and heading bug. */
+export const MAGENTA = "#ff5cf0";
 const FONT = "\"B612\", \"DejaVu Sans\", Verdana, sans-serif";
 
 /** Angle 0 is up, and angles grow clockwise, as on a compass card. */

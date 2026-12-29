@@ -4,8 +4,135 @@
 | --- | --- |
 | 1. Data pipeline for KGFK and KFAR | Complete and approved. The owner confirmed the 5 transcribed charts on 2026-12-29. |
 | 2. Flight model, 2D six-pack, keyboard | Complete and approved |
-| 3. Radios, course indicators, glideslope, DME, markers. Added by the owner: touch controls | Complete, waiting for the owner's approval |
-| 4-8 | Not started |
+| 3. Radios, course indicators, glideslope, DME, markers. Added by the owner: touch controls | Complete and approved |
+| 4. Autopilot and flight director | Complete, waiting for the owner's approval |
+| 5-8 | Not started |
+
+# Milestone 4: autopilot and flight director
+
+## Plan
+
+`src/autopilot/autopilot.ts` is the computer. Its input type `AutopilotInputs` holds the six-pack readings, the reading of the selected receiver and
+the course on its indicator, and nothing else, so it cannot know the true position. It moves only the yoke and the pitch trim, through the same
+`PilotControls` as the keys. Mode logic, guidance (bank and pitch commands, which are the flight director bars) and servos are separate stages.
+
+| Part | Task |
+| --- | --- |
+| `src/autopilot/autopilot.ts`, `selectors.ts` | The computer, and what typed headings and altitudes mean |
+| `src/sim/session.ts`, `pilotControls.ts` | Connects it: servos, overpowering, control wheel steering, trim switch |
+| `src/app/autopilotPanel.ts`, `entryField.ts`, `audio.ts`, `gauges/dials.ts` | Panel, typed entries, disconnect alert, flight director bars and heading bug |
+| `tools/flight/coupledFlight.ts` | Flights in which the test presses the panel's buttons and works the throttle |
+
+## Acceptance criteria and tolerances
+
+| Criterion | Tolerance | Why this much | Result |
+| --- | --- | --- | --- |
+| Coupled ILS: localizer from 1,000 to 200 ft | 1/3 of full scale | FAA AC 120-29A, appendix 2, 6.2.1 (50 of 150 microamperes) | pass, 9 approaches in calm air and crosswind, 6 in moderate turbulence |
+| Coupled ILS: glideslope from 700 to 200 ft | 1/2 of full scale | Same place (75 of 150 microamperes) | pass, same 15 approaches |
+| The same without turbulence | 1/30 and 1/20 | The autopilot has no excuse there | pass |
+| No oscillation: needle swings beyond 0.1 after the capture, and deflection from 200 to 100 ft | 1 swing; 0.05 localizer, 0.1 glideslope | SPEC.md. Below 200 ft the beam gets narrow. | pass |
+| Heading capture | 2.6-3.4 deg/s; less than 1 deg past the bug, 10 deg in moderate turbulence | Standard rate; FAA-S-ACS-8C, IR.III.B | pass, 4 flights at 80-120 kt |
+| Altitude capture at 500-1,000 ft/min | less than 20 ft past, then within 5 ft | | pass, 4 flights |
+| Altitude hold in turns, with flaps and speed changes | 30 ft; 50 ft in moderate turbulence | ACS: 100 ft for a pilot | pass |
+| VOR: past the course after the capture, off course afterwards, bank within 2 NM of the station | 0.25 NM (0.5 with 35 kt of wind), 0.05 NM, 3 deg (with turbulence 0.1 NM, 15 deg) | SPEC.md: no oscillation near the station | pass, 4 courses |
+| Back course KGFK 17R as charted | 1/3 of full scale; 3/4 in moderate turbulence to the stepdown fix. Within 10 ft of 1,300 ft, 50 ft in turbulence. | The beam is only 130 ft wide to each side at the end | pass |
+| Mode logic, glideslope only from below, flags, station change, control wheel steering, overpowering, disconnections | exact | | pass |
+| Random use of all radio and autopilot controls | nothing breaks, every mode except GS reached | | pass, 20 minutes in 4 patterns, and 20,000 radio settings |
+
+AC 120-29A is a circular for the approval of Category I and II operations. It is used here as a yardstick, not as a claim of approval.
+
+## Status
+
+| Item | Implemented | Tested |
+| --- | --- | --- |
+| ROL, HDG, NAV, APR, BC; PIT, ALT, VS, altitude preselect and capture, GS | yes | unit tests and flights |
+| Flight director bars | yes | flown by hand along the bars in a test; looked at in the browser |
+| Panel, selectors, bug, knobs, typed entries, Z and X keys, touch buttons | yes | in Chromium, at 11 window sizes |
+| Disconnect alert | yes | that it sounds once for each disconnection. Nobody has listened to it. |
+| Complete coupled ILS 35L on the page in real time | yes | Chromium, 306 s: needle centered, glideslope within 0.1 dot, down to 200 ft |
+| Radio controls of Milestone 3 | | tested again with random use: no fault found |
+| Real phone, Firefox, Safari | | **unverified** |
+
+401 automated tests pass (62 new), with type check, production build and the comparison with the charts (249 values).
+
+### Results of `npm run flight:report`
+
+Coupled ILS approaches: 30 degree intercept, 90 kt. Fractions of full scale, largest (RMS). Localizer from 1,000 ft, glideslope from 700 ft, both to 200 ft.
+
+| ILS | Weather | Localizer | Glideslope | Altitude hold | Beside centerline at 200 ft | Above path at 200 ft |
+| --- | --- | --- | --- | --- | --- | --- |
+| KGFK/35L | calm | 0.01 (0.00) | 0.01 (0.01) | 1 ft | 1 ft | 1 ft |
+| KGFK/35L | 15 kt from the left | 0.01 (0.01) | 0.01 (0.01) | 1 ft | 2 ft | 1 ft |
+| KGFK/35L | 15 kt from the right | 0.00 (0.00) | 0.01 (0.01) | 1 ft | 0 ft | 1 ft |
+| KFAR/18 | calm | 0.00 (0.00) | 0.01 (0.01) | 1 ft | 2 ft | 1 ft |
+| KFAR/18 | 15 kt from the left | 0.01 (0.00) | 0.01 (0.01) | 1 ft | 3 ft | 1 ft |
+| KFAR/18 | 15 kt from the right | 0.00 (0.00) | 0.01 (0.01) | 1 ft | 1 ft | 1 ft |
+| KFAR/36 | calm | 0.00 (0.00) | 0.01 (0.01) | 1 ft | 2 ft | 1 ft |
+| KFAR/36 | 15 kt from the left | 0.01 (0.00) | 0.01 (0.01) | 1 ft | 3 ft | 1 ft |
+| KFAR/36 | 15 kt from the right | 0.00 (0.00) | 0.01 (0.01) | 1 ft | 2 ft | 1 ft |
+| KGFK/35L | 15 kt from the left ahead, moderate turbulence | 0.23 (0.10) | 0.36 (0.14) | 26 ft | 3 ft | 2 ft |
+| KFAR/18 | 15 kt from the right ahead, moderate turbulence | 0.18 (0.11) | 0.23 (0.10) | 32 ft | -20 ft | 12 ft |
+| KFAR/36 | 15 kt from the right ahead, moderate turbulence | 0.15 (0.07) | 0.36 (0.17) | 42 ft | 34 ft | 14 ft |
+
+Back course to KGFK 17R:
+
+| Weather | To the stepdown fix | To the missed approach point | Altitude there (1,300 ft) |
+| --- | --- | --- | --- |
+| calm | 0.05 (0.02) | 0.02 (0.01) | 1300 ft |
+| 15 kt from the right | 0.23 (0.08) | 0.04 (0.03) | 1300 ft |
+| 15 kt from the right ahead, moderate turbulence | 0.18 (0.08) | 0.33 (0.16) | 1303 ft |
+
+VOR courses, from 10 NM before the station to 8 NM behind it:
+
+| VOR and course | Weather | Past the course after the capture | Off course from 3 minutes after it | Largest bank within 2 NM of the station |
+| --- | --- | --- | --- | --- |
+| GFK 360 | 15 kt across | 0.01 NM | 0.00 NM | 1 deg |
+| GFK 250 | 15 kt across | 0.11 NM | 0.00 NM | 1 deg |
+| FAR 330 | 15 kt across, light turbulence | 0.02 NM | 0.05 NM | 9 deg |
+| GFK 170 | 15 kt across, moderate turbulence | 0.27 NM | 0.05 NM | 9 deg |
+
+## Findings
+
+1. **In calm air the autopilot flies 357 on a course of 354.** The localizer of KGFK 35L points to 0.0 true. The published 354 uses the variation of
+   record (6 E), and the variation today is 2.8 E. The computer treats the difference like wind and learns it.
+2. **A soft altitude loop fails in turbulence, a stiff one oscillates at 125 kt.** The first gains gave 118 ft of altitude error in moderate turbulence, the
+   second a 4 second oscillation at high speed. The final gains stay stable with 1.7 times as much gain, from 75 to 126 kt.
+3. **Course tracking could not learn a strong crosswind.** The wind was learned only while the correction was small, and at 25 kt across it never got
+   small: the aircraft flew beside the runway. Now it learns whenever the aircraft holds the commanded heading. Tested up to 35 kt.
+4. **Close to a VOR, a small offset looks like a large error.** The computer now limits its corrections within 2.5 NM, and holds the heading while the needle
+   swings or TO/FROM is blank.
+5. **VS took over a gust.** Pressing VS stored the vertical speed of that instant. It now takes what the vertical speed indicator shows.
+6. **Selecting the altitude that is already held** armed a capture that then prevented leaving it. It no longer arms.
+7. **In small windows (820 x 560) the gauges shrank to a few pixels.** They now have a smallest size, and the panel scrolls.
+
+## Engineering assumptions
+
+- **All gains and limits are choices**, as SPEC.md asks for a generic autopilot. Bank up to 25 degrees, pitch +15 to -10, vertical speed up to 1,500 ft/min, automatic
+  disconnection beyond 60 degrees of bank or 30 of pitch.
+- **Localizer without DME (KFAR 18):** the distance is guessed from the time since the capture, then from the height lost on the glideslope.
+- **The alert** lasts 2 seconds and alternates between 950 and 700 Hz. AC 23-17C asks for an aural warning and gives no tone.
+- **Additions that SPEC.md does not name:** key X for control wheel steering, the UP and DN buttons (vertical speed and pitch need some selector), and NAV 1
+  starts with the published localizer course set.
+- **Moving the pitch trim by hand disconnects the autopilot**, as the trim switch does in real aircraft. Pulling the yoke does not: the servo slips, and the
+  automatic trim works against the pilot.
+- **For a back course approach the indicator keeps the front course** (354 for KGFK 17R).
+
+## Known limitations
+
+- **No airspeed protection and no autothrottle.** The pilot sets the power. With too little of it, altitude hold flies the aircraft into a stall, as a real one would.
+- **Beyond the criteria:** at 75 kt in moderate turbulence the localizer reached 0.36, and in severe turbulence the localizer 0.36 and the glideslope 0.53. All of
+  these approaches still ended within 100 ft of the centerline at 200 ft.
+- **No rudder axis.** In moderate turbulence at 80 kt the heading swings up to 16 degrees.
+- With 25-35 kt across, the needle goes up to 0.6 of full scale past the center after the intercept, once.
+- Turning the altimeter setting knob moves the aircraft in altitude hold, because the altimeter is its only altitude source.
+- Failures come with Milestone 7. The computer already follows wrong readings (tested with a tumbling gyro, a drifting heading and lost signals).
+- There is no go-around mode. SPEC.md does not ask for one.
+
+## Decisions for the owner
+
+1. Approval of Milestone 4.
+2. Whether the compass readout stays (open since Milestone 2).
+3. How the joystick and rudder buttons feel on a real phone (open since Milestone 3).
 
 # Milestone 3: radios, course indicators, glideslope, DME and markers
 
@@ -101,7 +228,7 @@ desktop window. The checks of Milestone 2 were repeated and pass.
 
 ## Decisions for the owner
 
-1. Scenery is Milestone 5. It can come before the autopilot if a view outside matters more.
+1. Settled: the autopilot comes before the scenery, as in SPEC.md.
 2. Still open from Milestone 2: keep the added compass readout?
 
 # Milestone 2: flight model, six-pack and keyboard

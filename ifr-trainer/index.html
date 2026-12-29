@@ -23,7 +23,7 @@
     <div class="gauge"><canvas id="altimeter" role="img"></canvas><button id="setting-knob" class="knob" type="button" aria-label="Altimeter setting knob"></button></div>
     <div class="gauge nav"><canvas id="nav1-indicator" role="img"></canvas><button id="obs1-knob" class="knob" type="button" aria-label="NAV 1 course knob"></button></div>
     <div class="gauge"><canvas id="turn" role="img"></canvas></div>
-    <div class="gauge"><canvas id="heading" role="img"></canvas><button id="heading-knob" class="knob" type="button" aria-label="Heading indicator realign knob"></button></div>
+    <div class="gauge"><canvas id="heading" role="img"></canvas><button id="heading-knob" class="knob" type="button" aria-label="Heading indicator realign knob"></button><button id="bug-knob" class="knob right" type="button" aria-label="Heading bug knob"></button></div>
     <div class="gauge"><canvas id="vertical" role="img"></canvas></div>
     <div class="gauge nav"><canvas id="nav2-indicator" role="img"></canvas><button id="obs2-knob" class="knob" type="button" aria-label="NAV 2 course knob"></button></div>
   </div></main>
@@ -42,7 +42,7 @@
     <div id="touch-left">
       <input id="touch-throttle" type="range" min="0" max="1" step="0.01" aria-label="Throttle">
       <button id="touch-trim-down" type="button">Trim down</button><button id="touch-trim-up" type="button">Trim up</button>
-      <button id="touch-brakes" type="button">Brakes</button>
+      <button id="touch-brakes" type="button">Brakes</button><button id="touch-disconnect" class="disconnect" type="button">AP off</button>
       <button id="touch-rudder-left" class="rudder" type="button">Left rudder</button><button id="touch-rudder-right" class="rudder" type="button">Right rudder</button>
     </div>
     <div id="stick" role="img" aria-label="Joystick for the yoke"><i></i></div>
@@ -71,7 +71,7 @@
   <h2>Keys</h2>
   <p>Select an action, then press the new key. If the key was in use, the two actions swap.</p>
   <ul id="key-list"></ul>
-  <p>Mixture, and every other lever and knob, can be moved with the mouse. Turn a knob with the wheel, by dragging it up or down, or by clicking its left or right side.</p>
+  <p>Mixture, and every other lever and knob, can be moved with the mouse. Turn a knob with the wheel, by dragging it up or down, or by clicking its left or right side. Moving the trim disconnects the autopilot.</p>
   <div class="row"><button id="keys-default" type="button">Restore defaults</button><button id="keys-close" type="button">Close</button></div>
 </dialog>
 <script type="module" src="./src/app/main.ts"></script>

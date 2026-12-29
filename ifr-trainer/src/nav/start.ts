@@ -3,7 +3,7 @@ import { geodesicDirect, geodesicInverse, type LatLon } from "../geo/geodesy.ts"
 import { requireValue, type NavData } from "../navdata/index.ts";
 import { degMag, degTrue, type DegTrue } from "../units/angles.ts";
 import { kilohertz, METERS_PER_NAUTICAL_MILE, meters, type FeetMsl } from "../units/quantity.ts";
-import type { NavSettings, RadioSettings } from "./radios.ts";
+import type { RadioSettings } from "./radios.ts";
 import type { Stations } from "./stations.ts";
 
 /** Distance to the final approach fix at the start. About two minutes at approach speed. */
@@ -27,10 +27,13 @@ export function approachStart(nav: NavData, runwayEnd: string): ApproachStart | 
   return null;
 }
 
-/** NAV 1 on the localizer of the runway if it has one, and NAV 2 on the nearest VOR. The pilot sets the courses. */
+/** NAV 1 on the localizer of the runway with its published course set, if it has one, and NAV 2 on the nearest VOR. */
 export function startRadios(stations: Stations, position: LatLon, localizer: string | null): RadioSettings {
   const nearest = [...stations.vors].sort((a, b) => geodesicInverse(position, a.position).distance - geodesicInverse(position, b.position).distance)[0];
-  const vor = nearest?.frequency ?? kilohertz(108000), loc = stations.locs.find((l) => l.ident === localizer)?.frequency ?? vor;
-  const nav = (active: typeof vor, standby: typeof vor): NavSettings => ({ active, standby, obs: degMag(360) });
-  return { nav1: nav(loc, vor), nav2: nav(vor, loc), com: { active: kilohertz(118000), standby: kilohertz(118000) }, source: "nav1" };
+  const vor = nearest?.frequency ?? kilohertz(108000), loc = stations.locs.find((l) => l.ident === localizer);
+  return {
+    nav1: { active: loc?.frequency ?? vor, standby: vor, obs: degMag(Math.round(loc?.courseMag ?? 360)) },
+    nav2: { active: vor, standby: loc?.frequency ?? vor, obs: degMag(360) },
+    com: { active: kilohertz(118000), standby: kilohertz(118000) }, source: "nav1",
+  };
 }

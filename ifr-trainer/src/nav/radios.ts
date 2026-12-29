@@ -16,7 +16,7 @@ export interface NavSettings extends Tuned { readonly obs: DegMag }
 export interface RadioSettings { readonly nav1: NavSettings; readonly nav2: NavSettings; readonly com: Tuned; readonly source: NavName }
 export type NavName = "nav1" | "nav2";
 
-/** What the course indicator shows, and all that the autopilot will know. */
+/** What the course indicator shows, and all that the autopilot knows of the station. */
 export interface NavReading {
   readonly receiving: "vor" | "localizer" | null;
   /** Fraction of full scale, positive to the right. Centered when there is no signal. */
@@ -108,7 +108,7 @@ export class Radios {
   readonly nav2: NavReceiver;
   /** Tunes, but does nothing yet. */
   com: Tuned;
-  /** The receiver that drives the DME display, and the autopilot of Milestone 4. */
+  /** The receiver that drives the DME display, and the autopilot. */
   source: NavName;
   readonly #stations: Stations;
   #marker: MarkerType | null = null;

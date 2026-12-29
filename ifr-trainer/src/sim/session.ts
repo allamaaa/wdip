@@ -1,3 +1,4 @@
+import { Autopilot, type AutopilotInputs } from "../autopilot/autopilot.ts";
 import type { LatLon } from "../geo/geodesy.ts";
 import { Compass } from "../instruments/compass.ts";
 import { SixPack, type SixPackReading } from "../instruments/sixPack.ts";
@@ -24,6 +25,7 @@ export class Session {
   readonly controls: PilotControls;
   readonly sixPack: SixPack;
   readonly radios: Radios;
+  readonly autopilot: Autopilot;
   readonly #model: FlightModel;
   readonly #world: World;
   readonly #compass = new Compass();
@@ -40,6 +42,7 @@ export class Session {
     this.radios = new Radios(radios, world.stations);
     // Long enough for the needles to settle: the receivers were on before the flight.
     this.radios.update(this.#state.truth, 60);
+    this.autopilot = new Autopilot(this.#autopilotInputs());
   }
 
   static async begin(
@@ -77,7 +80,11 @@ export class Session {
 
   /** Exactly one step of 1/120 s. */
   step(held: ReadonlySet<Action>): void {
-    this.#model.setControls(this.controls.update(held, STEP_SEC));
+    const { autopilot, controls } = this, steering = held.has("controlWheelSteering");
+    // The trim switch disconnects the autopilot, as in real installations. During control wheel steering it only trims.
+    if (!steering && (held.has("trimNoseUp") || held.has("trimNoseDown"))) autopilot.disconnect();
+    const servos = autopilot.update(this.#autopilotInputs(), controls.current, steering, STEP_SEC);
+    this.#model.setControls(controls.update(held, STEP_SEC, servos));
     this.#model.step();
     const before = this.#state.truth;
     this.#state = this.#model.read();
@@ -88,6 +95,12 @@ export class Session {
     this.radios.update(truth, STEP_SEC);
     const hardLanding = !before.wheelsOnGround && truth.wheelsOnGround && before.verticalSpeedFpm < -MAX_TOUCHDOWN_SINK_FPM;
     if (truth.structureContact || hardLanding) this.#status = "crashed";
+  }
+
+  /** The autopilot sees the panel, not the aircraft. */
+  #autopilotInputs(): AutopilotInputs {
+    const { source } = this.radios, { reading, settings } = this.radios[source];
+    return { instruments: this.sixPack.read(), nav: reading, course: settings.obs, station: `${source} ${settings.active}` };
   }
 
   instruments(): SixPackReading & { readonly compass: DegMag | null } {

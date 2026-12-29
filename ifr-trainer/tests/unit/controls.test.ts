@@ -68,7 +68,8 @@ describe("key map", () => {
   test("defaults are the keys of SPEC.md", () => {
     expect(ACTIONS.map((a) => `${a} ${keyLabel(DEFAULT_KEYS[a])}`)).toEqual([
       "noseDown W", "noseUp S", "rollLeft A", "rollRight D", "rudderLeft Q", "rudderRight E", "throttleUp R", "throttleDown F",
-      "flapsUp [", "flapsDown ]", "trimNoseDown T", "trimNoseUp G", "brakes Space", "pause P",
+      "flapsUp [", "flapsDown ]", "trimNoseDown T", "trimNoseUp G", "brakes Space", "autopilotDisconnect Z",
+      "controlWheelSteering X" /* not in SPEC.md */, "pause P",
     ]);
   });
   test("a key in use swaps, so every action keeps exactly one key", () => {
@@ -83,6 +84,13 @@ describe("key map", () => {
     for (const bad of [null, "", "{", "{}", JSON.stringify({ ...DEFAULT_KEYS, noseUp: "KeyW" }), JSON.stringify({ ...DEFAULT_KEYS, pause: 5 })]) {
       expect(parseKeyMap(bad)).toEqual(DEFAULT_KEYS);
     }
+  });
+  test("keys saved before the autopilot existed are kept, and the new actions get free keys", () => {
+    const { autopilotDisconnect: _a, controlWheelSteering: _b, ...old } = DEFAULT_KEYS;
+    expect(parseKeyMap(JSON.stringify(old))).toEqual(DEFAULT_KEYS);
+    const map = parseKeyMap(JSON.stringify({ ...old, brakes: "KeyZ" }));
+    expect(map).toMatchObject({ brakes: "KeyZ", controlWheelSteering: "KeyX" });
+    expect(new Set(Object.values(map)).size).toBe(ACTIONS.length);
   });
 });
 

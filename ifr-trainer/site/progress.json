@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-29T19:50Z",
-  "headline": "Milestone 3 is ready: fly ILS 35L",
-  "summary": "The radios, course indicators, glideslope, DME and marker lights work, and on a phone you fly with a joystick and rudder buttons. There is no view outside or autopilot yet.",
-  "current": 3,
+  "updated": "2026-12-29T20:33Z",
+  "headline": "Milestone 4 is ready: let the autopilot fly ILS 35L",
+  "summary": "The autopilot and flight director work in every mode of your specification, on a computer and on a phone. The panel is still 2D, and there is no view outside yet.",
+  "current": 4,
   "fraction": 1,
   "build": "sim/index.html",
   "milestones": [
@@ -41,56 +41,61 @@
   ],
   "tasks": [
     {
-      "name": "NAV 1 and NAV 2 with course indicators, glideslope and flags",
+      "name": "Autopilot with heading, course, approach and back course modes",
       "state": "done",
-      "note": "Built from the FAA's own positions, courses and widths. The back course reads in reverse, as in a real aircraft."
+      "note": "It sees only the instruments and the radio, never the true position"
     },
     {
-      "name": "DME, marker lights and Morse identifiers",
+      "name": "Altitude hold, vertical speed, altitude capture and glideslope",
       "state": "done",
-      "note": "The DME reads 7.0 at the outer marker of ILS 35L, where the chart says 6.9"
+      "note": "The glideslope is captured only from below"
     },
     {
-      "name": "Radio panel",
+      "name": "Flight director bars and heading bug",
       "state": "done",
-      "note": "Tune by wheel, drag, click or typing. Invalid frequencies are refused."
+      "note": "Both are magenta on the gauges"
     },
     {
-      "name": "Joystick and rudder buttons for phones",
+      "name": "Disconnect, control wheel steering and automatic trim",
       "state": "done",
-      "note": "Checked on an emulated phone only. Tell me how it feels on yours."
+      "note": "Z or the red button disconnects, with an alert tone. Hold X to steer by hand."
     },
     {
-      "name": "ILS approaches flown on instruments alone",
+      "name": "Coupled ILS approaches to both airports",
       "state": "done",
-      "note": "By a test pilot that sees only the panel, at all three ILS runways, in calm air and crosswind"
+      "note": "15 test flights at all three ILS runways, 6 of them in moderate turbulence"
     },
     {
-      "name": "Milestone 4: autopilot and flight director",
+      "name": "Harder tests of the Milestone 3 radios",
+      "state": "done",
+      "note": "20,000 random settings and 20 minutes of careless flying found no fault"
+    },
+    {
+      "name": "Milestone 5: terrain, imagery and runways",
       "state": "next",
       "note": "Waits for your approval"
     }
   ],
   "figures": [
     {
-      "value": "339",
+      "value": "401",
       "label": "automated tests passing",
-      "note": "55 of them new in Milestone 3"
+      "note": "62 of them new in Milestone 4"
     },
     {
-      "value": "8 ft",
-      "label": "farthest from the centerline at 200 ft, on instruments only",
+      "value": "3 ft",
+      "label": "farthest from the centerline at 200 ft on autopilot",
       "note": "Calm air and 15 kt crosswind, 9 approaches"
     },
     {
-      "value": "0.15",
-      "label": "largest needle deflection in those approaches, full scale is 1",
-      "note": "The FAA's test standard allows 0.75"
+      "value": "0.23",
+      "label": "largest localizer deflection in moderate turbulence",
+      "note": "6 approaches. The FAA circular used as a yardstick allows 0.33."
     },
     {
-      "value": "0.61",
-      "label": "largest deflection in moderate turbulence",
-      "note": "3 approaches with a 15 kt wind"
+      "value": "0.36",
+      "label": "largest glideslope deflection in moderate turbulence",
+      "note": "Same approaches. The circular allows 0.50."
     },
     {
       "value": "249",
@@ -105,12 +110,12 @@
   ],
   "owner": [
     {
-      "title": "Fly ILS 35L and approve Milestone 3",
-      "detail": "Choose \"Localizer, 3 NM before the FAF\". Hold 2,600 ft until the glideslope needle centers, then descend at about 450 ft/min. On a phone, tell me how the joystick feels."
+      "title": "Try the autopilot and approve Milestone 4",
+      "detail": "Start on the localizer and press AP, ALT and APR. When it starts down, set the throttle to about 55%: the autopilot does not control the power. Press Z at 200 ft above the ground."
     },
     {
-      "title": "Autopilot or scenery next?",
-      "detail": "Your specification puts the autopilot next and the view outside after it, as Milestone 5. I can swap them if you want to see the world sooner."
+      "title": "How do the joystick and rudder buttons feel?",
+      "detail": "I could only test an emulated phone. Too sensitive or too slow are both easy to change."
     },
     {
       "title": "Keep the compass readout?",
@@ -118,6 +123,14 @@
     }
   ],
   "log": [
+    {
+      "time": "2026-12-29T20:33Z",
+      "text": "Milestone 4 is complete. The autopilot flies ILS 35L on this page down to 200 ft."
+    },
+    {
+      "time": "2026-12-29T19:58Z",
+      "text": "Milestone 4 started. You approved Milestone 3."
+    },
     {
       "time": "2026-12-29T19:50Z",
       "text": "Milestone 3 is complete. ILS 35L can be flown on this page, on a computer or a phone."

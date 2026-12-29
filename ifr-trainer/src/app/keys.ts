@@ -6,14 +6,14 @@ export type KeyMap = Readonly<Record<Action, string>>;
 export const DEFAULT_KEYS: KeyMap = {
   noseDown: "KeyW", noseUp: "KeyS", rollLeft: "KeyA", rollRight: "KeyD", rudderLeft: "KeyQ", rudderRight: "KeyE",
   throttleUp: "KeyR", throttleDown: "KeyF", flapsUp: "BracketLeft", flapsDown: "BracketRight",
-  trimNoseDown: "KeyT", trimNoseUp: "KeyG", brakes: "Space", pause: "KeyP",
+  trimNoseDown: "KeyT", trimNoseUp: "KeyG", brakes: "Space", autopilotDisconnect: "KeyZ", controlWheelSteering: "KeyX", pause: "KeyP",
 };
 
 export const ACTION_NAMES: Readonly<Record<Action, string>> = {
   noseDown: "Nose down", noseUp: "Nose up", rollLeft: "Roll left", rollRight: "Roll right",
   rudderLeft: "Rudder left", rudderRight: "Rudder right", throttleUp: "Throttle up", throttleDown: "Throttle down",
   flapsUp: "Flaps up", flapsDown: "Flaps down", trimNoseDown: "Trim nose down", trimNoseUp: "Trim nose up",
-  brakes: "Brakes", pause: "Pause",
+  brakes: "Brakes", autopilotDisconnect: "Autopilot disconnect", controlWheelSteering: "Control wheel steering (hold)", pause: "Pause",
 };
 export const ACTIONS = Object.keys(DEFAULT_KEYS) as Action[];
 
@@ -29,13 +29,27 @@ export function assignKey(map: KeyMap, action: Action, code: string): KeyMap {
   return { ...map, ...(other ? { [other]: map[action] } : {}), [action]: code };
 }
 
-/** Reads a saved map. Anything incomplete or ambiguous gives the defaults. */
+/** Any of these can serve an action whose default key is taken. */
+const SPARE_KEYS = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((letter) => `Key${letter}`);
+
+/**
+ * Reads a saved map. Actions that are newer than the saved map get their default key, or a free one if the user has given that key to
+ * something else. Anything damaged or ambiguous gives the defaults.
+ */
 export function parseKeyMap(text: string | null): KeyMap {
   try {
     const saved = JSON.parse(text ?? "") as Partial<Record<Action, unknown>>;
-    const codes = ACTIONS.map((a) => saved[a]);
-    if (codes.every((c) => typeof c === "string" && c !== "") && new Set(codes).size === ACTIONS.length) {
-      return Object.fromEntries(ACTIONS.map((a, i) => [a, codes[i]])) as KeyMap;
+    const known = ACTIONS.filter((a) => a in saved), used = new Set(known.map((a) => saved[a]));
+    if (known.length > 0 && used.size === known.length && [...used].every((c) => typeof c === "string" && c !== "")) {
+      const map = Object.fromEntries(known.map((a) => [a, saved[a]])) as Record<Action, string>;
+      for (const action of ACTIONS) {
+        if (action in saved) continue;
+        const free = [DEFAULT_KEYS[action], ...SPARE_KEYS].find((code) => !used.has(code));
+        if (!free) return DEFAULT_KEYS;
+        used.add(free);
+        map[action] = free;
+      }
+      return map;
     }
   } catch { /* nothing saved, or not readable */ }
   return DEFAULT_KEYS;
