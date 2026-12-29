@@ -1,0 +1,19 @@
+{
+  "start": { "latDeg": 47.94, "lonDeg": -97.18, "headingTrue": 10, "groundElevationFt": 840, "altitudeFt": 3000, "calibratedKt": 100, "windFromTrue": 300, "windKt": 20 },
+  "seconds": 90,
+  "inputs": [
+    { "at": 5, "set": { "fcs/elevator-cmd-norm": -0.08 } },
+    { "at": 7, "set": { "fcs/elevator-cmd-norm": 0.08 } },
+    { "at": 9, "set": { "fcs/elevator-cmd-norm": 0 } },
+    { "at": 20, "set": { "fcs/aileron-cmd-norm": 0.15 } },
+    { "at": 23, "set": { "fcs/aileron-cmd-norm": 0 } },
+    { "at": 35, "set": { "fcs/aileron-cmd-norm": -0.15, "fcs/rudder-cmd-norm": 0.1 } },
+    { "at": 38, "set": { "fcs/aileron-cmd-norm": 0, "fcs/rudder-cmd-norm": 0 } },
+    { "at": 50, "set": { "fcs/throttle-cmd-norm": 0.3 } },
+    { "at": 60, "set": { "fcs/flap-cmd-norm": 0.3333333333333333 } }
+  ],
+  "record": [
+    "position/h-sl-ft", "position/lat-geod-deg", "position/long-gc-deg", "velocities/vc-kts", "velocities/vg-fps", "velocities/h-dot-fps",
+    "attitude/theta-deg", "attitude/phi-deg", "attitude/psi-deg", "propulsion/engine/engine-rpm", "propulsion/total-fuel-lbs", "fcs/flap-pos-deg"
+  ]
+}

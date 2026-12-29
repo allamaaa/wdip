@@ -46,6 +46,11 @@ Work on one milestone at a time. Stop after each and wait for the owner's explic
   - magnetic = true − variation (east positive). "East is least."
 - Data flowing into the simulator carries provenance: dataset, cycle, record and method
   (`published`, `transcribed`, `derived`) or an explicit `unavailable` with a reason.
+- **Body axes** in the flight code: x forward, y right, z down. Positive roll is right wing down, positive pitch is nose up. Positive control
+  positions are yoke back, yoke right, right pedal, nose-up trim. JSBSim uses other signs: only `src/sim/flightModel.ts` knows them.
+- Wind is given as the direction it blows FROM, relative to true north.
+- Instruments read `FlightState.sensors` only. `FlightState.truth` is for tests, scenery and crash detection.
+- After a change to `public/aircraft/kestrel170/`, record the native reference again (README, "Check") and run `npm run flight:report`.
 - Code in `src/` runs in the browser and must not import Node modules. Code in `tools/` runs in Node at build time.
 - TypeScript runs directly under Node's type stripping: no enums, namespaces or parameter properties; relative
   imports carry the `.ts` extension.

@@ -1,0 +1,133 @@
+{
+  "updated": "2026-12-29T19:20Z",
+  "headline": "Milestone 2 is ready for you to fly",
+  "summary": "The aircraft flies on six instruments with keyboard and mouse. There is no view outside, radio or autopilot yet. Milestone 3 starts when you approve it.",
+  "current": 2,
+  "fraction": 1,
+  "build": "sim/index.html",
+  "milestones": [
+    {
+      "name": "FAA data",
+      "detail": "Runways, navaids and approaches for KGFK and KFAR"
+    },
+    {
+      "name": "Flight model",
+      "detail": "JSBSim over flat ground, 2D six-pack, keyboard"
+    },
+    {
+      "name": "Radios",
+      "detail": "CDIs, glideslope, DME, markers; ILS 35L flyable"
+    },
+    {
+      "name": "Autopilot",
+      "detail": "Autopilot and flight director"
+    },
+    {
+      "name": "Scenery",
+      "detail": "Terrain, imagery and runways"
+    },
+    {
+      "name": "Cockpit",
+      "detail": "3D panel with interactive knobs"
+    },
+    {
+      "name": "Weather",
+      "detail": "Weather, failures and instructor screen"
+    },
+    {
+      "name": "Training tools",
+      "detail": "Checklists, plates, start positions, flight review"
+    }
+  ],
+  "tasks": [
+    {
+      "name": "Flight model at a fixed 120 Hz",
+      "state": "done",
+      "note": "Matches the native build of JSBSim through 90 seconds of maneuvers in wind"
+    },
+    {
+      "name": "Six-pack: airspeed, attitude, altimeter, turn, heading, vertical speed",
+      "state": "done",
+      "note": "Driven by simulated sensors, so the heading indicator drifts and the vertical speed lags"
+    },
+    {
+      "name": "Keyboard controls and 2D panel",
+      "state": "done",
+      "note": "Every key can be changed, and every control also works with the mouse"
+    },
+    {
+      "name": "Flight tests: stall, climb and cruise",
+      "state": "done",
+      "note": "Climb matches because the engine power was adjusted to it. Takeoff roll is a third too long."
+    },
+    {
+      "name": "Milestone 3: radios, CDIs, glideslope, DME and markers",
+      "state": "next",
+      "note": "Waits for your approval"
+    }
+  ],
+  "figures": [
+    {
+      "value": "284",
+      "label": "automated tests passing",
+      "note": "218 of them from Milestone 1"
+    },
+    {
+      "value": "55 / 49 kt",
+      "label": "stall speed at 2,400 lb, flaps up / down",
+      "note": "Published for a Cessna 172P: 51 / 46"
+    },
+    {
+      "value": "693 ft/min",
+      "label": "climb at 2,400 lb near sea level",
+      "note": "Published: 700. Engine power was adjusted to reach it."
+    },
+    {
+      "value": "127 kt",
+      "label": "top speed at 2,400 lb near sea level",
+      "note": "Published: 123"
+    },
+    {
+      "value": "249",
+      "label": "FAA values compared with the 19 published charts",
+      "note": "243 match, 6 differ by rounding, 0 disagree"
+    },
+    {
+      "value": "2613",
+      "label": "FAA data cycle in use",
+      "note": "Dec 24, 2026 to Jan 21, 2027"
+    }
+  ],
+  "owner": [
+    {
+      "title": "Fly it and approve Milestone 2",
+      "detail": "Tell me how the controls feel. Their speeds are my choice, and no pilot has tried them yet."
+    },
+    {
+      "title": "Accept the adjusted engine",
+      "detail": "The original aircraft file has too much power and a weak propeller. I lowered the power until the climb matched the published 700 ft/min, which still leaves 186 hp from an engine rated at 160. Better propeller data would fix it properly."
+    },
+    {
+      "title": "Keep the compass readout?",
+      "detail": "It is not in your specification. Without it, the drifting heading indicator could not be realigned."
+    },
+    {
+      "title": "Check five transcribed charts",
+      "detail": "KGFK ILS/LOC 35L, LOC BC 17R, VOR 17R, VOR 35L, and KFAR ILS/LOC 18 are not in the FAA data, so they were read from the charts by hand. They stay marked unverified until you compare them."
+    }
+  ],
+  "log": [
+    {
+      "time": "2026-12-29T19:20Z",
+      "text": "Milestone 2 is complete. The simulator can be flown on this page."
+    },
+    {
+      "time": "2026-12-29T19:10Z",
+      "text": "Fixed: wind chosen on the start screen had no effect, because JSBSim replaced it at the start of each flight."
+    },
+    {
+      "time": "2026-12-29T18:52Z",
+      "text": "Milestone 2 started. JSBSim flies the base aircraft in WebAssembly."
+    }
+  ]
+}

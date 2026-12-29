@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-site/
 # Raw FAA downloads. Large, public, and identified by URL + SHA-256 in data/sources.lock.json.
 .cache/
 # Approach plate PDFs are copied here by `npm run data:build` from .cache.

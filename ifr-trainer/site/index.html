@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IFR Trainer progress</title>
+<meta name="claude:search" content="Progress page for IFR Trainer, a browser instrument flight simulator. It shows the eight milestones as fixes on an approach profile, the tasks being worked on now, checked figures, open decisions and an update log. Chart blue and magenta, like an aeronautical chart. Also called a build status page or project tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1622);--ink:light-dark(#10202f,#e8eef4);--soft:light-dark(#4b5b6a,#a9b8c6);--blue:light-dark(#0f4c86,#0c3a67);--rule:light-dark(#cfd8e0,#263a4d);--mag:light-dark(#b3126a,#ff7cc0);--pale:light-dark(#fbe9f2,#3a1730)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 B612,Verdana,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+.top{background:var(--blue);color:#fff}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px}
+h2{font-size:24px;line-height:1.2;margin:0 0 18px}
+p{margin:0;max-width:66ch}
+.top .meta{margin-top:12px;font-size:14px;color:#cfe0f0}
+#profile{display:block;width:100%;height:270px;margin-top:20px}
+#profile text{font-family:inherit;fill:#fff}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(28px,5vw,72px)}
+ul,ol{list-style:none;margin:0;padding:0}
+#tasks li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--rule)}
+#tasks b{font-weight:400;color:var(--soft)}
+#tasks .working b{color:var(--mag);font-weight:700}
+#tasks small,#miles small,#log time{display:block;font-size:14px;color:var(--soft)}
+.owner{background:var(--pale)}
+.owner h3{font-size:18px;margin:0 0 6px}
+#figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+#figs strong{display:block;font-size:44px;line-height:1.1}
+#figs small{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+#miles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px}
+#miles li{border-top:3px solid var(--rule);padding-top:10px}
+#miles .done{border-color:var(--ink)}#miles .now{border-color:var(--mag)}
+#log li{padding:12px 0;border-top:1px solid var(--rule)}
+button{font:700 17px B612,Verdana,sans-serif;min-height:48px;padding:10px 22px;border:0;border-radius:4px;background:#fff;color:#0f4c86;cursor:pointer;margin-top:20px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+a{color:inherit}
+footer{font-size:14px;color:var(--soft)}
+#sim{position:fixed;inset:0;background:#15181b;z-index:9;display:grid;grid-template-rows:auto minmax(0,1fr)}
+#sim[hidden]{display:none}
+#sim div{display:flex;justify-content:space-between;align-items:center;padding:4px 12px;color:#dfe6ec;font-size:14px}
+#sim button{margin:0;min-height:44px;font-size:14px;padding:6px 14px}
+#sim iframe{width:100%;height:100%;border:0}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}#figs{grid-template-columns:minmax(0,1fr)}#miles{grid-template-columns:repeat(2,minmax(0,1fr))}#profile{height:210px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+  <h1 id="headline">IFR Trainer progress</h1>
+  <p id="summary">Loading the latest status.</p>
+  <p class="meta" id="updated"></p>
+  <button id="fly" type="button" hidden>Fly the current build</button>
+  <svg id="profile" role="img" aria-label="Milestones drawn as fixes on an approach profile"></svg>
+</div></header>
+<main>
+<section class="band"><div class="in cols">
+  <div><h2>Current milestone</h2><ul id="tasks"></ul></div>
+  <div><h2>Updates</h2><ul id="log"></ul></div>
+</div></section>
+<section class="band owner"><div class="in"><h2>Waiting on you</h2><div id="owner"></div></div></section>
+<section class="band"><div class="in"><h2>Checked figures</h2><div id="figs"></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>All milestones</h2><ol id="miles"></ol></div></section>
+</main>
+<footer class="band" style="padding-top:0"><div class="in"><p>For simulator practice only. Never use it for real-world navigation. Built on FAA public data and JSBSim (LGPL 2.1).</p></div></footer>
+<div id="sim" hidden><div><span>IFR Trainer: click the panel, then use the keyboard</span><button id="back" type="button">Back to progress</button></div></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const when=t=>new Date(t).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const NS='http://www.w3.org/2000/svg';
+let data=null;
+const draw=()=>{
+  if(!data)return;
+  const svg=$('profile'),w=svg.clientWidth,h=svg.clientHeight,n=data.milestones.length,wide=w>820;
+  svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const add=(t,a,text)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(text!=null)e.textContent=text;svg.append(e);return e};
+  const x0=24,x1=w-70,y0=62,y1=h-56,X=i=>x0+(x1-x0)*i/n,Y=i=>y0+(y1-y0)*i/n;
+  const at=data.current-1+data.fraction;
+  add('rect',{x:0,y:h-46,width:w,height:46,fill:'#0a365f'});
+  add('rect',{x:x1-4,y:h-50,width:74,height:7,fill:'#fff'});
+  add('path',{d:`M${X(at)} ${Y(at)}L${x1+8} ${h-50}`,stroke:'#fff','stroke-width':2,'stroke-dasharray':'9 7',fill:'none',opacity:.75});
+  add('path',{d:`M${x0} ${y0}L${X(at)} ${Y(at)}`,stroke:'#ff8cc8','stroke-width':5,'stroke-linecap':'round',fill:'none'});
+  data.milestones.forEach((m,i)=>{
+    const x=X(i+1),y=Y(i+1),done=i+1<data.current,now=i+1===data.current;
+    add('path',{d:`M${x} ${y}V${h-46}`,stroke:'#fff','stroke-width':1,opacity:.45});
+    add('circle',{cx:x,cy:y,r:6,fill:done?'#ff8cc8':'#0f4c86',stroke:'#fff','stroke-width':2});
+    add('text',{x,y:h-20,'text-anchor':'middle','font-size':wide?13:15,'font-weight':now?700:400},wide?m.name:String(i+1));
+  });
+  const px=X(at),py=Y(at),g=add('g',{transform:`translate(${px} ${py-15}) rotate(${Math.atan2(y1-y0,x1-x0)*57.3})`});
+  for(const [d,f] of [['M-27 -1C-18 -7 8 -8 22 -3C25 -1 24 3 19 4L-6 5L-27 1Z','#fff'],['M-27 0L-32 -13L-25 -13L-17 -3Z','#fff'],['M-9 -10H12V-7H-9Z','#ffd0e8'],['M23 -9H25V9H23Z','#fff']]){const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill',f);g.append(p)}
+};
+const show=d=>{
+  data=d;
+  $('headline').textContent=d.headline;$('summary').textContent=d.summary;$('updated').textContent='Updated '+when(d.updated);
+  const words={done:'Done',working:'Working',next:'Next'};
+  $('tasks').replaceChildren(...d.tasks.map(t=>{const li=el('li',null,t.state),b=el('div',t.name);if(t.note)b.append(el('small',t.note));li.append(el('b',words[t.state]),b);return li}));
+  $('log').replaceChildren(...d.log.map(l=>{const li=el('li');li.append(el('time',when(l.time)),el('span',l.text));return li}));
+  $('owner').replaceChildren(...d.owner.map(o=>{const s=el('div');s.append(el('h3',o.title),el('p',o.detail));s.style.marginBottom='18px';return s}));
+  $('figs').replaceChildren(...d.figures.map(f=>{const s=el('div');s.append(el('strong',f.value),el('span',f.label),el('small',f.note));return s}));
+  $('miles').replaceChildren(...d.milestones.map((m,i)=>{const li=el('li',null,i+1<d.current?'done':i+1===d.current?'now':'');li.append(el('strong',`${i+1}. ${m.name}`),el('small',m.detail));return li}));
+  $('fly').hidden=!d.build;draw();
+};
+const close=()=>{$('sim').hidden=true;$('sim').querySelector('iframe')?.remove();$('fly').focus()};
+$('fly').addEventListener('click',()=>{const f=document.createElement('iframe');f.src=data.build;f.title='IFR Trainer simulator';$('sim').append(f);$('sim').hidden=false;f.addEventListener('load',()=>f.focus())});
+$('back').addEventListener('click',close);
+const ro=new ResizeObserver(draw);ro.observe($('profile'));
+fetch('progress.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(show).catch(e=>{$('summary').textContent='The status file could not be loaded ('+e.message+'). Reload the page to try again.'});
+}
+</script>
+</body>
+</html>

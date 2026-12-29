@@ -1,0 +1,64 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: #3a3f43; color: #eceeef; font: 15px/1.4 "B612", "DejaVu Sans", Verdana, sans-serif; overflow: hidden; }
+button, input, select { font: inherit; color: inherit; }
+button { min-height: 34px; padding: 4px 12px; background: #23272a; border: 1px solid #6b7277; border-radius: 4px; cursor: pointer; }
+button:hover { background: #2e3337; }
+:focus-visible { outline: 3px solid #ff9a2e; outline-offset: 2px; }
+
+#app { height: 100%; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 250px; gap: 8px 14px; padding: 8px 14px 14px; }
+header { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; }
+#message { flex: 1; font-weight: 700; color: #ffb866; }
+#clock { font-variant-numeric: tabular-nums; margin-right: 8px; }
+/* Gauges are as large as three columns and two rows allow. */
+main { container-type: size; }
+#six { height: 100%; display: grid; grid-template-columns: repeat(3, min(33cqw, 49.5cqh)); gap: 1cqh 0.5cqw; place-content: center; }
+.gauge { position: relative; aspect-ratio: 1; }
+canvas { display: block; width: 100%; aspect-ratio: 1; }
+.knob { position: absolute; left: 0; bottom: 0; width: 17%; height: 17%; min-height: 0; padding: 0; border-radius: 50%; border: 2px solid #0d0e0f; background: conic-gradient(#565c61, #8d9499, #565c61, #8d9499, #565c61); cursor: ns-resize; touch-action: none; }
+
+aside { display: flex; flex-direction: column; gap: 9px; overflow-y: auto; }
+.tach { width: 172px; margin: 0 auto; }
+aside label, .flaps, .fuel, .compass, .yoke { display: block; font-size: 14px; }
+aside output { font-variant-numeric: tabular-nums; font-weight: 700; }
+input[type=range] { display: block; width: 100%; margin: 3px 0 0; accent-color: #ff9a2e; }
+.compass { display: flex; justify-content: space-between; background: #0d0e0f; border-radius: 4px; padding: 5px 12px; }
+#flap-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 4px; }
+#flap-buttons button { padding: 2px; }
+#flap-buttons button[aria-pressed=true] { background: #ff9a2e; color: #16181a; border-color: #ff9a2e; }
+.fuel { display: flex; justify-content: space-between; gap: 8px; }
+.yoke { display: grid; grid-template-columns: 1fr 84px; align-items: center; gap: 2px 8px; }
+.yoke svg { width: 84px; grid-row: span 2; grid-column: 2; }
+.yoke span { grid-column: 1; grid-row: 1; align-self: end; }
+.yoke b { grid-column: 1; grid-row: 2; align-self: start; justify-self: start; font-weight: 400; color: #8d9499; border: 1px solid #6b7277; border-radius: 3px; padding: 0 7px; }
+.yoke b.on { background: #dc3a2f; color: #fff; }
+.yoke rect, .yoke path { fill: none; stroke: #8d9499; }
+.yoke circle { fill: #ff9a2e; }
+
+dialog { background: #23272a; color: inherit; border: 1px solid #6b7277; border-radius: 6px; padding: 24px 28px; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow-y: auto; }
+dialog:focus-visible { outline: none; }
+dialog::backdrop { background: rgb(20 22 24 / 0.8); }
+dialog h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.1; }
+dialog h2 { margin: 0 0 8px; }
+.notice { font-weight: 700; color: #ffb866; margin: 0 0 16px; }
+#start-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+#start-fields label { display: block; font-size: 14px; }
+#start-fields input, #start-fields select { display: block; width: 100%; min-height: 40px; margin-top: 4px; padding: 6px 8px; background: #0d0e0f; border: 1px solid #6b7277; border-radius: 4px; }
+#start { width: 100%; min-height: 48px; margin-top: 18px; font-weight: 700; background: #ff9a2e; border-color: #ff9a2e; color: #16181a; }
+#start:disabled { opacity: 0.45; cursor: default; }
+#cycle { font-size: 13px; color: #b6bcc0; margin: 14px 0 0; }
+#key-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+#key-list li { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+#key-list button { min-width: 74px; }
+#key-list button.waiting { background: #ff9a2e; color: #16181a; }
+.row { display: flex; justify-content: space-between; }
+@media (max-width: 760px) {
+  body { overflow: auto; }
+  #app { height: auto; grid-template: auto auto auto / minmax(0, 1fr); }
+  header { flex-wrap: wrap; }
+  main { container-type: normal; }
+  #six { height: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #start-fields, #key-list { grid-template-columns: 1fr; }
+}

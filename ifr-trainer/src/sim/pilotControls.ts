@@ -1,0 +1,71 @@
+import { FLAP_DETENTS_DEG } from "./aircraft.ts";
+import type { Controls } from "./flightModel.ts";
+
+/** Everything a key can do. The two directions of one control are separate actions. */
+export const HELD_ACTIONS = [
+  "noseDown", "noseUp", "rollLeft", "rollRight", "rudderLeft", "rudderRight", "throttleUp", "throttleDown",
+  "trimNoseDown", "trimNoseUp", "brakes",
+] as const;
+export const PRESSED_ACTIONS = ["flapsUp", "flapsDown", "pause"] as const;
+export type HeldAction = (typeof HELD_ACTIONS)[number];
+export type PressedAction = (typeof PRESSED_ACTIONS)[number];
+export type Action = HeldAction | PressedAction;
+
+/** Speeds of the controls, in fractions of full deflection per second. */
+const YOKE_PITCH_PER_SEC = 0.5;
+const YOKE_ROLL_PER_SEC = 0.8;
+const RUDDER_PER_SEC = 0.8;
+const RECENTER_PER_SEC = 2.5;
+const THROTTLE_PER_SEC = 0.3;
+const TRIM_PER_SEC = 0.04;
+const BRAKES_PER_SEC = 2;
+
+const towards = (value: number, target: number, step: number): number =>
+  value < target ? Math.min(target, value + step) : Math.max(target, value - step);
+
+/** Turns held keys into control positions that move smoothly, as a hand would move them. */
+export class PilotControls {
+  #controls: Controls;
+
+  constructor(initial: Controls) {
+    this.#controls = initial;
+  }
+
+  get current(): Controls {
+    return this.#controls;
+  }
+
+  update(held: ReadonlySet<Action>, dtSec: number): Controls {
+    const c = this.#controls;
+    const direction = (plus: Action, minus: Action): number => Number(held.has(plus)) - Number(held.has(minus));
+    /** Moves while a key is held, and returns to the center when it is released or when both are held. */
+    const spring = (value: number, want: number, perSec: number): number => {
+      const returning = want === 0 || value * want < 0;
+      return towards(value, want, (returning ? RECENTER_PER_SEC : perSec) * dtSec);
+    };
+    const lever = (value: number, want: number, perSec: number, low: number): number =>
+      want === 0 ? value : towards(value, want > 0 ? 1 : low, perSec * dtSec);
+    this.#controls = {
+      ...c,
+      yokePitch: spring(c.yokePitch, direction("noseUp", "noseDown"), YOKE_PITCH_PER_SEC),
+      yokeRoll: spring(c.yokeRoll, direction("rollRight", "rollLeft"), YOKE_ROLL_PER_SEC),
+      rudder: spring(c.rudder, direction("rudderRight", "rudderLeft"), RUDDER_PER_SEC),
+      throttle: lever(c.throttle, direction("throttleUp", "throttleDown"), THROTTLE_PER_SEC, 0),
+      pitchTrim: lever(c.pitchTrim, direction("trimNoseUp", "trimNoseDown"), TRIM_PER_SEC, -1),
+      brakes: towards(c.brakes, held.has("brakes") ? 1 : 0, BRAKES_PER_SEC * dtSec),
+    };
+    return this.#controls;
+  }
+
+  /** Moves the flap lever by one detent. */
+  moveFlaps(direction: 1 | -1): void {
+    const index = FLAP_DETENTS_DEG.findIndex((d) => d === this.#controls.flapsDeg);
+    const next = FLAP_DETENTS_DEG[index + direction];
+    if (next !== undefined) this.set({ flapsDeg: next });
+  }
+
+  /** For levers moved with the mouse. */
+  set(change: Partial<Pick<Controls, "throttle" | "mixture" | "flapsDeg" | "pitchTrim">>): void {
+    this.#controls = { ...this.#controls, ...change };
+  }
+}

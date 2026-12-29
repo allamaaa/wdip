@@ -2,8 +2,112 @@
 
 | Milestone | State |
 | --- | --- |
-| 1. Data pipeline for KGFK and KFAR | Complete, waiting for the owner's approval |
-| 2-8 | Not started |
+| 1. Data pipeline for KGFK and KFAR | Complete and approved. 5 transcribed charts wait for the owner's check. |
+| 2. Flight model, 2D six-pack, keyboard | Complete, waiting for the owner's approval |
+| 3-8 | Not started |
+
+# Milestone 2: flight model, six-pack and keyboard
+
+## Plan
+
+JSBSim runs as WebAssembly at a fixed 120 Hz, over flat ground at the elevation of the chosen runway. The instruments are computed
+only from what real instruments sense (pressures, gyro angles, body rates, accelerations), never from the true position or speed. The
+2D panel draws them, and keys or the mouse move the controls. The parts:
+
+| Part | Task |
+| --- | --- |
+| `src/sim/flightModel.ts` | The only file that talks to JSBSim. Returns `sensors` for the instruments and `truth` for tests and later the scenery. |
+| `src/sim/session.ts` | One flight: fixed steps, pause, crash |
+| `src/sim/pilotControls.ts` | Turns held keys into smooth control movement |
+| `src/instruments/` | Six-pack and compass |
+| `src/app/` | Page, gauges, keys, knobs |
+| `tools/flight/` | Test pilot for the flight tests, and the performance report |
+
+## Acceptance criteria and tolerances
+
+| Criterion | Tolerance | Why this much | Result |
+| --- | --- | --- | --- |
+| Browser build of JSBSim equals the native build, 90 s of maneuvers in a 20 kt wind, 12 quantities | 1e-6 of each unit | Same equations, only rounding may differ | pass |
+| Stall speed at 2,400 lb | 5 kt | Model of the class, not of one airplane | 55.2 and 49.2 KCAS, reference 51 and 46 |
+| Climb at 2,400 lb near sea level | 15 % | Same | 693 ft/min, reference 700. **Calibrated, see finding 2** |
+| Top speed at 2,400 lb within 2,700 rpm | 5 % | Same | 127 kt, reference 123 |
+| Trimmed flight, wings held level, 2 minutes | 5 ft, 0.5 kt | Far below what a pilot can see | pass |
+| Turn rate equals g tan(bank) / V | 0.1 deg/s | Reading precision of the turn coordinator | pass |
+| Wind triangle, 6 combinations of heading and wind | 1 deg, 0.7 kt | Small heading changes during the minute | pass |
+| Altimeter in the standard atmosphere | 2 ft | Needle width is about 5 ft | pass |
+| Airspeed indicator equals calibrated airspeed | 0.05 kt | | pass |
+| Vertical speed indicator settles | 6 to 9 s | FAA-H-8083-15B | pass |
+| Heading indicator drift | 0.01 deg in 15 minutes | Earth rate and meridian convergence | pass, about 11 deg/h here |
+| Magnetic variation at the published fixes | 0.1 deg | The FAA rounds to 0.1 deg | pass, at most 0.06 deg |
+| The flight does not depend on the frame rate | exact | Fixed steps | pass |
+| Tests, type check, production build | no failure | | 284 tests pass, type check and build pass |
+
+`npm run flight:report` flies the performance tests again and prints:
+
+| Flight test | 2,400 lb (maximum) | 1,880 lb (default) | Reference at 2,400 lb |
+| --- | --- | --- | --- |
+| Stall, flaps up, power off (KCAS) | 55.2 | 49.6 | 51 |
+| Stall, flaps 30, power off (KCAS) | 49.2 | 44.3 | 46 |
+| Climb near sea level, 76 KCAS (ft/min) | 693 | 1120 | 700 |
+| Top level speed near sea level within 2,700 rpm (kt) | 127 at 2699 rpm, 166 hp | | 123 |
+| Takeoff ground roll, flaps 10 (ft) | 1192 | | 890 |
+| Cruise at 3,000 ft, 105 KCAS | | 110 KTAS at 2328 rpm, 97 hp | |
+
+The reference is the published performance of the 1981 Cessna 172P, which the JSBSim model describes. **It comes from a third-party
+transcription (172guide.com) seen in search results, not from the original handbook.**
+
+## Status
+
+**Tested automatically:** everything in the table above, the signs of all controls, flaps, fuel burn, mixture cut and restart,
+turbulence strength and repeatability, altimeter setting, taxi, brakes, takeoff, landing, crash, pause, key map.
+
+**Checked by driving the production build in Chromium, without a test in the repository:** start screen, all keys and knobs,
+remapping and its storage, fields that block the flight keys, a takeoff flown with the keyboard only, crash and reset, layout from
+1100x700 to 1920x1080, 60 frames per second. That machine has no display, so the frame rate on a real laptop is unverified, as are
+Firefox and Safari.
+
+**Not verified:** the feel of the controls. Their speeds are my choice (`src/sim/pilotControls.ts`) and need a pilot's opinion.
+
+## Findings
+
+1. **JSBSim is inconsistent about wind at the start of a flight.** Its initial conditions take the wind as the direction it blows
+   from, its flight equations as the direction it blows to. Set as documented, a 20 kt headwind started the aircraft at 62 kt instead
+   of 100. The aircraft is therefore trimmed in calm air and then moved into the wind (`FlightModel.#enterWind`).
+2. **The engine power is calibrated.** The original engine file gives more than 200 hp from an engine rated at 160, because JSBSim 1.2 sets
+   the power from `<bsfc>` and ignores the rating. The climb was 866 ft/min instead of 700. With `<bsfc>` 0.36 instead of 0.32 it is
+   693. The engine still gives up to 186 hp in a climb: with an honest 160 hp, the thrust table of the model's propeller
+   allows only 497 ft/min. So the climb rate is no independent proof of the model. Stall speeds were not tuned.
+3. **The altimeter reads 16 ft low at 3,000 ft with a setting of 29.10.** This is correct: the simulated air has 15 C at sea level at any
+   pressure, which is warmer than standard for a low pressure. A real altimeter does the same.
+4. **JSBSim returns 0 for a misspelled property.** The wrapper checks every name and stops instead.
+
+## Engineering assumptions
+
+- Magnetic variation between the FAA's fixes is a plane fitted to their 124 published values. An independent check with
+  the World Magnetic Model gave the same within 0.04 deg at both airports.
+- T trims nose down and G nose up. SPEC.md gives only "T / G".
+- A touchdown faster than 611 ft/min, or any contact other than the wheels, is a crash. The limit is 1.2 times the descent speed for
+  which the former 14 CFR 23.473 had landing gear designed.
+- Light, moderate and severe turbulence use the 15, 30 and 45 kt wind levels of MIL-F-8785C.
+- The dials show the stall speeds of this model, so that the markings agree with how it flies.
+
+## Known limitations
+
+- Takeoff roll is about a third longer than the reference. High and heavy climbs are weak: 290 ft/min at 7,000 ft with full mixture.
+- At full power with the yoke released, the aircraft rolls left after lift-off, to 50 deg of bank in about 14 s. It has to be flown.
+- **Added without being in SPEC.md:** a small compass readout. Without one, the heading indicator could not be realigned after it drifts.
+  It shows a value in steady flight only. Turning and acceleration errors of a real compass are not simulated.
+- The attitude indicator has no errors. There is no pitot-static position error, and no lag in the altimeter.
+- Wind is the same at every height, and the temperature is always standard. Both belong to the weather of Milestone 7.
+- No sound, no joystick, no fuel selector, no engine start: the engine runs from the start. The clock is a flight timer only.
+- There is no view outside. Runway starts are flown on instruments.
+
+## Decisions for the owner
+
+1. Accept the calibrated engine, or supply data of a real propeller to replace the thrust table.
+2. Keep the added compass readout?
+3. The model file says that it "is not to be sold" and is "for educational and entertainment purposes only". This matters if the
+   simulator is ever sold. See `LICENSES.md`.
 
 # Milestone 1: FAA data pipeline
 
@@ -34,7 +138,7 @@ Sources, in order of precedence: CIFP, NASR, transcription from a chart, documen
 | Glideslope altitude at the final fix | 3 ft | Whole feet, plus rounding of crossing height and elevation | At most 1.3 ft, see "Findings" |
 | Distances and bearings against GeographicLib | see `tests/unit/geodesy.test.ts` | Independent implementation | pass |
 | Same inputs give the same output | byte for byte | | pass |
-| Tests, type check, production build | no failure | | 218 tests pass, type check and build pass |
+| Tests, type check, production build | no failure | | 218 tests at the end of Milestone 1 |
 
 ## Status
 
@@ -101,7 +205,6 @@ automated tests of the loader (`src/navdata/index.ts`) run in Node. It needs a s
   NA for arrival on ..."), SIDs, STARs, airways, UHF frequencies. They are on the chart PDFs.
 - For KFAR ILS 36 the CIFP codes only the first of the two charted missed approaches, not the one for DME aircraft via GORGY.
 - RNAV procedures are in the data but disabled: the aircraft has no GPS.
-- There is no magnetic model for the present variation at any point, only the FAA's value at each fix. Milestone 2 needs one for the compass.
 - Terrain and obstacles belong to Milestone 5.
 - The FAA keeps only recent cycles online. Later, 2613 can be rebuilt and verified from the committed extracts, but its PDFs cannot
   be downloaded again.
@@ -109,4 +212,4 @@ automated tests of the loader (`src/navdata/index.ts`) run in Node. It needs a s
 ## Decisions for the owner
 
 1. Compare the 5 transcribed charts with the PDFs, and confirm or correct them.
-2. `@0x62/jsbsim-wasm`, named in SPEC.md for Milestone 2, is a beta (1.2.4-beta.4 when checked). Nothing depends on it yet.
+2. Settled: `@0x62/jsbsim-wasm` is a beta (1.2.4-beta.4). It is pinned, and checked against the native build of JSBSim.

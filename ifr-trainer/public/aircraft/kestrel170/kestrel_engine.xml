@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+  MODIFIED FILE. Based on engine/eng_io320.xml of JSBSim 1.2.4 (LGPL 2.1). See LICENSES.md. Change, 2026-12-29:
+  <bsfc> is 0.36 instead of 0.32. In JSBSim 1.2 this number, and not <maxhp>, sets the power. The original value gave a climb of
+  866 ft/min at 2,400 lb, where the published figure for the modeled aircraft is 700. 0.36 gives 693. The power that JSBSim
+  reports is still above the rated 160 hp, which makes up for the low thrust of the propeller table at climb speed.
+-->
+<!--
+  File:     IO320.xml
+  Author:   Ron Jensen
+
+  Inputs:
+    name:           IO320
+    type:           piston
+    power:          160.0 hp
+    augmented?      no
+    injected?       no
+-->
+
+<piston_engine name="IO320">
+  <minmp unit="INHG">        10.0  </minmp>
+  <maxmp unit="INHG">        28.5  </maxmp>	
+  <displacement unit="IN3"> 320.0  </displacement>
+  <maxhp>                   160.0  </maxhp>	
+  <bsfc>                      0.36 </bsfc>
+  <cycles>                    4.0  </cycles>
+  <idlerpm>                 550.0  </idlerpm>
+  <maxrpm>                 2700.0  </maxrpm>
+  <maxthrottle>               1.0  </maxthrottle>
+  <minthrottle>               0.1  </minthrottle>
+  <sparkfaildrop>             0.1 </sparkfaildrop>
+</piston_engine>
+

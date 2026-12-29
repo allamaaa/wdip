@@ -3,8 +3,8 @@
 A browser-based instrument flight simulator for KGFK (Grand Forks) and KFAR (Fargo).
 **For simulator practice only. Never use it for real-world navigation.**
 
-State: Milestone 1, the FAA data pipeline. There is nothing to fly yet. See `PROGRESS.md` for what is implemented, tested and
-unverified, `SPEC.md` for the complete specification, and `AGENTS.md` for the engineering rules.
+State: Milestone 2. The aircraft can be flown on a 2D six-pack over flat ground. There are no radios, scenery or autopilot yet. See
+`PROGRESS.md` for what is implemented, tested and unverified, `SPEC.md` for the complete specification, and `AGENTS.md` for the engineering rules.
 
 ## Install
 
@@ -15,13 +15,48 @@ cd ifr-trainer
 npm ci
 ```
 
+## Fly
+
+```sh
+npm run dev          # then open the address it prints, usually http://localhost:5173
+```
+
+Or the production build: `npm run build`, then `npm run preview`. It needs a web server: opening `dist/index.html` as a file does not work.
+
+| Keys | Action |
+| --- | --- |
+| W / S | Nose down / up |
+| A / D | Roll left / right |
+| Q / E | Rudder and nosewheel left / right |
+| R / F | Throttle up / down |
+| [ / ] | Flaps up / down one step |
+| T / G | Trim nose down / up |
+| Space | Brakes |
+| P | Pause |
+
+Every key can be changed under "Keys". Levers move with the mouse. Knobs turn with the mouse wheel, by dragging, or by clicking their
+left or right side.
+
 ## Check
 
 ```sh
-npm run check        # type check, tests, production build
+npm run check          # type check, tests, production build
+npm run flight:report  # flies the performance tests and prints the table of PROGRESS.md
 ```
 
 This works offline: the FAA records that the tests and the build need are committed in `data/extracts/`.
+
+The browser build of JSBSim is compared with recorded results of the native build. After a change to `public/aircraft/kestrel170/`,
+record them again (Python 3.13):
+
+```sh
+pip install jsbsim==1.2.4 && python tools/reference/native_reference.py
+```
+
+## Progress website
+
+`npm run site` puts the page from `site/` and the current build of the simulator into `dist-site/`, ready for any web server. The page
+shows what is in `site/progress.json`.
 
 ## Rebuild the navigation data
 
@@ -75,9 +110,16 @@ data/reports/         build report and comparison with the charts (generated)
 public/navdata/v1/    the data files that the simulator loads (generated)
 src/units/            unit types and angle conventions
 src/geo/              WGS 84 geodesics and local coordinates
-src/navdata/          data schema (v1) and browser loader
+public/aircraft/      the aircraft, as JSBSim model files
+src/navdata/          data schema (v1), browser loader, magnetic variation
+src/sim/              flight model, controls and flight session
+src/instruments/      six-pack and compass
+src/app/              the page: gauges, keys, knobs
+site/                 progress website
 tools/pipeline/       fetch, extract, build, verify
-tests/unit, tests/data   tests of the parts, and of the complete data
+tools/flight/         test pilot and performance report
+tools/reference/      records the native JSBSim reference
+tests/unit, tests/data, tests/sim   tests of the parts, of the complete data, and of the flight
 ```
 
 ## Data format

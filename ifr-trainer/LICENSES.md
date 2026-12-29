@@ -32,6 +32,7 @@ Versions are pinned in `package.json`, and the complete dependency tree in `pack
 | Package | Version | License | Used for | Shipped to the browser |
 | --- | --- | --- | --- | --- |
 | zod | 4.6.7 | MIT | Schema validation | yes |
+| @0x62/jsbsim-wasm | 1.2.4-beta.4 | MIT for the TypeScript wrapper, LGPL-2.1 for the JSBSim WebAssembly file inside | Flight model | yes |
 | typescript | 7.1.2 | Apache-2.0 | Type checking | no |
 | vite | 8.4.6 | MIT | Production build | no |
 | vitest | 5.1.2 | MIT | Tests | no |
@@ -44,6 +45,21 @@ Versions are pinned in `package.json`, and the complete dependency tree in `pack
 Indirect development dependencies are under MIT, Apache-2.0, ISC, BSD-3-Clause or MPL-2.0 (license fields of
 `package-lock.json`). None of them is shipped.
 
+JSBSim is used unchanged, as a separate `.wasm` file that can be replaced. Its license is in `public/licenses/LGPL-2.1.txt`. Source code:
+<https://github.com/JSBSim-Team/jsbsim>. Build patches: in the source of the package, see its `package.json`.
+
 ## Aircraft model, textures, sounds
 
-None yet. Every file added in a later milestone must be listed here.
+The aircraft files are modified copies from JSBSim 1.2.4 (PyPI package `jsbsim` 1.2.4), under LGPL-2.1. Each file lists its changes at the top.
+
+| File in `public/aircraft/kestrel170/` | Original | SHA-256 of the original | Author |
+| --- | --- | --- | --- |
+| `kestrel170.xml` | `aircraft/c172p/c172p.xml` | `0af58c613f7bca7e1d85f4b2e178a4d7b0b14dda6d5f79b38c571d9911187aa4` | given as "Unknown" |
+| `kestrel_engine.xml` | `engine/eng_io320.xml` | `0cedc1e356a7a572a175f351a4abb952ba91081219a37dc7192bce3a2181d8c6` | Ron Jensen |
+| `kestrel_propeller.xml` | `engine/prop_75in2f.xml` | `6481edf1da940fdea5358913d226c3e25d3e6b8209b4805370258a9a65ca7403` | not given |
+
+**The original aircraft file carries this note:** "this model is meant for educational and entertainment purposes only. This simulation
+model is not endorsed by the manufacturer. This model is not to be sold." That is more restrictive than LGPL-2.1. It has to be clarified with
+the JSBSim project before the simulator is ever sold.
+
+There are no textures or sounds yet. The gauges are drawn by this project's own code. Every file added later must be listed here.
