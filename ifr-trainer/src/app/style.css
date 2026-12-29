@@ -12,12 +12,53 @@ button:hover { background: #2e3337; }
 header { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; }
 #message { flex: 1; font-weight: 700; color: #ffb866; }
 #clock { font-variant-numeric: tabular-nums; margin-right: 8px; }
-/* Gauges are as large as three columns and two rows allow. */
+#panel { display: contents; }
+#touch { display: none; }
+/* Two rows of four gauges, with a radio below each column. --radio is the height of a radio, gap included. */
 main { container-type: size; }
-#six { height: 100%; display: grid; grid-template-columns: repeat(3, min(33cqw, 49.5cqh)); gap: 1cqh 0.5cqw; place-content: center; }
+#gauges { --radio: 136px; --size: min(24.6cqw, (100cqh - var(--radio) - 8px) / 2); height: 100%; display: grid; grid-template-columns: repeat(4, max(var(--size), min(200px, 24.6cqw))); gap: 4px 0.4cqw; place-content: center; }
+main .gauge { width: var(--size); justify-self: center; }
 .gauge { position: relative; aspect-ratio: 1; }
 canvas { display: block; width: 100%; aspect-ratio: 1; }
 .knob { position: absolute; left: 0; bottom: 0; width: 17%; height: 17%; min-height: 0; padding: 0; border-radius: 50%; border: 2px solid #0d0e0f; background: conic-gradient(#565c61, #8d9499, #565c61, #8d9499, #565c61); cursor: ns-resize; touch-action: none; }
+
+.radio { background: #23272a; border: 1px solid #14171a; border-radius: 6px; padding: 7px 9px; margin-top: 4px; height: 128px; display: grid; grid-template: 28px minmax(0, 1fr) / minmax(0, 1fr) 28px 66px; gap: 5px; align-items: center; }
+.radio h2 { font-size: 13px; margin: 0; white-space: nowrap; }
+.radio button { min-height: 0; padding: 0; }
+.radio .ident { grid-column: 2 / -1; justify-self: end; font-size: 13px; padding: 2px 9px; }
+.radio [aria-pressed=true] { background: #ff9a2e; color: #16181a; border-color: #ff9a2e; }
+.readouts { grid-column: 1; display: grid; gap: 5px; font-size: clamp(16px, 1.75cqw, 22px); font-variant-numeric: tabular-nums; }
+.readouts > * { width: 100%; height: 34px; line-height: 32px; text-align: center; background: #0d0e0f; border: 1px solid #0d0e0f; border-radius: 4px; padding: 0; }
+.active, .dme-distance { color: #ff9a2e; font-weight: 700; }
+.standby { border-color: #6b7277; cursor: text; }
+.standby[aria-invalid=true] { border-color: #dc3a2f; background: #4a1512; }
+.radio .swap { height: 44px; font-size: 18px; }
+.knobs { position: relative; width: 66px; height: 66px; }
+.knobs button { position: absolute; border-radius: 50%; border: 2px solid #0d0e0f; background: conic-gradient(#565c61, #8d9499, #565c61, #8d9499, #565c61); cursor: ns-resize; touch-action: none; }
+.knobs .outer { inset: 0; }
+.knobs .inner { inset: 24%; background: conic-gradient(#7d848a, #b6bcc0, #7d848a, #b6bcc0, #7d848a); }
+.radio.dme { grid-template: auto minmax(0, 1fr) auto / auto 1fr; }
+.dme-distance { justify-self: end; white-space: nowrap; font-size: 20px; font-variant-numeric: tabular-nums; background: #0d0e0f; border-radius: 4px; padding: 2px 8px; }
+.sources, .lights { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+.sources button { min-height: 32px; font-size: 14px; }
+.lights b { text-align: center; line-height: 26px; font-size: 14px; border-radius: 4px; background: #0d0e0f; color: #8d9499; }
+.lights .outer-marker.on { background: #2f7dff; color: #fff; }
+.lights .middle-marker.on { background: #ffab1f; color: #16181a; }
+.lights .inner-marker.on { background: #fff; color: #16181a; }
+
+@container (max-width: 795px) {
+  .radio { grid-template-columns: minmax(0, 1fr) 24px 46px; padding: 6px; }
+  .knobs { width: 46px; height: 46px; }
+  .readouts { font-size: 12px; }
+  .dme-distance { font-size: 15px; }
+}
+/* Two rows of radios. */
+@container (max-width: 640px) {
+  #gauges { --radio: 272px; }
+  .radio { grid-column: span 2; grid-template-columns: minmax(0, 1fr) 28px 66px; }
+  .knobs { width: 66px; height: 66px; }
+  .readouts { font-size: 16px; }
+}
 
 aside { display: flex; flex-direction: column; gap: 9px; overflow-y: auto; }
 .tach { width: 172px; margin: 0 auto; }
@@ -54,11 +95,54 @@ dialog h2 { margin: 0 0 8px; }
 #key-list button { min-width: 74px; }
 #key-list button.waiting { background: #ff9a2e; color: #16181a; }
 .row { display: flex; justify-content: space-between; }
-@media (max-width: 760px) {
-  body { overflow: auto; }
-  #app { height: auto; grid-template: auto auto auto / minmax(0, 1fr); }
-  header { flex-wrap: wrap; }
-  main { container-type: normal; }
-  #six { height: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #start-fields, #key-list { grid-template-columns: 1fr; }
+@media (max-width: 560px) { #start-fields, #key-list { grid-template-columns: 1fr; } }
+
+/* Fingers. The panel scrolls, and the touch controls stay where they are. */
+@media (pointer: coarse) { #keys { display: none; } }
+.touch { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+.touch button, #touch { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.touch #app { height: 100dvh; gap: 4px; padding: 4px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+.touch header button { padding: 4px 9px; font-size: 14px; white-space: nowrap; }
+.touch #panel { display: block; overflow: hidden auto; overscroll-behavior: contain; }
+.touch main { container-type: normal; }
+.touch #gauges { --size: calc((100vw - 16px) / 3); height: auto; grid-template-columns: repeat(6, calc(var(--size) / 2)); gap: 0; }
+.touch .gauge { grid-column: span 2; }
+.touch .gauge.nav { order: 1; }
+.touch .radio { order: 3; grid-column: 1 / -1; height: 96px; margin: 4px 0 0; grid-template: 1fr 1fr / 62px minmax(0, 1fr) 48px 84px; gap: 4px 12px; }
+.touch .radio .ident { grid-area: 2 / 1; justify-self: start; min-height: 34px; }
+.touch .readouts { grid-area: 1 / 2 / -1; font-size: 20px; }
+.touch .radio .swap { grid-area: 1 / 3 / -1; }
+.touch .knobs { grid-area: 1 / 4 / -1; width: 84px; height: 84px; }
+.touch .radio.dme { order: 2; grid-column: span 2; grid-template: auto minmax(0, 1fr) auto / auto 1fr; height: auto; margin: 2px; padding: 5px; gap: 3px; }
+.touch .dme h2 { font-size: 11px; }
+.touch .dme-distance { font-size: 14px; padding: 3px 4px; }
+.touch .sources button { font-size: 12px; min-height: 36px; }
+.touch .knob { width: 30%; height: 30%; }
+.touch aside { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; padding: 10px 6px; overflow: visible; }
+.touch .tach { width: 100%; max-width: 172px; }
+.touch input[type=range] { min-height: 32px; }
+.touch #touch { display: flex; justify-content: space-between; gap: 14px; touch-action: none; }
+#touch-left { flex: 1; max-width: 230px; display: grid; grid-template: 40px 34px 1fr / 40px 1fr 1fr; gap: 5px; }
+#touch-left button { min-height: 0; padding: 0 2px; font-size: 13px; line-height: 1.15; }
+#touch-left .rudder { font-size: 14px; font-weight: 700; }
+#touch-left button.on { background: #ff9a2e; color: #16181a; border-color: #ff9a2e; }
+#touch-throttle { grid-row: 1 / -1; writing-mode: vertical-lr; direction: rtl; width: 40px; height: 160px; margin: 0; }
+#touch-brakes { grid-column: 2 / -1; }
+#stick { flex: none; position: relative; width: 160px; height: 160px; border-radius: 50%; background: #23272a; border: 2px solid #6b7277; touch-action: none; }
+#stick i { position: absolute; inset: 29%; border-radius: 50%; background: #ff9a2e; }
+@media (orientation: landscape) {
+  .touch #app { grid-template: auto minmax(0, 1fr) / 168px minmax(0, 1fr) 150px; }
+  .touch header { grid-column: 1 / -1; }
+  .touch header button { min-height: 28px; padding: 1px 9px; }
+  .touch #touch { display: contents; }
+  .touch #panel { grid-area: 2 / 2; }
+  .touch #touch-left { grid-area: 2 / 1; align-self: end; height: 210px; max-width: none; }
+  .touch #touch-left .rudder { font-size: 13px; }
+  .touch #stick { grid-area: 2 / 3; align-self: end; width: 150px; height: 150px; }
+  .touch #touch-throttle { height: 210px; }
+  .touch #gauges { --size: min((100vw - 344px) / 4, (100dvh - 46px) / 2); grid-template-columns: repeat(4, var(--size)); }
+  .touch .gauge { grid-column: auto; }
+  .touch .gauge.nav { order: 0; }
+  /* Distance and marker lights stay in view above the joystick. */
+  .touch .radio.dme { position: fixed; top: 40px; right: max(6px, env(safe-area-inset-right)); width: 150px; height: 112px; margin: 0; }
 }

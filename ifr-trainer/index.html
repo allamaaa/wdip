@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>IFR Trainer</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="./src/app/style.css">
 </head>
 <body>
@@ -16,13 +16,16 @@
     <button id="new" type="button">New flight</button>
     <button id="keys" type="button">Keys</button>
   </header>
-  <main><div id="six">
+  <div id="panel">
+  <main><div id="gauges">
     <div class="gauge"><canvas id="airspeed" role="img"></canvas></div>
     <div class="gauge"><canvas id="attitude" role="img"></canvas></div>
     <div class="gauge"><canvas id="altimeter" role="img"></canvas><button id="setting-knob" class="knob" type="button" aria-label="Altimeter setting knob"></button></div>
+    <div class="gauge nav"><canvas id="nav1-indicator" role="img"></canvas><button id="obs1-knob" class="knob" type="button" aria-label="NAV 1 course knob"></button></div>
     <div class="gauge"><canvas id="turn" role="img"></canvas></div>
     <div class="gauge"><canvas id="heading" role="img"></canvas><button id="heading-knob" class="knob" type="button" aria-label="Heading indicator realign knob"></button></div>
     <div class="gauge"><canvas id="vertical" role="img"></canvas></div>
+    <div class="gauge nav"><canvas id="nav2-indicator" role="img"></canvas><button id="obs2-knob" class="knob" type="button" aria-label="NAV 2 course knob"></button></div>
   </div></main>
   <aside>
     <div class="tach"><canvas id="tachometer" role="img"></canvas></div>
@@ -34,6 +37,16 @@
     <div class="fuel"><span>Fuel, gallons</span><span>L <output id="fuel-left"></output></span><span>R <output id="fuel-right"></output></span></div>
     <div class="yoke"><span>Yoke and rudder</span><svg viewBox="-54 -54 108 126" aria-hidden="true"><rect x="-50" y="-50" width="100" height="100" /><path d="M0-50V50M-50 0H50M-50 62H50" /><circle id="yoke-dot" r="6" /><circle id="rudder-dot" cy="62" r="5" /></svg><b id="brake-light">Brakes</b></div>
   </aside>
+  </div>
+  <div id="touch">
+    <div id="touch-left">
+      <input id="touch-throttle" type="range" min="0" max="1" step="0.01" aria-label="Throttle">
+      <button id="touch-trim-down" type="button">Trim down</button><button id="touch-trim-up" type="button">Trim up</button>
+      <button id="touch-brakes" type="button">Brakes</button>
+      <button id="touch-rudder-left" class="rudder" type="button">Left rudder</button><button id="touch-rudder-right" class="rudder" type="button">Right rudder</button>
+    </div>
+    <div id="stick" role="img" aria-label="Joystick for the yoke"><i></i></div>
+  </div>
 </div>
 
 <dialog id="start-dialog">
@@ -42,7 +55,7 @@
     <p class="notice" id="notice"></p>
     <p id="load-status" role="status">Loading navigation data and flight model.</p>
     <div id="start-fields" hidden>
-      <label>Start<select id="start-kind"><option value="air">In the air: 3,000 ft, 100 kt</option><option value="ground">On the runway, idling</option></select></label>
+      <label>Start<select id="start-kind"><option value="approach">Localizer, 3 NM before the FAF</option><option value="air">Over the runway: 3,000 ft, 100 kt</option><option value="ground">On the runway, idling</option></select></label>
       <label>Runway<select id="start-runway"></select></label>
       <label>Wind from, degrees true<input id="wind-from" type="number" min="0" max="360" step="1" value="0" required></label>
       <label>Wind speed, knots<input id="wind-speed" type="number" min="0" max="50" step="1" value="0" required></label>

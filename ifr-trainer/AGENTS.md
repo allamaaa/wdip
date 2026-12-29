@@ -50,6 +50,9 @@ Work on one milestone at a time. Stop after each and wait for the owner's explic
   positions are yoke back, yoke right, right pedal, nose-up trim. JSBSim uses other signs: only `src/sim/flightModel.ts` knows them.
 - Wind is given as the direction it blows FROM, relative to true north.
 - Instruments read `FlightState.sensors` only. `FlightState.truth` is for tests, scenery and crash detection.
+- Radio signals are the one exception: `src/nav/signals.ts` stands for the radio waves and gets the true position of the antennas. Receivers,
+  indicators and the autopilot see only its results (`NavReading`), never a position.
+- Needle deflections are fractions of full scale. Positive is right and up. A needle points to where the aircraft must go.
 - After a change to `public/aircraft/kestrel170/`, record the native reference again (README, "Check") and run `npm run flight:report`.
 - Code in `src/` runs in the browser and must not import Node modules. Code in `tools/` runs in Node at build time.
 - TypeScript runs directly under Node's type stripping: no enums, namespaces or parameter properties; relative

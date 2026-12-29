@@ -1,6 +1,8 @@
 import type { LatLon } from "../geo/geodesy.ts";
 import { Compass } from "../instruments/compass.ts";
 import { SixPack, type SixPackReading } from "../instruments/sixPack.ts";
+import { Radios, type RadioSettings } from "../nav/radios.ts";
+import type { Stations } from "../nav/stations.ts";
 import type { DegMag, VariationEastDeg } from "../units/angles.ts";
 import { MAX_TOUCHDOWN_SINK_FPM, type AircraftSource } from "./aircraft.ts";
 import { FlightModel, STEP_SEC, type Controls, type FlightState, type Runtime, type Start, type Weather } from "./flightModel.ts";
@@ -9,36 +11,45 @@ import { PilotControls, type Action } from "./pilotControls.ts";
 /** A slow frame is not caught up beyond this, so a stalled browser tab slows the flight instead of freezing it. */
 const MAX_CATCH_UP_SEC = 0.1;
 
+/** What surrounds the aircraft and does not change during a flight. */
+export interface World {
+  readonly variationAt: (at: LatLon) => VariationEastDeg;
+  readonly stations: Stations;
+}
+
 export type Status = "running" | "paused" | "crashed";
 
 /** One flight: the aircraft, its instruments and the pilot's controls, advanced together in fixed steps. */
 export class Session {
   readonly controls: PilotControls;
   readonly sixPack: SixPack;
+  readonly radios: Radios;
   readonly #model: FlightModel;
-  readonly #variationAt: (at: LatLon) => VariationEastDeg;
+  readonly #world: World;
   readonly #compass = new Compass();
   #state: FlightState;
   #status: Status = "running";
   #pendingSec = 0;
 
-  private constructor(model: FlightModel, controls: Controls, variationAt: (at: LatLon) => VariationEastDeg) {
+  private constructor(model: FlightModel, controls: Controls, world: World, radios: RadioSettings) {
     this.#model = model;
-    this.#variationAt = variationAt;
+    this.#world = world;
     this.#state = model.read();
     this.controls = new PilotControls(controls);
-    this.sixPack = new SixPack(this.#state.sensors, this.#state.truth.position, variationAt(this.#state.truth.position));
+    this.sixPack = new SixPack(this.#state.sensors, this.#state.truth.position, world.variationAt(this.#state.truth.position));
+    this.radios = new Radios(radios, world.stations);
+    // Long enough for the needles to settle: the receivers were on before the flight.
+    this.radios.update(this.#state.truth, 60);
   }
 
   static async begin(
-    runtime: Runtime, aircraft: AircraftSource, start: Start, weather: Weather,
-    variationAt: (at: LatLon) => VariationEastDeg, seed: number,
+    runtime: Runtime, aircraft: AircraftSource, start: Start, weather: Weather, world: World, radios: RadioSettings, seed: number,
   ): Promise<Session> {
     const controls: Controls = {
       yokePitch: 0, yokeRoll: 0, rudder: 0, throttle: 0, mixture: 1, flapsDeg: 0, pitchTrim: 0, brakes: 0,
     };
     const model = await FlightModel.create(runtime, aircraft, start, weather, controls, { seed });
-    return new Session(model, start.kind === "air" ? model.trimmedControls(controls) : controls, variationAt);
+    return new Session(model, start.kind === "air" ? model.trimmedControls(controls) : controls, world, radios);
   }
 
   get status(): Status {
@@ -72,7 +83,9 @@ export class Session {
     this.#state = this.#model.read();
     const { sensors, truth } = this.#state;
     this.sixPack.update(sensors, truth.position, STEP_SEC);
-    this.#compass.update(sensors, this.sixPack.read().airspeedKt, this.#variationAt(truth.position), STEP_SEC);
+    this.#compass.update(sensors, this.sixPack.read().airspeedKt, this.#world.variationAt(truth.position), STEP_SEC);
+    // The antennas are where the aircraft really is. Everything after them sees only the received signals.
+    this.radios.update(truth, STEP_SEC);
     const hardLanding = !before.wheelsOnGround && truth.wheelsOnGround && before.verticalSpeedFpm < -MAX_TOUCHDOWN_SINK_FPM;
     if (truth.structureContact || hardLanding) this.#status = "crashed";
   }

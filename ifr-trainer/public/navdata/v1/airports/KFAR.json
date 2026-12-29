@@ -2025,8 +2025,8 @@
      "amendmentDate": "2026-09-03",
      "transcribedFromCycle": "2613",
      "transcribedBy": "Claude (AI), read by eye from the rendered FAA PDF",
-     "verified": false,
-     "unverifiedReason": "no person has checked it against the chart yet"
+     "verified": true,
+     "unverifiedReason": null
     }
    },
    "availability": {
@@ -2325,8 +2325,8 @@
      "amendmentDate": "2026-09-03",
      "transcribedFromCycle": "2613",
      "transcribedBy": "Claude (AI), read by eye from the rendered FAA PDF",
-     "verified": false,
-     "unverifiedReason": "no person has checked it against the chart yet"
+     "verified": true,
+     "unverifiedReason": null
     }
    },
    "availability": {

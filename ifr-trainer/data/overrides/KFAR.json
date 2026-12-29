@@ -8,7 +8,7 @@
       "amendmentDate": "2026-09-03",
       "transcribedFromCycle": "2613",
       "transcribedBy": "Claude (AI), read by eye from the rendered FAA PDF",
-      "verification": null,
+      "verification": { "verifiedBy": "project owner", "date": "2026-12-29", "cycle": "2613", "amendment": "0F" },
       "approaches": [
         {
           "procedures": ["I18", "L18"],

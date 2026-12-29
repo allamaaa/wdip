@@ -136,3 +136,16 @@ Stop after each, show me how to run it, and wait for my OK.
 
 ## Not in scope now
 Tutorials, scoring, ATC, traffic, multiplayer, GPS/RNAV units, glass cockpit, automatic airport generation, taxiways.
+
+---
+
+# Amendments by the owner
+
+The text above is the original specification. These decisions came later.
+
+| Date | Decision |
+| --- | --- |
+| 2026-12-29 | Phones: an on-screen joystick for the yoke, and buttons to tap for the rudder. The specification had only desktop computers. |
+| 2026-12-29 | The engine calibrated in Milestone 2 is accepted. |
+| 2026-12-29 | The five charts transcribed by hand are confirmed for cycle 2613. |
+| 2026-12-29 | The simulator will not be sold. |

@@ -1,20 +1,27 @@
 import createJsbsim from "@0x62/jsbsim-wasm/wasm/module";
 import wasmUrl from "@0x62/jsbsim-wasm/wasm/binary?url";
-import { geodesicDirect, geodesicInverse, type LatLon } from "../geo/geodesy.ts";
+import { geodesicDirect, geodesicInverse } from "../geo/geodesy.ts";
 import { fetchFrom, loadNavData, PRACTICE_NOTICE, requireValue, type NavData } from "../navdata/index.ts";
 import { variationModel } from "../navdata/variation.ts";
 import { FLAP_DETENTS_DEG, FUEL_LB_PER_GALLON, fetchAircraft, type AircraftSource } from "../sim/aircraft.ts";
+import type { NavName, RadioSettings } from "../nav/radios.ts";
+import { approachStart, startRadios } from "../nav/start.ts";
+import { buildStations } from "../nav/stations.ts";
 import type { Start, Turbulence, Weather } from "../sim/flightModel.ts";
 import type { Action } from "../sim/pilotControls.ts";
-import { Session } from "../sim/session.ts";
-import { degTrue, type VariationEastDeg } from "../units/angles.ts";
+import { Session, type World } from "../sim/session.ts";
+import { degTrue } from "../units/angles.ts";
 import { feetMsl, meters } from "../units/quantity.ts";
 import {
   airspeedDial, ALTIMETER_KNOB_STEP, altimeterDial, attitudeDial, headingDial, tachometerDial, turnCoordinatorDial, verticalSpeedDial,
 } from "./gauges/dials.ts";
 import { Gauge } from "./gauges/gauge.ts";
-import { ACTION_NAMES, ACTIONS, assignKey, DEFAULT_KEYS, Keyboard, keyLabel, parseKeyMap, type KeyMap } from "./keys.ts";
+import { navDial } from "./gauges/navDials.ts";
+import { IdentAudio } from "./identAudio.ts";
+import { ACTION_NAMES, ACTIONS, assignKey, DEFAULT_KEYS, isTextEntry, Keyboard, keyLabel, parseKeyMap, type KeyMap } from "./keys.ts";
 import { makeKnob } from "./knob.ts";
+import { RadioPanel } from "./radioPanel.ts";
+import { makeHoldButton, makeStick, watchForTouch } from "./touch.ts";
 
 const AIR_START_ALTITUDE = feetMsl(3000);
 const AIR_START_KT = 100;
@@ -36,20 +43,22 @@ const message = (value: string): void => show("message", value);
 
 // --- Data ------------------------------------------------------------------------------------------------------------
 
-interface Loaded { readonly nav: NavData; readonly aircraft: AircraftSource; readonly variationAt: (at: LatLon) => VariationEastDeg }
+interface Loaded { readonly nav: NavData; readonly aircraft: AircraftSource; readonly world: World }
 let loaded: Loaded | null = null;
 let session: Session | null = null;
-let begin: (() => Promise<Session>) | null = null;
+let begin: ((radios: RadioSettings | null) => Promise<Session>) | null = null;
 
 const thresholds = (nav: NavData) => [...nav.airports.values()].flatMap((airport) => airport.runways.flatMap((runway) =>
   runway.ends.map((end, i) => ({ airport, end, opposite: runway.ends[i === 0 ? 1 : 0] }))));
 
 async function load(): Promise<void> {
   const [nav, aircraft] = await Promise.all([loadNavData(fetchFrom("./navdata/v1/")), fetchAircraft("./aircraft/kestrel170/")]);
-  loaded = { nav, aircraft, variationAt: variationModel(nav.waypoints) };
+  loaded = { nav, aircraft, world: { variationAt: variationModel(nav.waypoints), stations: buildStations(nav) } };
   const runways = select("start-runway");
   for (const { airport, end } of thresholds(nav)) runways.add(new Option(`${airport.ident} runway ${end.ident}`, end.key));
   runways.value = "runway:KGFK/35L";
+  runways.addEventListener("change", offerApproach);
+  offerApproach();
   const { cycle, effectiveDate, expirationDate } = nav.manifest;
   const expired = Date.now() >= Date.parse(`${expirationDate}T09:01:00Z`);
   show("cycle", `FAA data cycle ${cycle}, valid ${effectiveDate} to ${expirationDate}${expired ? " (expired)" : ""}.`);
@@ -58,19 +67,33 @@ async function load(): Promise<void> {
   button("start").disabled = false;
 }
 
+/** The start on the localizer exists only for runways with an ILS approach. */
+function offerApproach(): void {
+  const kind = select("start-kind"), option = kind.querySelector<HTMLOptionElement>("option[value=approach]");
+  if (!loaded || !option) return;
+  option.disabled = approachStart(loaded.nav, select("start-runway").value) === null;
+  if (option.disabled && option.selected) kind.value = "air";
+}
+
 /** Reads the start screen. The flight can be repeated from the result. */
-function chosenStart({ nav }: Loaded): { start: Start; weather: Weather } {
+function chosenStart({ nav, world }: Loaded): { start: Start; weather: Weather; radios: RadioSettings } {
   const chosen = thresholds(nav).find(({ end }) => end.key === select("start-runway").value);
   if (!chosen) throw new Error("unknown runway");
   const threshold = requireValue(chosen.end.landingThreshold, "threshold");
   const { initialBearing: bearing } = geodesicInverse(threshold, requireValue(chosen.opposite.landingThreshold, "opposite threshold"));
   const groundElevation = feetMsl(requireValue(chosen.end.thresholdElevationFtMsl, "threshold elevation"));
   const position = geodesicDirect(threshold, bearing, meters(30));
-  const common = { position, headingTrue: bearing, groundElevation };
+  const common = { position, headingTrue: bearing, groundElevation }, kind = select("start-kind").value;
+  const approach = kind === "approach" ? approachStart(nav, chosen.end.key) : null;
+  if (kind === "approach" && !approach) throw new Error("this runway has no ILS approach");
+  const localizer = chosen.airport.localizers.find((l) => l.runwayEnd === chosen.end.key)?.ident ?? null;
   return {
-    start: select("start-kind").value === "ground"
+    radios: startRadios(world.stations, approach?.position ?? position, localizer),
+    start: kind === "ground"
       ? { ...common, kind: "ground" }
-      : { ...common, kind: "air", altitude: AIR_START_ALTITUDE, calibratedKt: AIR_START_KT },
+      : approach
+        ? { kind: "air", position: approach.position, headingTrue: approach.courseTrue, groundElevation, altitude: approach.altitude, calibratedKt: AIR_START_KT }
+        : { ...common, kind: "air", altitude: AIR_START_ALTITUDE, calibratedKt: AIR_START_KT },
     weather: {
       windFromTrue: degTrue(input("wind-from").valueAsNumber), windKt: input("wind-speed").valueAsNumber,
       turbulence: select("turbulence").value as Turbulence, altimeterSettingInHg: input("qnh").valueAsNumber,
@@ -80,10 +103,11 @@ function chosenStart({ nav }: Loaded): { start: Start; weather: Weather } {
 
 // --- Flight ----------------------------------------------------------------------------------------------------------
 
-async function startFlight(): Promise<void> {
+/** @param radios settings to keep, or null for those that belong to the start. */
+async function startFlight(radios: RadioSettings | null): Promise<void> {
   if (!begin) return;
   try {
-    const next = await begin();
+    const next = await begin(radios);
     session?.end();
     session = next;
     keyboard.held.clear();
@@ -123,13 +147,22 @@ const sixPack = [
   new Gauge(canvas("turn"), turnCoordinatorDial), new Gauge(canvas("heading"), headingDial), new Gauge(canvas("vertical"), verticalSpeedDial),
 ];
 const tachometer = new Gauge(canvas("tachometer"), tachometerDial);
+const navIndicators = {
+  nav1: new Gauge(canvas("nav1-indicator"), navDial("NAV 1", true)), nav2: new Gauge(canvas("nav2-indicator"), navDial("NAV 2", false)),
+};
+const radioPanel = new RadioPanel(() => session?.radios ?? null);
+element("gauges", HTMLDivElement).append(...radioPanel.elements);
+const identAudio = new IdentAudio();
+const SILENT: ReadonlySet<NavName> = new Set();
 
 makeKnob(button("setting-knob"), (detents) => {
   if (session) session.sixPack.setAltimeter(session.sixPack.read().altimeterSettingInHg + detents * ALTIMETER_KNOB_STEP);
 });
+makeKnob(button("obs1-knob"), (detents) => session?.radios.nav1.turnObs(detents));
+makeKnob(button("obs2-knob"), (detents) => session?.radios.nav2.turnObs(detents));
 makeKnob(button("heading-knob"), (detents) => session?.sixPack.turnHeadingCard(detents));
 
-for (const [id, lever] of [["throttle", "throttle"], ["mixture", "mixture"], ["trim", "pitchTrim"]] as const) {
+for (const [id, lever] of [["throttle", "throttle"], ["touch-throttle", "throttle"], ["mixture", "mixture"], ["trim", "pitchTrim"]] as const) {
   input(id).addEventListener("input", () => session?.controls.set({ [lever]: input(id).valueAsNumber }));
 }
 const flapButtons = FLAP_DETENTS_DEG.map((deg) => {
@@ -142,8 +175,19 @@ const flapButtons = FLAP_DETENTS_DEG.map((deg) => {
 element("flap-buttons", HTMLDivElement).append(...flapButtons);
 // Keys must keep flying the aircraft after a click on the panel.
 element("app", HTMLDivElement).addEventListener("pointerup", () => {
-  setTimeout(() => { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); });
+  setTimeout(() => {
+    const focused = document.activeElement;
+    if (focused instanceof HTMLElement && !isTextEntry(focused)) focused.blur();
+  });
 });
+
+watchForTouch(() => document.documentElement.classList.add("touch"));
+makeStick(element("stick", HTMLDivElement), (stick) => { if (session) session.controls.stick = stick; });
+for (const [id, action] of [
+  ["touch-rudder-left", "rudderLeft"], ["touch-rudder-right", "rudderRight"], ["touch-brakes", "brakes"],
+  ["touch-trim-down", "trimNoseDown"], ["touch-trim-up", "trimNoseUp"],
+] as const) makeHoldButton(button(id), keyboard.held, action);
+element("touch", HTMLDivElement).addEventListener("contextmenu", (event) => event.preventDefault());
 
 const twoDigits = (n: number): string => String(Math.floor(n)).padStart(2, "0");
 let describedAt = 0;
@@ -152,9 +196,14 @@ function draw(now: number, s: Session): void {
   const r = s.instruments(), { sensors, timeSec } = s.state, c = s.controls.current;
   for (const gauge of sixPack) gauge.draw(r);
   tachometer.draw(sensors.engineRpm);
+  for (const name of ["nav1", "nav2"] as const) {
+    const { reading, settings } = s.radios[name];
+    navIndicators[name].draw({ reading, obs: settings.obs });
+  }
+  radioPanel.draw();
   show("compass", r.compass === null ? "---" : String(Math.round(r.compass) || 360).padStart(3, "0"));
   show("clock", `${twoDigits(timeSec / 3600)}:${twoDigits((timeSec / 60) % 60)}:${twoDigits(timeSec % 60)}`);
-  for (const [id, value] of [["throttle", c.throttle], ["mixture", c.mixture], ["trim", c.pitchTrim]] as const) {
+  for (const [id, value] of [["throttle", c.throttle], ["touch-throttle", c.throttle], ["mixture", c.mixture], ["trim", c.pitchTrim]] as const) {
     if (document.activeElement !== input(id) || keyboard.held.size) input(id).valueAsNumber = value;
   }
   show("throttle-value", `${Math.round(c.throttle * 100)}%`);
@@ -178,6 +227,12 @@ function draw(now: number, s: Session): void {
     say("turn", `Turn rate ${r.turnRateDegSec.toFixed(1)} degrees per second, ball ${r.ballDeg.toFixed(0)}`);
     say("heading", `Heading ${r.headingIndicated.toFixed(0)} degrees`);
     say("vertical", `Vertical speed ${r.verticalSpeedFpm.toFixed(0)} feet per minute`);
+    for (const name of ["nav1", "nav2"] as const) {
+      const { reading: n, settings } = s.radios[name], dots = (v: number, plus: string, minus: string): string => `${Math.abs(v * 5).toFixed(1)} dots ${v < 0 ? minus : plus}`;
+      say(`${name}-indicator`, `${name === "nav1" ? "NAV 1" : "NAV 2"} course ${settings.obs.toFixed(0)}, `
+        + (n.navFlag ? "NAV flag" : `needle ${dots(n.lateral, "right", "left")}${n.toFrom ? `, ${n.toFrom}` : ""}`)
+        + (name === "nav2" ? "" : n.glideslopeFlag ? ", glideslope flag" : `, glideslope ${dots(n.vertical, "up", "down")}`));
+    }
     say("tachometer", `Engine ${sensors.engineRpm.toFixed(0)} RPM`);
   }
 }
@@ -188,6 +243,7 @@ function frame(now: number): void {
     try {
       session.advance(previous === null ? 0 : (now - previous) / 1000, keyboard.held);
       draw(now, session);
+      identAudio.update(session.radios, session.status === "running" ? radioPanel.listening : SILENT);
       if (session.status === "crashed") message("The aircraft struck the ground. Reset the flight or start a new one.");
     } catch (error) {
       session = null;
@@ -206,13 +262,13 @@ startDialog.addEventListener("cancel", (event) => { if (!session) event.preventD
 element("start-form", HTMLFormElement).addEventListener("submit", (event) => {
   event.preventDefault();
   if (!loaded) return;
-  const { aircraft, variationAt } = loaded, { start, weather } = chosenStart(loaded);
+  const { aircraft, world } = loaded, { start, weather, radios } = chosenStart(loaded);
   // A new seed gives new turbulence on every flight.
-  begin = () => Session.begin({ wasmUrl, module: createJsbsim }, aircraft, start, weather, variationAt, 1 + Math.floor(Math.random() * 1e6));
-  void startFlight();
+  begin = (kept) => Session.begin({ wasmUrl, module: createJsbsim }, aircraft, start, weather, world, kept ?? radios, 1 + Math.floor(Math.random() * 1e6));
+  void startFlight(null);
 });
 button("pause").addEventListener("click", () => setPaused(session?.status === "running"));
-button("reset").addEventListener("click", () => void startFlight());
+button("reset").addEventListener("click", () => void startFlight(session?.radios.settings ?? null));
 button("new").addEventListener("click", () => { setPaused(true); startDialog.showModal(); });
 
 let waiting: Action | null = null;

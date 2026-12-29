@@ -3,7 +3,8 @@
 A browser-based instrument flight simulator for KGFK (Grand Forks) and KFAR (Fargo).
 **For simulator practice only. Never use it for real-world navigation.**
 
-State: Milestone 2. The aircraft can be flown on a 2D six-pack over flat ground. There are no radios, scenery or autopilot yet. See
+State: Milestone 3. The aircraft can be flown on 2D instruments over flat ground, with working radios and ILS approaches. There is no scenery
+or autopilot yet. See
 `PROGRESS.md` for what is implemented, tested and unverified, `SPEC.md` for the complete specification, and `AGENTS.md` for the engineering rules.
 
 ## Install
@@ -37,11 +38,21 @@ Or the production build: `npm run build`, then `npm run preview`. It needs a web
 Every key can be changed under "Keys". Levers move with the mouse. Knobs turn with the mouse wheel, by dragging, or by clicking their
 left or right side.
 
+**Radios.** The upper frequency is active, the lower one is standby, and the arrows swap them. The outer ring of the knob changes the MHz of the
+standby frequency and the center the kHz. Or select the standby frequency, type a new one and press Enter. "Ident" plays the Morse
+identifier. NAV 1 / NAV 2 below "DME" selects the receiver for the distance. The knob on a course indicator sets its course.
+
+**Phones and tablets.** The joystick moves the yoke: pull it down to raise the nose. Tap a rudder button for a small push, or hold it for more.
+Throttle, trim and brakes are beside it. Scroll the panel for the radios, flaps and mixture.
+
+**To fly ILS 35L at KGFK:** choose "Localizer, 3 NM before the FAF" and runway 35L. NAV 1 is already on 109.10. Hold 2,600 ft until the
+glideslope needle comes down to the center, then descend at about 450 ft/min at 90 kt. In calm air the heading is 357.
+
 ## Check
 
 ```sh
 npm run check          # type check, tests, production build
-npm run flight:report  # flies the performance tests and prints the table of PROGRESS.md
+npm run flight:report  # flies the performance tests and ILS approaches, and prints the tables of PROGRESS.md
 ```
 
 This works offline: the FAA records that the tests and the build need are committed in `data/extracts/`.
@@ -90,8 +101,8 @@ What can stop it, on purpose:
 ## Confirm a transcription
 
 Some procedures are not in any FAA data set, and were read from the charts by hand (`data/overrides/`). Each is marked
-unverified until a person compares it with the chart. To confirm one, open the PDF in `public/navdata/v1/plates/`, compare every
-leg, and replace `"verification": null` of that chart with
+unverified until a person compares it with the chart. All five are confirmed for cycle 2613. To confirm one, open the PDF in `public/navdata/v1/plates/`, compare every
+leg, and set `"verification"` of that chart to
 
 ```json
 "verification": { "verifiedBy": "your name", "date": "2027-01-02", "cycle": "2613", "amendment": "12E" }
@@ -114,10 +125,11 @@ public/aircraft/      the aircraft, as JSBSim model files
 src/navdata/          data schema (v1), browser loader, magnetic variation
 src/sim/              flight model, controls and flight session
 src/instruments/      six-pack and compass
-src/app/              the page: gauges, keys, knobs
+src/nav/              radio signals, receivers, tuning, Morse, approach start
+src/app/              the page: gauges, radio panel, keys, knobs, touch controls, sound
 site/                 progress website
 tools/pipeline/       fetch, extract, build, verify
-tools/flight/         test pilot and performance report
+tools/flight/         test pilots, performance and approach report
 tools/reference/      records the native JSBSim reference
 tests/unit, tests/data, tests/sim   tests of the parts, of the complete data, and of the flight
 ```

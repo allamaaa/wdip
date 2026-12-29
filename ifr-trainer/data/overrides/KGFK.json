@@ -8,7 +8,7 @@
       "amendmentDate": "2025-06-12",
       "transcribedFromCycle": "2613",
       "transcribedBy": "Claude (AI), read by eye from the rendered FAA PDF",
-      "verification": null,
+      "verification": { "verifiedBy": "project owner", "date": "2026-12-29", "cycle": "2613", "amendment": "12E" },
       "approaches": [
         {
           "procedures": ["I35L", "L35L"],
@@ -87,7 +87,7 @@
       "amendmentDate": "2024-12-26",
       "transcribedFromCycle": "2613",
       "transcribedBy": "Claude (AI), read by eye from the rendered FAA PDF",
-      "verification": null,
+      "verification": { "verifiedBy": "project owner", "date": "2026-12-29", "cycle": "2613", "amendment": "13B" },
       "approaches": [
         {
           "procedures": ["B17R"],
@@ -182,7 +182,7 @@
       "amendmentDate": "2024-12-26",
       "transcribedFromCycle": "2613",
       "transcribedBy": "Claude (AI), read by eye from the rendered FAA PDF",
-      "verification": null,
+      "verification": { "verifiedBy": "project owner", "date": "2026-12-29", "cycle": "2613", "amendment": "6C" },
       "approaches": [
         {
           "procedures": ["S17R"],
@@ -319,7 +319,7 @@
       "amendmentDate": "2024-12-26",
       "transcribedFromCycle": "2613",
       "transcribedBy": "Claude (AI), read by eye from the rendered FAA PDF",
-      "verification": null,
+      "verification": { "verifiedBy": "project owner", "date": "2026-12-29", "cycle": "2613", "amendment": "7C" },
       "approaches": [
         {
           "procedures": ["S35L"],

@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-29T19:20Z",
-  "headline": "Milestone 2 is ready for you to fly",
-  "summary": "The aircraft flies on six instruments with keyboard and mouse. There is no view outside, radio or autopilot yet. Milestone 3 starts when you approve it.",
-  "current": 2,
+  "updated": "2026-12-29T19:50Z",
+  "headline": "Milestone 3 is ready: fly ILS 35L",
+  "summary": "The radios, course indicators, glideslope, DME and marker lights work, and on a phone you fly with a joystick and rudder buttons. There is no view outside or autopilot yet.",
+  "current": 3,
   "fraction": 1,
   "build": "sim/index.html",
   "milestones": [
@@ -41,51 +41,56 @@
   ],
   "tasks": [
     {
-      "name": "Flight model at a fixed 120 Hz",
+      "name": "NAV 1 and NAV 2 with course indicators, glideslope and flags",
       "state": "done",
-      "note": "Matches the native build of JSBSim through 90 seconds of maneuvers in wind"
+      "note": "Built from the FAA's own positions, courses and widths. The back course reads in reverse, as in a real aircraft."
     },
     {
-      "name": "Six-pack: airspeed, attitude, altimeter, turn, heading, vertical speed",
+      "name": "DME, marker lights and Morse identifiers",
       "state": "done",
-      "note": "Driven by simulated sensors, so the heading indicator drifts and the vertical speed lags"
+      "note": "The DME reads 7.0 at the outer marker of ILS 35L, where the chart says 6.9"
     },
     {
-      "name": "Keyboard controls and 2D panel",
+      "name": "Radio panel",
       "state": "done",
-      "note": "Every key can be changed, and every control also works with the mouse"
+      "note": "Tune by wheel, drag, click or typing. Invalid frequencies are refused."
     },
     {
-      "name": "Flight tests: stall, climb and cruise",
+      "name": "Joystick and rudder buttons for phones",
       "state": "done",
-      "note": "Climb matches because the engine power was adjusted to it. Takeoff roll is a third too long."
+      "note": "Checked on an emulated phone only. Tell me how it feels on yours."
     },
     {
-      "name": "Milestone 3: radios, CDIs, glideslope, DME and markers",
+      "name": "ILS approaches flown on instruments alone",
+      "state": "done",
+      "note": "By a test pilot that sees only the panel, at all three ILS runways, in calm air and crosswind"
+    },
+    {
+      "name": "Milestone 4: autopilot and flight director",
       "state": "next",
       "note": "Waits for your approval"
     }
   ],
   "figures": [
     {
-      "value": "284",
+      "value": "339",
       "label": "automated tests passing",
-      "note": "218 of them from Milestone 1"
+      "note": "55 of them new in Milestone 3"
     },
     {
-      "value": "55 / 49 kt",
-      "label": "stall speed at 2,400 lb, flaps up / down",
-      "note": "Published for a Cessna 172P: 51 / 46"
+      "value": "8 ft",
+      "label": "farthest from the centerline at 200 ft, on instruments only",
+      "note": "Calm air and 15 kt crosswind, 9 approaches"
     },
     {
-      "value": "693 ft/min",
-      "label": "climb at 2,400 lb near sea level",
-      "note": "Published: 700. Engine power was adjusted to reach it."
+      "value": "0.15",
+      "label": "largest needle deflection in those approaches, full scale is 1",
+      "note": "The FAA's test standard allows 0.75"
     },
     {
-      "value": "127 kt",
-      "label": "top speed at 2,400 lb near sea level",
-      "note": "Published: 123"
+      "value": "0.61",
+      "label": "largest deflection in moderate turbulence",
+      "note": "3 approaches with a 15 kt wind"
     },
     {
       "value": "249",
@@ -100,23 +105,27 @@
   ],
   "owner": [
     {
-      "title": "Fly it and approve Milestone 2",
-      "detail": "Tell me how the controls feel. Their speeds are my choice, and no pilot has tried them yet."
+      "title": "Fly ILS 35L and approve Milestone 3",
+      "detail": "Choose \"Localizer, 3 NM before the FAF\". Hold 2,600 ft until the glideslope needle centers, then descend at about 450 ft/min. On a phone, tell me how the joystick feels."
     },
     {
-      "title": "Accept the adjusted engine",
-      "detail": "The original aircraft file has too much power and a weak propeller. I lowered the power until the climb matched the published 700 ft/min, which still leaves 186 hp from an engine rated at 160. Better propeller data would fix it properly."
+      "title": "Autopilot or scenery next?",
+      "detail": "Your specification puts the autopilot next and the view outside after it, as Milestone 5. I can swap them if you want to see the world sooner."
     },
     {
       "title": "Keep the compass readout?",
       "detail": "It is not in your specification. Without it, the drifting heading indicator could not be realigned."
-    },
-    {
-      "title": "Check five transcribed charts",
-      "detail": "KGFK ILS/LOC 35L, LOC BC 17R, VOR 17R, VOR 35L, and KFAR ILS/LOC 18 are not in the FAA data, so they were read from the charts by hand. They stay marked unverified until you compare them."
     }
   ],
   "log": [
+    {
+      "time": "2026-12-29T19:50Z",
+      "text": "Milestone 3 is complete. ILS 35L can be flown on this page, on a computer or a phone."
+    },
+    {
+      "time": "2026-12-29T19:25Z",
+      "text": "Milestone 3 started. You approved the engine, the five transcribed charts, and Milestone 2."
+    },
     {
       "time": "2026-12-29T19:20Z",
       "text": "Milestone 2 is complete. The simulator can be flown on this page."

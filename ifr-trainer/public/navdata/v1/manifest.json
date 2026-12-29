@@ -45,13 +45,13 @@
  "files": [
   {
    "path": "airports/KGFK.json",
-   "sha256": "c9406c3152f1a7fb39c885825e3b5769f19d228c308d101a9c4d881f9d8ae722",
-   "bytes": 150016
+   "sha256": "0e9ceb7d614bb3199e2087c13afca6ec3c630f4b67121344fbe953db575dbcd7",
+   "bytes": 149791
   },
   {
    "path": "airports/KFAR.json",
-   "sha256": "a2c639a23d3d610b9ed650abdc3fdc9a7f3a8aa08da785c424c7eae1438996ed",
-   "bytes": 121027
+   "sha256": "d0fb87bcde83bba6b16fe3935c46c0ce01609fb4738bf726b4d5977c52515f89",
+   "bytes": 120937
   },
   {
    "path": "navaids.json",

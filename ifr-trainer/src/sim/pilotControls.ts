@@ -19,13 +19,23 @@ const RECENTER_PER_SEC = 2.5;
 const THROTTLE_PER_SEC = 0.3;
 const TRIM_PER_SEC = 0.04;
 const BRAKES_PER_SEC = 2;
+/** The yoke follows a joystick this fast: quicker than any useful input, but it cannot jump. */
+const STICK_PER_SEC = 4;
 
 const towards = (value: number, target: number, step: number): number =>
   value < target ? Math.min(target, value + step) : Math.max(target, value - step);
 
-/** Turns held keys into control positions that move smoothly, as a hand would move them. */
+/** Position of a joystick, from -1 to 1. Positive pitch is pulled, positive roll is to the right. */
+export interface Stick { readonly pitch: number; readonly roll: number }
+
+/** Fine near the center, and still full deflection at the edge. */
+export const stickCurve = (x: number): number => 0.35 * x + 0.65 * x ** 3;
+
+/** Turns held keys and the joystick into control positions that move smoothly, as a hand would move them. */
 export class PilotControls {
   #controls: Controls;
+  /** While a joystick is held it moves the yoke, and the yoke keys do nothing. Null when it is released. */
+  stick: Stick | null = null;
 
   constructor(initial: Controls) {
     this.#controls = initial;
@@ -45,10 +55,13 @@ export class PilotControls {
     };
     const lever = (value: number, want: number, perSec: number, low: number): number =>
       want === 0 ? value : towards(value, want > 0 ? 1 : low, perSec * dtSec);
+    const { stick } = this;
     this.#controls = {
       ...c,
-      yokePitch: spring(c.yokePitch, direction("noseUp", "noseDown"), YOKE_PITCH_PER_SEC),
-      yokeRoll: spring(c.yokeRoll, direction("rollRight", "rollLeft"), YOKE_ROLL_PER_SEC),
+      yokePitch: stick ? towards(c.yokePitch, stickCurve(stick.pitch), STICK_PER_SEC * dtSec)
+        : spring(c.yokePitch, direction("noseUp", "noseDown"), YOKE_PITCH_PER_SEC),
+      yokeRoll: stick ? towards(c.yokeRoll, stickCurve(stick.roll), STICK_PER_SEC * dtSec)
+        : spring(c.yokeRoll, direction("rollRight", "rollLeft"), YOKE_ROLL_PER_SEC),
       rudder: spring(c.rudder, direction("rudderRight", "rudderLeft"), RUDDER_PER_SEC),
       throttle: lever(c.throttle, direction("throttleUp", "throttleDown"), THROTTLE_PER_SEC, 0),
       pitchTrim: lever(c.pitchTrim, direction("trimNoseUp", "trimNoseDown"), TRIM_PER_SEC, -1),

@@ -15,19 +15,19 @@ Effective 2026-12-24 to 2027-01-21. For simulator practice only, never for real-
 
 | Airport | Procedure | Chart | Source | Status |
 | --- | --- | --- | --- | --- |
-| KGFK | I35L | ILS OR LOC RWY 35L | transcribed, UNVERIFIED | available |
-| KGFK | L35L | ILS OR LOC RWY 35L | transcribed, UNVERIFIED | available |
+| KGFK | I35L | ILS OR LOC RWY 35L | transcribed, verified | available |
+| KGFK | L35L | ILS OR LOC RWY 35L | transcribed, verified | available |
 | KGFK | R09L | RNAV (GPS) RWY 09L | CIFP | disabled: needs RNAV (GPS) equipment, which the simulated aircraft does not have |
 | KGFK | R17L | RNAV (GPS) RWY 17L | CIFP | disabled: needs RNAV (GPS) equipment, which the simulated aircraft does not have |
 | KGFK | R17R | RNAV (GPS) RWY 17R | CIFP | disabled: needs RNAV (GPS) equipment, which the simulated aircraft does not have |
 | KGFK | R27R | RNAV (GPS) RWY 27R | CIFP | disabled: needs RNAV (GPS) equipment, which the simulated aircraft does not have |
 | KGFK | R35L | RNAV (GPS) RWY 35L | CIFP | disabled: needs RNAV (GPS) equipment, which the simulated aircraft does not have |
 | KGFK | R35R | RNAV (GPS) RWY 35R | CIFP | disabled: needs RNAV (GPS) equipment, which the simulated aircraft does not have |
-| KGFK | B17R | LOC BC RWY 17R | transcribed, UNVERIFIED | available |
-| KGFK | S17R | VOR RWY 17R | transcribed, UNVERIFIED | available |
-| KGFK | S35L | VOR RWY 35L | transcribed, UNVERIFIED | available |
-| KFAR | I18 | ILS OR LOC RWY 18 | transcribed, UNVERIFIED | available |
-| KFAR | L18 | ILS OR LOC RWY 18 | transcribed, UNVERIFIED | available |
+| KGFK | B17R | LOC BC RWY 17R | transcribed, verified | available |
+| KGFK | S17R | VOR RWY 17R | transcribed, verified | available |
+| KGFK | S35L | VOR RWY 35L | transcribed, verified | available |
+| KFAR | I18 | ILS OR LOC RWY 18 | transcribed, verified | available |
+| KFAR | L18 | ILS OR LOC RWY 18 | transcribed, verified | available |
 | KFAR | I36 | ILS OR LOC RWY 36 | CIFP | available |
 | KFAR | L36 | ILS OR LOC RWY 36 | CIFP | available |
 | KFAR | R09 | RNAV (GPS) RWY 09 | CIFP | disabled: needs RNAV (GPS) equipment, which the simulated aircraft does not have |
@@ -40,11 +40,11 @@ Effective 2026-12-24 to 2027-01-21. For simulator practice only, never for real-
 
 | Airport | Chart | Amendment | Items | Verified |
 | --- | --- | --- | --- | --- |
-| KFAR | ILS OR LOC RWY 18 | 0F (2026-09-03) | I18, L18 | NO: no person has checked it against the chart yet |
-| KGFK | ILS OR LOC RWY 35L | 12E (2025-06-12) | I35L, L35L | NO: no person has checked it against the chart yet |
-| KGFK | LOC BC RWY 17R | 13B (2024-12-26) | B17R | NO: no person has checked it against the chart yet |
-| KGFK | VOR RWY 17R | 6C (2024-12-26) | S17R | NO: no person has checked it against the chart yet |
-| KGFK | VOR RWY 35L | 7C (2024-12-26) | S35L | NO: no person has checked it against the chart yet |
+| KFAR | ILS OR LOC RWY 18 | 0F (2026-09-03) | I18, L18 | yes |
+| KGFK | ILS OR LOC RWY 35L | 12E (2025-06-12) | I35L, L35L | yes |
+| KGFK | LOC BC RWY 17R | 13B (2024-12-26) | B17R | yes |
+| KGFK | VOR RWY 17R | 6C (2024-12-26) | S17R | yes |
+| KGFK | VOR RWY 35L | 7C (2024-12-26) | S35L | yes |
 
 ## Derived
 

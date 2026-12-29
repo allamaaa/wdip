@@ -44,6 +44,7 @@ footer{font-size:14px;color:var(--soft)}
 #sim div{display:flex;justify-content:space-between;align-items:center;padding:4px 12px;color:#dfe6ec;font-size:14px}
 #sim button{margin:0;min-height:44px;font-size:14px;padding:6px 14px}
 #sim iframe{width:100%;height:100%;border:0}
+@media (pointer:coarse){.mouse{display:none}}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}#figs{grid-template-columns:minmax(0,1fr)}#miles{grid-template-columns:repeat(2,minmax(0,1fr))}#profile{height:210px}}
 </style>
 </head>
@@ -65,7 +66,7 @@ footer{font-size:14px;color:var(--soft)}
 <section class="band" style="padding-top:0"><div class="in"><h2>All milestones</h2><ol id="miles"></ol></div></section>
 </main>
 <footer class="band" style="padding-top:0"><div class="in"><p>For simulator practice only. Never use it for real-world navigation. Built on FAA public data and JSBSim (LGPL 2.1).</p></div></footer>
-<div id="sim" hidden><div><span>IFR Trainer: click the panel, then use the keyboard</span><button id="back" type="button">Back to progress</button></div></div>
+<div id="sim" hidden><div><span>IFR Trainer<span class="mouse">: click the panel, then use the keyboard</span></span><button id="back" type="button">Back to progress</button></div></div>
 <script>
 {
 const $=i=>document.getElementById(i);

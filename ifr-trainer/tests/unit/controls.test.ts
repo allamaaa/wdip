@@ -18,6 +18,20 @@ describe("yoke, rudder and brakes", () => {
     expect(hold(c, 0.2).yokePitch).toBeCloseTo(0.5, 6);
     expect(hold(c, 1)).toMatchObject({ yokePitch: 0, yokeRoll: 0, rudder: 0, brakes: 0 });
   });
+  test("a joystick moves the yoke at once but not in a jump, is fine near the center, and lets it spring back when released", () => {
+    const c = new PilotControls(neutral);
+    c.stick = { pitch: 0.2, roll: -1 };
+    expect(hold(c, 1 / 120).yokeRoll).toBeCloseTo(-4 / 120, 6);
+    expect(hold(c, 0.5)).toMatchObject({ yokePitch: expect.closeTo(0.0752, 4), yokeRoll: -1 });
+    c.stick = null;
+    expect(hold(c, 0.5)).toMatchObject({ yokePitch: 0, yokeRoll: 0 });
+  });
+  test("joystick and rudder button work together, and a tap on the rudder moves it only a little", () => {
+    const c = new PilotControls(neutral);
+    c.stick = { pitch: 0, roll: 1 };
+    expect(hold(c, 0.1, "rudderRight")).toMatchObject({ yokeRoll: expect.closeTo(0.4, 6), rudder: expect.closeTo(0.08, 6) });
+    expect(hold(c, 0.1, "rollLeft").yokeRoll).toBeCloseTo(0.8, 6); // the finger on the joystick wins
+  });
   test("opposite keys together center the control", () => {
     const c = new PilotControls(neutral);
     hold(c, 1, "rollRight");

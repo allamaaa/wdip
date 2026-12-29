@@ -2,9 +2,107 @@
 
 | Milestone | State |
 | --- | --- |
-| 1. Data pipeline for KGFK and KFAR | Complete and approved. 5 transcribed charts wait for the owner's check. |
-| 2. Flight model, 2D six-pack, keyboard | Complete, waiting for the owner's approval |
-| 3-8 | Not started |
+| 1. Data pipeline for KGFK and KFAR | Complete and approved. The owner confirmed the 5 transcribed charts on 2026-12-29. |
+| 2. Flight model, 2D six-pack, keyboard | Complete and approved |
+| 3. Radios, course indicators, glideslope, DME, markers. Added by the owner: touch controls | Complete, waiting for the owner's approval |
+| 4-8 | Not started |
+
+# Milestone 3: radios, course indicators, glideslope, DME and markers
+
+## Plan
+
+`src/nav/signals.ts` stands for the radio waves: it takes the true position of the antennas and the FAA data, and returns what a receiver would
+get, or nothing. The receivers, the needles, and later the autopilot see only that result.
+
+| Part | Task |
+| --- | --- |
+| `src/nav/stations.ts` | Stations from the navigation data. Whatever lacks a value it needs is left out and listed with the reason. |
+| `src/nav/serviceVolumes.ts`, `restrictions.ts` | Range by station class (AIM table 1-1-1), and the sectors that the FAA publishes as unusable |
+| `src/nav/signals.ts` | VOR radial, DME slant distance, localizer, glideslope, marker beam |
+| `src/nav/radios.ts` | Receivers, needles, flags, TO/FROM, source selector, marker lights |
+| `src/nav/tuning.ts`, `morse.ts`, `start.ts` | Channels and knobs, identifiers, the start on the localizer |
+| `src/app/radioPanel.ts`, `gauges/navDials.ts`, `identAudio.ts` | Radio panel, indicators, sound |
+| `src/app/touch.ts` | Joystick, rudder, brake and trim buttons for fingers |
+| `tools/flight/instrumentPilot.ts` | Test pilot that sees only the panel and moves only the joystick, rudder and throttle |
+
+## Acceptance criteria and tolerances
+
+| Criterion | Tolerance | Why this much | Result |
+| --- | --- | --- | --- |
+| Radials at all fixes that the FAA defines by a VOR radial | 0.1 deg if coded, 0.5 deg if from a chart | As in Milestone 1 | pass |
+| DME at all fixes that the FAA defines by a distance | 0.1 nmi | The FAA rounds to 0.1 | pass |
+| Localizer needle on course at the threshold | 0.03 of full scale | About 10 ft | pass, 3 localizers |
+| Localizer full scale 350 ft beside the threshold | 0.05 of full scale | AIM 1-1-9: 700 ft wide there | pass, 3 localizers |
+| Reverse sensing on the back course | exact sign, 0.005 of full scale | | pass |
+| Glideslope full scale 0.7 deg above and below | 0.05 of full scale | SPEC.md | pass, 3 glideslopes |
+| Glideslope height at the threshold | 0.05 ft from published height plus calculated flare | See finding 1 | pass, 3 glideslopes |
+| Glideslope at HISER | 20-35 ft above the charted 2,536 ft | Earth curvature, finding 7 of Milestone 1 | pass |
+| VOR full scale 10 deg, TO/FROM changes abeam, flag when lost | 0.005 of full scale | SPEC.md | pass |
+| Coverage limits and published restrictions | on the right side of each limit | AIM, FAA Order 8200.1D, NASR | pass |
+| Marker beam at HISER on the glideslope | 2,000 ft, 5 % | FAA Order 8200.1D | pass |
+| ILS on instruments only, calm and 15 kt crosswind: both needles from the start of the descent to 200 ft | 0.25 of full scale | A third of the FAA's own test standard | 9 flights, at most 0.15 |
+| The same flights: true position at 200 ft | 50 ft sideways, 15 ft in height | Runways are 150 ft wide | pass, about 8 and 4 ft |
+| ILS in moderate turbulence and 15 kt wind | 0.75 of full scale | FAA-S-ACS-8C, precision approach | 3 patterns, at most 0.61 |
+| Tests, type check, production build | no failure | | 339 tests pass, type check and build pass |
+
+`npm run flight:report` flies the approaches again, from 3 NM before the final approach fix to 200 ft, and prints:
+
+| ILS | Weather | Localizer, largest (RMS) | Glideslope, largest (RMS) | Beside centerline at 200 ft | Above path at 200 ft |
+| --- | --- | --- | --- | --- | --- |
+| KGFK/35L | calm | 0.03 (0.02) | 0.15 (0.02) | 6 ft | 1 ft |
+| KGFK/35L | 15 kt from the left | 0.03 (0.02) | 0.15 (0.02) | 6 ft | 1 ft |
+| KGFK/35L | 15 kt from the left ahead, moderate turbulence | 0.24 (0.13) | 0.56 (0.14) | -77 ft | 4 ft |
+| KFAR/18 | calm | 0.02 (0.01) | 0.15 (0.03) | 5 ft | 3 ft |
+| KFAR/18 | 15 kt from the right | 0.08 (0.04) | 0.15 (0.03) | 2 ft | 2 ft |
+| KFAR/36 | calm | 0.02 (0.01) | 0.15 (0.03) | 7 ft | 3 ft |
+| KFAR/36 | 15 kt from the left | 0.03 (0.02) | 0.15 (0.02) | 8 ft | 3 ft |
+
+## Status
+
+**Tested automatically:** the table above, tuning by knob and by typing, rejection of invalid frequencies, swap, source selector, Morse code and its
+sequence, marker light codes, joystick and rudder movement, the start on the localizer.
+
+**Checked by driving the production build in Chromium, without a test in the repository:** wheel, drag and click on the concentric
+knobs, typed frequencies, flight keys blocked while typing, flags, Reset keeping the radios, the tones sent to the sound output for
+I-GFK, joystick and rudder with two fingers at once, a tap on the rudder, eleven window sizes from a 360x640 phone to 1920x1080, 60 frames per second in a
+desktop window. The checks of Milestone 2 were repeated and pass.
+
+**Not verified:** a real phone (only Chromium's emulation of one), Firefox and Safari, how the tones sound, and how the joystick feels.
+
+## Findings
+
+1. **A glideslope is not a straight line near the runway.** Its antenna stands beside the runway, so the beam is a cone, and on the
+   centerline it flares up to 4 ft above the straight path at the threshold. The published crossing height belongs to the straight path
+   (AIM 1-1-9 d). The straight path is fitted to it, and the flare is kept.
+2. **On ILS 35L the heading is 357, not the charted 354.** The chart uses the variation of record (6 E), and the compass shows today's
+   (2.8 E). The difference is constant, and the needles are not affected.
+3. **Following every swing of the ball in turbulence costs a lot of height.** The first version of the test pilot did it, averaged 27 deg of
+   sideslip, and could not hold its height at full power. The turbulence itself was measured, and takes no energy on average.
+4. **NASR has a typing error** in a restriction of TVF ("13 MN" for 13 NM). The parser accepts it, and stops at anything else it cannot read.
+
+## Engineering assumptions
+
+- The cone of confusion of a VOR begins 60 deg above the horizon. No official value was found.
+- Below 1,000 ft above a VOR, and for a DME below 12,900 ft, the range is the radio line of sight, 1.23 nmi times the root of the height in feet.
+  The AIM shows the first only as a graph.
+- The DME of an ILS serves the area of its localizer: 18 nmi, and up to 4,500 ft above it.
+- A back course without a published status (both at KFAR) gives a flag. That of KGFK has its published limits: 25 deg and 15 nmi.
+- Morse identifiers are sent at about 10 words a minute, and the needles lag by 0.4 s. No official values were found.
+- Terrain does not block signals yet: the earth is a smooth sphere for the line of sight.
+
+## Known limitations
+
+- No false glideslopes above the real one: the needle shows a flag there. No bends or interference in any beam.
+- The marker lights have no tone, and there is no back course marker. SPEC.md asks only for the lights.
+- Nothing shows a map or a chart yet, so the pilot needs the approach plate at hand (plates come with Milestone 8).
+- **Added without being in SPEC.md for this milestone:** the start on the localizer, 3 NM before the final approach fix. Without it, every approach
+  would begin with a long flight without a map. The other start positions stay in Milestone 8.
+- **Added for phones besides joystick and rudder:** throttle, trim and brakes, because a phone has no keys for them.
+
+## Decisions for the owner
+
+1. Scenery is Milestone 5. It can come before the autopilot if a view outside matters more.
+2. Still open from Milestone 2: keep the added compass readout?
 
 # Milestone 2: flight model, six-pack and keyboard
 
@@ -99,14 +197,14 @@ Firefox and Safari.
   It shows a value in steady flight only. Turning and acceleration errors of a real compass are not simulated.
 - The attitude indicator has no errors. There is no pitot-static position error, and no lag in the altimeter.
 - Wind is the same at every height, and the temperature is always standard. Both belong to the weather of Milestone 7.
-- No sound, no joystick, no fuel selector, no engine start: the engine runs from the start. The clock is a flight timer only.
+- No engine sound, no gamepad, no fuel selector, no engine start: the engine runs from the start. The clock is a flight timer only.
 - There is no view outside. Runway starts are flown on instruments.
 
-## Decisions for the owner
+## Decisions of the owner
 
-1. Accept the calibrated engine, or supply data of a real propeller to replace the thrust table.
-2. Keep the added compass readout?
-3. The model file says that it "is not to be sold" and is "for educational and entertainment purposes only". This matters if the
+1. Settled 2026-12-29: the calibrated engine is accepted.
+2. Open: keep the added compass readout?
+3. Settled 2026-12-29: the simulator will not be sold. The model file says that it "is not to be sold" and is "for educational and entertainment purposes only". This matters if the
    simulator is ever sold. See `LICENSES.md`.
 
 # Milestone 1: FAA data pipeline
@@ -147,7 +245,7 @@ Sources, in order of precedence: CIFP, NASR, transcription from a chart, documen
 a different revision there. The record decoders were also run over the complete national CIFP file (more than 220,000 records of the
 types used), without a failure.
 
-**Implemented, but not confirmed by a person:** the 7 procedures on 5 charts that are in no FAA data set:
+**Transcribed by hand, and confirmed by the owner on 2026-12-29:** the 7 procedures on 5 charts that are in no FAA data set:
 
 | Airport | Chart | Amendment | Procedures |
 | --- | --- | --- | --- |
@@ -159,8 +257,8 @@ types used), without a failure.
 
 They were transcribed by an AI that read the rendered charts twice. Automatic checks: every number and name occurs in the text of
 the PDF; fixes, distances, arcs and holds agree with the FAA's positions and with two NASR tables that the build does not use.
-These checks cannot prove that a number was given its right meaning. **The owner has to compare them with the charts** (README,
-"Confirm a transcription"). Until then they are flagged as unverified in the data.
+These checks cannot prove that a number was given its right meaning, so the owner was asked to compare them with the charts, and answered
+"Plates look fine". The confirmation is recorded in `data/overrides/` and lapses with the cycle or the amendment.
 
 **Checked once by hand, without an automated test:** the production build loaded and validated all data files in Chromium. The
 automated tests of the loader (`src/navdata/index.ts`) run in Node. It needs a secure context (HTTPS or localhost) for the hash check.
@@ -211,5 +309,5 @@ automated tests of the loader (`src/navdata/index.ts`) run in Node. It needs a s
 
 ## Decisions for the owner
 
-1. Compare the 5 transcribed charts with the PDFs, and confirm or correct them.
+1. Settled 2026-12-29: the 5 transcribed charts are confirmed.
 2. Settled: `@0x62/jsbsim-wasm` is a beta (1.2.4-beta.4). It is pinned, and checked against the native build of JSBSim.
