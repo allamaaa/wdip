@@ -1,0 +1,51 @@
+# Engineering instructions
+
+These rules are standing instructions from the project owner. `SPEC.md` says what to build; this file says how.
+Everything in this file applies to `ifr-trainer/` only. The rest of the repository is an unrelated website: do not change it.
+
+## Objective
+A technically accurate instrument flight simulator, not an arcade game or a visual prototype. Prioritize correctness,
+numerical stability, maintainability and verifiable behavior over visual polish. Practice use only, never real-world navigation.
+
+## Rules
+- Use the technology stack in `SPEC.md`. Do not substitute a technology without the owner's approval.
+- Never fabricate aviation data, simulation results or test results.
+- Never use a hardcoded expected value in place of parsing official data.
+- No placeholder that silently appears functional.
+- If a dependency, data source or engineering assumption cannot be verified, document the blocker in `PROGRESS.md` and ask
+  the owner before making a significant substitution.
+- Do not claim that something works unless it was actually run. Separate *implemented*, *tested* and *unverified*.
+- Fix failures. Do not weaken acceptance criteria or tolerances to get a green run.
+- Pin exact dependency versions. Record licenses in `LICENSES.md`, and external data sources in the source lock file.
+- Do not silently override official data. A source conflict is either within a stated tolerance, explained in
+  `config/accepted-conflicts.json`, or a build failure.
+
+## Milestone workflow
+Work on one milestone at a time. Stop after each and wait for the owner's explicit approval.
+1. Research official documentation; verify dependency compatibility.
+2. Write the plan, acceptance criteria and numerical tolerances in `PROGRESS.md`.
+3. Implement, with automated tests.
+4. Run tests, type check and production build.
+5. Investigate and fix failures.
+6. Review for correctness, edge cases, performance and maintainability.
+7. Update the documentation and create a Git checkpoint.
+
+## Conventions
+- **Units are in the name or the type.** Property names end in their unit (`elevationFtMsl`, `frequencyMhz`), and values
+  crossing a module boundary use the branded types in `src/units/`. Never pass a bare "heading" or "altitude".
+- **Coordinates**: geodetic latitude/longitude in decimal degrees, WGS 84, north and east positive. The FAA publishes
+  NAD 83; the two differ by about 1–2 m in the US and are treated as identical (documented assumption).
+- **Elevation** is feet above mean sea level (NAVD 88 as published) unless the name says otherwise.
+- **Local frame** is East-North-Up in meters.
+- **North references are never implicit.** Four different things must stay distinct:
+  - *true* direction (`DegTrue`): relative to geographic north.
+  - *magnetic* direction (`DegMag`): relative to magnetic north, using some stated variation.
+  - *magnetic variation* (`VariationEastDeg`): the local difference today, or at a stated epoch year. East positive.
+  - *station declination* (`VariationEastDeg`, field `stationDeclination`): the fixed offset at which a navaid's 0° radial
+    was aligned with respect to true north. It can differ from the current variation. VOR radials use this one.
+  - magnetic = true − variation (east positive). "East is least."
+- Data flowing into the simulator carries provenance: dataset, cycle, record and method
+  (`published`, `transcribed`, `derived`) or an explicit `unavailable` with a reason.
+- Code in `src/` runs in the browser and must not import Node modules. Code in `tools/` runs in Node at build time.
+- TypeScript runs directly under Node's type stripping: no enums, namespaces or parameter properties; relative
+  imports carry the `.ts` extension.

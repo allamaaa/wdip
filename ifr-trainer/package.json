@@ -1,0 +1,28 @@
+{
+  "name": "ifr-trainer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser-based instrument flight trainer. Practice use only, never for real-world navigation.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "fast-xml-parser": "5.12.2",
+    "fflate": "0.8.4",
+    "geographiclib-geodesic": "2.2.0",
+    "pdfjs-dist": "6.5.438",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}
