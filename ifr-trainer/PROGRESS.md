@@ -58,7 +58,8 @@ the PDF; fixes, distances, arcs and holds agree with the FAA's positions and wit
 These checks cannot prove that a number was given its right meaning. **The owner has to compare them with the charts** (README,
 "Confirm a transcription"). Until then they are flagged as unverified in the data.
 
-**Implemented, not tested in a browser:** the loader (`src/navdata/index.ts`) is tested in Node only. There is no page yet.
+**Checked once by hand, without an automated test:** the production build loaded and validated all data files in Chromium. The
+automated tests of the loader (`src/navdata/index.ts`) run in Node. It needs a secure context (HTTPS or localhost) for the hash check.
 
 ## Findings
 
