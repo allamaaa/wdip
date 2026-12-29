@@ -65,7 +65,6 @@ const overrideChartSchema = z.strictObject({
 });
 export const overrideFileSchema = z.strictObject({ airport: z.string().min(1), charts: z.array(overrideChartSchema) });
 export type OverrideChart = z.infer<typeof overrideChartSchema>;
-export type OverrideApproach = OverrideChart["approaches"][number];
 
 /** Decides whether a transcription currently counts as verified, and if not, why. */
 export function transcriptionStatus(o: OverrideChart, current: MetafileChart, cycle: string): Transcription {
@@ -73,7 +72,7 @@ export function transcriptionStatus(o: OverrideChart, current: MetafileChart, cy
   if (o.amendment !== current.amendment || o.amendmentDate !== current.amendmentDate) {
     reasons.push(
       `transcribed from amendment ${o.amendment} (${o.amendmentDate}) but the current chart is amendment ` +
-        `${current.amendment} (${current.amendmentDate}): transcribe it again`,
+        `${current.amendment ?? "unknown"} (${current.amendmentDate ?? "no date"}): transcribe it again`,
     );
   }
   if (o.verification === null) reasons.push("no person has checked it against the chart yet");

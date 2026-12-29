@@ -51,12 +51,6 @@ export class Arinc424Record {
     }
   }
 
-  required<T>(name: string, first: number, last: number, decode: (raw: string) => T): SourcedField<T> {
-    const f = this.optional(name, first, last, decode);
-    if (f === null) throw new DataParseError(`FAACIFP18 ${this.recordId}: ${name} (cols ${first}-${last}) is blank`);
-    return f;
-  }
-
   /** Section + subsection, e.g. "PI". For airport (P) records the subsection is in column 13. */
   get section(): string {
     const s = this.columns(5, 5);

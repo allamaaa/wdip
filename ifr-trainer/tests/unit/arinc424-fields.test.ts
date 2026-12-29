@@ -51,11 +51,10 @@ describe("ARINC 424 record", () => {
   it("distinguishes blank, valid and malformed fields and reports their location", () => {
     const r = new Arinc424Record("ABC12".padEnd(132), 42);
     expect(r.optional("blank", 50, 55, f.integer)).toBeNull();
-    expect(r.required("number", 4, 5, f.integer)).toEqual({
+    expect(r.optional("number", 4, 5, f.integer)).toEqual({
       value: 12, raw: "12",
       locator: { dataset: "cifp", file: "FAACIFP18", record: "line 42", field: "number (cols 4-5)" },
     });
     expect(() => r.optional("bad", 1, 5, f.integer)).toThrow(/line 42, bad \(cols 1-5\)/);
-    expect(() => r.required("missing", 50, 55, f.integer)).toThrow(/line 42: missing .* is blank/);
   });
 });

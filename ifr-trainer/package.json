@@ -5,12 +5,18 @@
   "description": "Browser-based instrument flight trainer. Practice use only, never for real-world navigation.",
   "type": "module",
   "engines": {
-    "node": ">=22.18.0"
+    "node": ">=22.21.0"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "build": "vite build"
+    "build": "vite build",
+    "check": "npm run typecheck && npm test && npm run build",
+    "data:fetch": "node --use-env-proxy tools/pipeline/cli.ts fetch",
+    "data:extract": "node tools/pipeline/cli.ts extract",
+    "data:build": "node tools/pipeline/cli.ts build",
+    "data:verify": "node tools/pipeline/cli.ts verify",
+    "data:update": "npm run data:fetch && npm run data:extract && npm run data:build && npm run data:verify"
   },
   "dependencies": {
     "zod": "4.6.7"

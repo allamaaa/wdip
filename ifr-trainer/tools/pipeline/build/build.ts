@@ -129,4 +129,7 @@ export function runBuild(): void {
   }
   console.log(`wrote ${result.files.size} data files, and ${cached.length} of ${inputs.lock.charts.length} plate PDFs`);
   if (cached.length < inputs.lock.charts.length) console.log("run `npm run data:fetch` to download the missing plates");
+  if (new Date().toISOString().slice(0, 10) >= inputs.lock.expirationDate) {
+    console.warn(`cycle ${inputs.lock.cycle} expired on ${inputs.lock.expirationDate}: run \`npm run data:update\` for the current one`);
+  }
 }

@@ -229,16 +229,23 @@ export function proceduresOnChart(chartName: string): ExpectedProcedure[] {
 
 // --- Availability --------------------------------------------------------------------------------------------------
 
+/** NASR status codes of facilities that an instrument approach may use. Others are "SHUTDOWN" and "OPERATIONAL VFR ONLY". */
+const IFR_STATUS = new Set(["OPERATIONAL IFR", "OPERATIONAL RESTRICTED"]);
+
 function availabilityOf(kind: ApproachKind, localizer: Localizer | null, legs: readonly SourcedLeg[], facilities: Facilities): Approach["availability"] {
   const reasons: string[] = [];
   const need = (what: string, v: Sourced<unknown> | undefined): void => {
     if (!v) reasons.push(`${what} is unavailable: the FAA lists no such component`);
     else if (v.method === "unavailable") reasons.push(`${what} is unavailable: ${v.reason}`);
   };
+  const inService = (what: string, status: string | undefined): void => {
+    if (status !== undefined && !IFR_STATUS.has(status)) reasons.push(`${what} is out of service for IFR (${status})`);
+  };
   if (kind === "RNAV") reasons.push("needs RNAV (GPS) equipment, which the simulated aircraft does not have");
   if (kind === "ILS" || kind === "LOC" || kind === "LOC-BC") {
     if (!localizer) reasons.push("no localizer is published for this runway");
     else {
+      inService("the localizer", localizer.status);
       need("the localizer frequency", localizer.frequencyKhz);
       need("the localizer position", localizer.position);
       need("the localizer course", localizer.courseMag);
@@ -246,6 +253,7 @@ function availabilityOf(kind: ApproachKind, localizer: Localizer | null, legs: r
       need("the localizer width", localizer.courseWidthDeg);
       if (kind === "LOC-BC" && localizer.backCourseStatus === "U") reasons.push("the back course is published as unusable");
       if (kind === "ILS") {
+        inService("the glideslope", localizer.glideslope?.status);
         need("the glideslope angle", localizer.glideslope?.angleDeg);
         need("the glideslope position", localizer.glideslope?.position);
         need("the glideslope elevation", localizer.glideslope?.elevationFtMsl);
@@ -254,6 +262,7 @@ function availabilityOf(kind: ApproachKind, localizer: Localizer | null, legs: r
   }
   const used = new Set(legs.flatMap(legKeys));
   for (const n of facilities.vhf.filter((v) => used.has(v.key))) {
+    inService(n.ident, n.status);
     need(`the ${n.ident} position`, n.position);
     need(`the ${n.ident} frequency`, n.frequencyKhz);
     if (n.provides.azimuth) need(`the ${n.ident} station declination`, n.stationDeclination);

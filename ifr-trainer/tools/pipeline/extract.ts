@@ -24,11 +24,15 @@ import { NASR_KEYS, readNasrTable, type NasrFile, type NasrRow } from "./nasr/ta
  * the FAA withdraws old cycles, and with the extracts a build stays reproducible and can be audited offline.
  */
 
-function unzipOnly(zip: Uint8Array, name: string): Uint8Array {
-  const file = unzipSync(zip, { filter: (f) => f.name === name })[name];
-  if (!file) throw new DataParseError(`${name} is not in the archive`);
-  return file;
+/** Reads the one file of an archive whose name matches. */
+export function unzipOnly(zip: Uint8Array, name: string | RegExp): Uint8Array {
+  const files = Object.values(unzipSync(zip, { filter: (f) => (typeof name === "string" ? f.name === name : name.test(f.name)) }));
+  if (files.length !== 1) throw new DataParseError(`expected one file named ${String(name)} in the archive, found ${files.length}`);
+  return files[0]!;
 }
+
+/** The FAA prepares this one by hand: it was "Not In CIFP.xlsx" in cycle 2612 and "Not_In_CIFP.xlsx" in 2613. */
+const NOT_IN_CIFP = /^Not[ _]In[ _]CIFP\.xlsx$/i;
 
 export function assertCifpCycle(zip: Uint8Array, cycle: AiracCycle): void {
   const header = parseHeader(strFromU8(unzipOnly(zip, "FAACIFP18").subarray(0, 2000)).split(/\r?\n/));
@@ -151,7 +155,7 @@ export async function writeExtract(region: Region): Promise<void> {
   const selected = selectCifp(records, region);
   const nasr = selectNasr(nasrZip, lock.airac, region);
   const metafile = parseMetafile(metafileXml.toString("utf8"), region.airports);
-  const notInCifp = parseNotInCifp(unzipOnly(cifpZip, "Not_In_CIFP.xlsx")).filter((p) => region.airports.includes(p.airport));
+  const notInCifp = parseNotInCifp(unzipOnly(cifpZip, NOT_IN_CIFP)).filter((p) => region.airports.includes(p.airport));
 
   const plates = await Promise.all(lock.charts.map(async (c) => [plateFile(c.url), await extractPlateText(readLocked(lock.cycle, c))] as const));
 

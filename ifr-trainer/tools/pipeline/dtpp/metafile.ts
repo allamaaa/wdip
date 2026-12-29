@@ -44,9 +44,9 @@ export function parseMetafile(xml: string, airports: readonly string[]): Metafil
   for (const state of root.state_code) for (const city of state.city_name) for (const airport of city.airport_name) {
     const icao = airport["@icao_ident"] || airport["@apt_ident"];
     if (!airports.includes(icao)) continue;
-    found.add(icao);
-    for (const r of airport.record) {
+    for (const r of airport.record ?? []) {
       if (r.chart_code !== "IAP" && r.chart_code !== "APD") continue;
+      found.add(icao);
       charts.push(metafileChartSchema.parse({
         airport: icao, code: r.chart_code, name: r.chart_name, pdfFile: r.pdf_name,
         amendment: r.amdtnum || null, amendmentDate: r.amdtdate ? isoFromUs(r.amdtdate, "amendment date") : null,
