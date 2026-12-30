@@ -56,7 +56,7 @@ The same surface carries the wheels and the picture.
 | Coupled ILS 35L on the page in real time | yes | Chromium, 3 flights to 200 ft: localizer centered, glideslope within 0.1 dot twice and 0.4 dots (0.08 of full scale) once, finding 8 |
 | Real graphics card, real phone, Firefox, Safari | | **unverified** |
 
-500 automated tests pass (99 new), with type check, production build, the comparison with the charts (249 values) and `npm run scenery:verify` (446 files).
+501 automated tests pass (100 new), with type check, production build, the comparison with the charts (249 values) and `npm run scenery:verify` (446 files).
 
 ## Findings
 
@@ -80,6 +80,8 @@ The same surface carries the wheels and the picture.
 8. **Abrupt throttle changes near the ground move the glideslope needle by up to half a dot.** In one of three flights in the browser the needle was 0.4 dots off at 200 ft. Flights without a
    browser show 0.2 to 0.5 dots after similar throttle changes and 0.05 with a steady one. That is far inside the tolerance (2.5 dots).
 9. **Six flight tests needed almost the 5 seconds of computing time that Vitest allows by default**, and sometimes more. The limit is now 60 seconds. No tolerance changed.
+10. **Some web hosts refuse files of an unknown type.** The first height file was binary, and the preview of the progress website refused it, so the simulator did not start there.
+    The heights are now JSON, with the same 443,713 numbers.
 
 ## Engineering assumptions
 

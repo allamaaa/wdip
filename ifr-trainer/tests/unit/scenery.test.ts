@@ -119,3 +119,10 @@ describe("fit to the runways", () => {
     expect(steepest(ramp, start, end)).toBeCloseTo(3 / perStep, 4);
   });
 });
+
+it("refuses heights that do not fill the grid", () => {
+  const grid = { south: 47, west: -97, stepsPerDegreeLat: 100, stepsPerDegreeLon: 100, rows: 2, columns: 3, offsetM: 10, scaleM: 0.5, file: "heights.json", sha256: "" };
+  expect(Ground.decode(grid, [[0, 1, 2], [3, 4, 5]]).at(1, 2)).toBe(12.5);
+  expect(() => Ground.decode(grid, [[0, 1, 2], [3, 4]])).toThrow(/2 x 3 heights/);
+  expect(() => Ground.decode(grid, [[0, 1, 2]])).toThrow(/2 x 3 heights/);
+});

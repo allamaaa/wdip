@@ -14,7 +14,7 @@ Addresses, dates and SHA-256 hashes of the original files: `data/sources.lock.js
 
 | Data | Where in this repository | Terms |
 | --- | --- | --- |
-| 3D Elevation Program (3DEP), 1 arc-second | `public/scenery/v1/heights.bin` (resampled, and fitted to the FAA elevations at the runways) | Public domain, USGS |
+| 3D Elevation Program (3DEP), 1 arc-second | `public/scenery/v1/heights.json` (resampled, and fitted to the FAA elevations at the runways) | Public domain, USGS |
 | National Agriculture Imagery Program (NAIP) orthoimagery, from the image service of The National Map | `public/scenery/v1/images/` (JPEG files as the service returned them) | Public domain, USGS and USDA Farm Service Agency |
 
 Addresses, retrieval date and SHA-256 hashes: `data/scenery.lock.json`. The USGS asks for acknowledgement: the start screen names both sources.

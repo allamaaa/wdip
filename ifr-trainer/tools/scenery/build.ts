@@ -75,14 +75,10 @@ async function produce(): Promise<{ readonly files: ReadonlyMap<string, Uint8Arr
   const runways = runwayThresholds(nav), ends = runways.flat();
   const fitted = fitGround(shape, usgs, ends);
 
-  const bytes = new Uint8Array(2 * fitted.length), view = new DataView(bytes.buffer);
-  fitted.forEach((h, i) => {
-    const stored = Math.round((h - OFFSET_M) / SCALE_M);
-    if (stored < 0 || stored > 0xffff) throw new Error(`a height of ${h} m does not fit into 16 bits`);
-    view.setUint16(2 * i, stored, true);
-  });
-  const file = "heights.bin", grid = { ...shape, offsetM: OFFSET_M, scaleM: SCALE_M, file, sha256: sha256(bytes) };
-  const ground = Ground.decode(grid, bytes.buffer), toFeet = (m: number): number => Math.round(m / METERS_PER_FOOT * 10) / 10;
+  const stored = Array.from({ length: shape.rows }, (_, row) => Array.from(fitted.subarray(row * shape.columns, (row + 1) * shape.columns), (h) => Math.round((h - OFFSET_M) / SCALE_M)));
+  const bytes = new TextEncoder().encode(`[\n${stored.map((row) => JSON.stringify(row)).join(",\n")}\n]\n`);
+  const file = "heights.json", grid = { ...shape, offsetM: OFFSET_M, scaleM: SCALE_M, file, sha256: sha256(bytes) };
+  const ground = Ground.decode(grid, stored), toFeet = (m: number): number => Math.round(m / METERS_PER_FOOT * 10) / 10;
   const { imagery } = lock;
   if (!imagery) throw new Error("the photographs are missing. Run `npm run scenery:fetch`.");
   const images = new Map<string, Uint8Array>();

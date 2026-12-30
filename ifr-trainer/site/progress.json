@@ -73,9 +73,9 @@
   ],
   "figures": [
     {
-      "value": "500",
+      "value": "501",
       "label": "automated tests passing",
-      "note": "99 of them new in Milestone 5"
+      "note": "100 of them new in Milestone 5"
     },
     {
       "value": "14",

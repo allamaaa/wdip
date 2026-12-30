@@ -16,10 +16,9 @@ export class Ground {
     this.#heights = heights;
   }
 
-  static decode(grid: Grid, bytes: ArrayBuffer): Ground {
-    const view = new DataView(bytes), heights = new Float64Array(bytes.byteLength / 2);
-    for (let i = 0; i < heights.length; i++) heights[i] = grid.offsetM + grid.scaleM * view.getUint16(2 * i, true);
-    return new Ground(grid, heights);
+  static decode(grid: Grid, heights: readonly (readonly number[])[]): Ground {
+    if (heights.length !== grid.rows || heights.some((row) => row.length !== grid.columns)) throw new Error(`${grid.file} does not have ${grid.rows} x ${grid.columns} heights`);
+    return new Ground(grid, Float64Array.from(heights.flat(), (n) => grid.offsetM + grid.scaleM * n));
   }
 
   /** Meters above mean sea level at a grid point. */

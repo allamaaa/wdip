@@ -15,8 +15,9 @@ export const sourceSchema = z.strictObject({
 export type Source = z.infer<typeof sourceSchema>;
 
 /**
- * Heights on a regular grid of latitude and longitude, row by row from the south-west corner. Each is a 16-bit little-endian number:
- * height = offsetM + scaleM x number. Between the points the ground consists of flat triangles, see `Ground`.
+ * Heights on a regular grid of latitude and longitude. `file` is a JSON file with one list of whole numbers for each row, from the
+ * south-west corner: height = offsetM + scaleM x number. Between the points the ground consists of flat triangles, see `Ground`.
+ * It is JSON because some web hosts refuse files of an unknown type.
  */
 const gridSchema = z.strictObject({
   south: z.number(), west: z.number(),
@@ -27,6 +28,7 @@ const gridSchema = z.strictObject({
   file: z.string().min(1), sha256,
 });
 export type Grid = z.infer<typeof gridSchema>;
+export const heightsSchema = z.array(z.array(z.number().int()));
 
 /**
  * A piece of ground with its own photograph. Level 0 covers the region. Around the runways a tile is cut into 4 x 4 tiles of the next
