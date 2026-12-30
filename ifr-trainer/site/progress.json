@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-29T20:33Z",
-  "headline": "Milestone 4 is ready: let the autopilot fly ILS 35L",
-  "summary": "The autopilot and flight director work in every mode of your specification, on a computer and on a phone. The panel is still 2D, and there is no view outside yet.",
-  "current": 4,
+  "updated": "2026-12-30T02:50Z",
+  "headline": "Milestone 5 is ready: fly ILS 35L and see the runway",
+  "summary": "There is now a view outside: real terrain, aerial photographs, and lit runways at Grand Forks and Fargo. The instruments below it are still 2D. The 3D cockpit comes next.",
+  "current": 5,
   "fraction": 1,
   "build": "sim/index.html",
   "milestones": [
@@ -41,66 +41,61 @@
   ],
   "tasks": [
     {
-      "name": "Autopilot with heading, course, approach and back course modes",
+      "name": "Terrain from the USGS",
       "state": "done",
-      "note": "It sees only the instruments and the radio, never the true position"
+      "note": "It meets the FAA elevation at all 14 runway ends, and the wheels touch the same ground that you see"
     },
     {
-      "name": "Altitude hold, vertical speed, altitude capture and glideslope",
+      "name": "Aerial photographs",
       "state": "done",
-      "note": "The glideslope is captured only from below"
+      "note": "444 photographs from the USGS and USDA, sharpest at the runways"
     },
     {
-      "name": "Flight director bars and heading bug",
+      "name": "All 7 runways with their markings",
       "state": "done",
-      "note": "Both are magenta on the gauges"
+      "note": "Drawn from the FAA data, and compared with the photographs"
     },
     {
-      "name": "Disconnect, control wheel steering and automatic trim",
+      "name": "Edge lights, approach lights, flashing lights and PAPI",
       "state": "done",
-      "note": "Z or the red button disconnects, with an alert tone. Hold X to steer by hand."
+      "note": "The PAPI shows two red and two white on the path"
     },
     {
-      "name": "Coupled ILS approaches to both airports",
+      "name": "Window on computers and phones",
       "state": "done",
-      "note": "15 test flights at all three ILS runways, 6 of them in moderate turbulence"
+      "note": "The Window button hides it. Phones load smaller photographs to save memory."
     },
     {
-      "name": "Harder tests of the Milestone 3 radios",
-      "state": "done",
-      "note": "20,000 random settings and 20 minutes of careless flying found no fault"
-    },
-    {
-      "name": "Milestone 5: terrain, imagery and runways",
+      "name": "Milestone 6: 3D cockpit",
       "state": "next",
       "note": "Waits for your approval"
     }
   ],
   "figures": [
     {
-      "value": "401",
+      "value": "500",
       "label": "automated tests passing",
-      "note": "62 of them new in Milestone 4"
+      "note": "99 of them new in Milestone 5"
+    },
+    {
+      "value": "14",
+      "label": "runway ends where the ground meets the FAA elevation",
+      "note": "The USGS ground was 2 to 7 ft lower there, and was fitted"
+    },
+    {
+      "value": "2 ft",
+      "label": "between the calculated PAPI of 35L and its glideslope antenna",
+      "note": "The chart also treats them as one place"
+    },
+    {
+      "value": "444",
+      "label": "aerial photographs",
+      "note": "1.1 m per pixel at the runways, 9 m within 12 km, 35 m elsewhere"
     },
     {
       "value": "3 ft",
       "label": "farthest from the centerline at 200 ft on autopilot",
-      "note": "Calm air and 15 kt crosswind, 9 approaches"
-    },
-    {
-      "value": "0.23",
-      "label": "largest localizer deflection in moderate turbulence",
-      "note": "6 approaches. The FAA circular used as a yardstick allows 0.33."
-    },
-    {
-      "value": "0.36",
-      "label": "largest glideslope deflection in moderate turbulence",
-      "note": "Same approaches. The circular allows 0.50."
-    },
-    {
-      "value": "249",
-      "label": "FAA values compared with the 19 published charts",
-      "note": "243 match, 6 differ by rounding, 0 disagree"
+      "note": "Calm air and 15 kt crosswind, 9 approaches, the same as in Milestone 4"
     },
     {
       "value": "2613",
@@ -110,19 +105,31 @@
   ],
   "owner": [
     {
-      "title": "Try the autopilot and approve Milestone 4",
-      "detail": "Start on the localizer and press AP, ALT and APR. When it starts down, set the throttle to about 55%: the autopilot does not control the power. Press Z at 200 ft above the ground."
+      "title": "Look outside and approve Milestone 5",
+      "detail": "Start on the localizer, press AP, ALT and APR, and set the throttle to about 55% when it starts down. The runway comes into view ahead. Press Z at 200 ft and land."
     },
     {
-      "title": "How do the joystick and rudder buttons feel?",
-      "detail": "I could only test an emulated phone. Too sensitive or too slow are both easy to change."
+      "title": "Is runway 17R/35L at Grand Forks asphalt or concrete?",
+      "detail": "The FAA airport data says asphalt, but its airport diagram and the photograph say concrete. I draw asphalt for now. Only the color depends on it."
     },
     {
       "title": "Keep the compass readout?",
       "detail": "It is not in your specification. Without it, the drifting heading indicator could not be realigned."
+    },
+    {
+      "title": "How do the joystick and rudder buttons feel?",
+      "detail": "I could only test an emulated phone. Too sensitive or too slow are both easy to change."
     }
   ],
   "log": [
+    {
+      "time": "2026-12-30T02:50Z",
+      "text": "Milestone 5 is complete. The simulator on this page now shows terrain, photographs and lit runways."
+    },
+    {
+      "time": "2026-12-30T01:35Z",
+      "text": "Milestone 5 started. You approved Milestone 4."
+    },
     {
       "time": "2026-12-29T20:33Z",
       "text": "Milestone 4 is complete. The autopilot flies ILS 35L on this page down to 200 ft."

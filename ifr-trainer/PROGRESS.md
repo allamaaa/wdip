@@ -5,8 +5,107 @@
 | 1. Data pipeline for KGFK and KFAR | Complete and approved. The owner confirmed the 5 transcribed charts on 2026-12-29. |
 | 2. Flight model, 2D six-pack, keyboard | Complete and approved |
 | 3. Radios, course indicators, glideslope, DME, markers. Added by the owner: touch controls | Complete and approved |
-| 4. Autopilot and flight director | Complete, waiting for the owner's approval |
-| 5-8 | Not started |
+| 4. Autopilot and flight director | Complete and approved |
+| 5. Terrain, imagery and runways | Complete, waiting for the owner's approval |
+| 6-8 | Not started |
+
+# Milestone 5: terrain, imagery and runways
+
+## Plan
+
+`src/scenery/` turns the data files into positions on the earth, as plain numbers that tests can check. `src/view/` draws them with Three.js and decides nothing.
+The same surface carries the wheels and the picture.
+
+| Part | Task |
+| --- | --- |
+| `tools/scenery/` | Downloads and locks the USGS files, fits the ground to the FAA elevations, cuts tiles, writes `public/scenery/v1/` and the scenery report |
+| `src/scenery/ground.ts`, `tiles.ts` | Height at any place; tiles in 3 levels, the finest at the runways |
+| `src/scenery/airport.ts`, `markings.ts`, `glyphs.ts`, `lights.ts` | Pavement, paint, runway lights, MALSR, REIL and PAPI of any airport file |
+| `src/view/` | Terrain and photographs, runways on the ground, light points, haze and sky, camera at the pilot's eye |
+| `src/sim/` | JSBSim gets the height of the ground under the aircraft at every step |
+
+## Acceptance criteria and tolerances
+
+| Criterion | Tolerance | Why this much | Result |
+| --- | --- | --- | --- |
+| Ground at all 14 landing thresholds against the FAA elevation | 0.05 ft | The altimeter, the glideslope and the ground must agree | pass |
+| How far the USGS ground had to be moved for that | 8 ft | More would mean a wrong place or unit | pass, 1.9 to 7.1 ft |
+| Steepest 100 m of any runway | 1.5 % | AC 150/5300-13B | pass, at most 0.27 % |
+| Runway length from the two thresholds against the published length | 2 ft | Rounding of the coordinates | pass, 7 runways |
+| Ground around the airports | 40 km in every direction | The visibility that is drawn | pass |
+| PAPI crosses the threshold at the published height | 0.05 ft | | pass |
+| PAPI against the glideslope antenna (independent check) | within 30 ft at KGFK 35L, not at KFAR 18 and 36 | FAA Order JO 6850.2C, and the note on the current charts | pass, finding 2 |
+| Every tile has its photograph: hash, size, no extra file | exact | | pass, 444 |
+| The photograph shows the area of the tile | 0.0000001 deg | Finding 3 | pass, one tile of each level, asked from the service |
+| Drawn runways lie on the photographed ones | looked at | | pass, all 14 runway ends: the edges agree within about 5 ft. Paint: finding 6 |
+| Same input, same output | every byte | | pass, `npm run scenery:verify` |
+| Approaches of Milestones 3 and 4 over real ground | the old tolerances | | pass, results unchanged |
+| 60 frames per second on a mid-range laptop | SPEC.md | | **unverified**, see below |
+
+## Status
+
+| Item | Implemented | Tested |
+| --- | --- | --- |
+| Terrain from USGS 3DEP, touched by the wheels | yes | unit tests, take-offs and landings in the flight tests |
+| Photographs from the USGS, 1.1 m per pixel at the runways, 9 m within 12 km, 35 m elsewhere | yes | data tests; looked at from the air and from the ground |
+| Pavement, markings and numbers of all 7 runways | yes | unit tests against AC 150/5340-1M; compared with the photographs |
+| Edge, threshold and end lights, MALSR, REIL, PAPI | yes | unit tests of positions, colors, flashes and the PAPI's red and white; looked at |
+| View from the pilot's seat, "Window" button | yes | Chromium at 7 window sizes |
+| Browser checks of Milestones 2 to 4 | | pass in Chromium: autopilot, radios, sound, touch, keys, take-off, crash and reset, panel, window sizes |
+| Frame rate | | 60 per second with the window hidden. With it, 14 to 17 on a computer without graphics card, where the processor draws the picture. The page's own work is 2.8 ms per picture, of the 16.7 ms that 60 per second allow. |
+| Coupled ILS 35L on the page in real time | yes | Chromium, 3 flights to 200 ft: localizer centered, glideslope within 0.1 dot twice and 0.4 dots (0.08 of full scale) once, finding 8 |
+| Real graphics card, real phone, Firefox, Safari | | **unverified** |
+
+500 automated tests pass (99 new), with type check, production build, the comparison with the charts (249 values) and `npm run scenery:verify` (446 files).
+
+## Findings
+
+1. **The USGS ground lies 2 to 7 ft below the FAA thresholds**, on average over 250 m beside the runway. That is within the accuracy of the
+   1 arc-second model plus the crown of a runway. The ground is shifted smoothly so that it meets the FAA value at each threshold. The largest shift is 7.1 ft at KGFK 17R. The table is in
+   `data/reports/scenery-report.md`.
+2. **The PAPI positions confirm themselves.** They are not published, so they are calculated from the published angle and crossing height. At KGFK 35L that puts
+   the PAPI 1,288 ft from the threshold, and the glideslope antenna stands at 1,290 ft. At KFAR 18 and 36 the two are about 290 ft apart, and exactly those two charts say
+   "VGSI and ILS glidepath not coincident". On the photograph the lamps of 35L are where they were calculated.
+3. **The image service silently enlarges the requested area** to make its pixels square, which would have shifted the ground under the runways by up to 185 m.
+   The request now forbids it, and the returned area is checked.
+4. **NASR and the airport diagram disagree about the surface of KGFK 17R/35L.** NASR says asphalt (`ASPH`). The diagram gives a rating for rigid pavement, which is
+   concrete, and the photograph looks like concrete. Only the color depends on it. SPEC.md puts NASR before the charts, so the runway is drawn as asphalt until the owner decides.
+5. **The photographs are from different years and seasons.** Their seams are visible. Runway 09L/27R is being extended to the west in the one of KGFK.
+   The runway is drawn with the FAA length (6,701 ft).
+6. **The paint differs from the photographs in two places at KGFK.** The numbers, stripes and aiming points of KFAR lie on the photographed ones. On KGFK 17R/35L the real
+   paint starts about 10 ft farther from both thresholds than AC 150/5340-1M says, so it was painted like that. NASR lists non-precision markings (with threshold stripes) for 17L/35R, and
+   the photograph, which is older, shows only numbers. The simulator follows the circular and the current NASR data.
+7. **Photographs need much graphics memory**, an estimated 400 to 500 MB beside an airport. Touch devices therefore get the sharpest ones at half the size, a quarter of the memory.
+   If a browser takes the graphics memory away, the view loads the photographs again (tested by taking it away).
+8. **Abrupt throttle changes near the ground move the glideslope needle by up to half a dot.** In one of three flights in the browser the needle was 0.4 dots off at 200 ft. Flights without a
+   browser show 0.2 to 0.5 dots after similar throttle changes and 0.05 with a steady one. That is far inside the tolerance (2.5 dots).
+9. **Six flight tests needed almost the 5 seconds of computing time that Vitest allows by default**, and sometimes more. The limit is now 60 seconds. No tolerance changed.
+
+## Engineering assumptions
+
+- **Visibility is 40 km and it is always day.** Weather and night come with Milestone 7.
+- **Brightness of lights by day** is set so that a PAPI is just visible from 5 miles, as the AIM says (2-1-2). At other distances and for the other lamps it follows from their intensity.
+- **The steady lamps of the MALSR** get the intensity of high intensity edge lights. The FAA order gives none.
+- **Edge lights stand 10 ft outside the pavement** (allowed: 2 to 10 ft).
+- **A slope of the ground lifts the wheels, but does not tilt the aircraft.** JSBSim gets a level surface at the right height. The steepest runway has 0.27 %.
+- **The pilot's eye** is where the aircraft file has it, on the centerline.
+
+## Known limitations
+
+- No taxiways, buildings, trees or water surfaces, as SPEC.md asks. Taxiways and blast pads show only as part of the photographs, and a threshold bar in front of a blast pad is
+  not drawn, because the FAA data does not mention blast pads.
+- The ground ends at 46.48 and 48.40 N, 97.98 and 96.06 W, at least 40 km from every runway. Beyond that, the aircraft still flies, over haze without ground, at the
+  height of the nearest edge.
+- Photographs load while flying, from the simulator's own server. Nothing is fetched from the USGS or the FAA. On a slow connection the ground is blurred at first.
+- Without WebGL 2 the instruments work and the window says why it is empty.
+- The view looks straight ahead only. Looking around comes with the cockpit (Milestone 6).
+
+## Decisions for the owner
+
+1. Approval of Milestone 5.
+2. The surface of KGFK 17R/35L: asphalt as in NASR, or concrete as in the airport diagram (finding 4).
+3. Whether the compass readout stays (open since Milestone 2).
+4. How the joystick and rudder buttons feel on a real phone (open since Milestone 3).
 
 # Milestone 4: autopilot and flight director
 

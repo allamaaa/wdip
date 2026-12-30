@@ -76,7 +76,7 @@ export async function fetchImagery(tiles: readonly TileIndex[], config: SceneryC
       let bytes: Buffer | null = existsSync(where) ? readFileSync(where) : null;
       const delivered = path.join(paths.output, imageFile(tile));
       if (expected && (!bytes || sha256(bytes) !== expected.sha256) && existsSync(delivered)) bytes = readFileSync(delivered);
-      if (bytes) jpegSize(bytes);
+      if (bytes && jpegSize(bytes).width !== config.imagePixels[tile.level]) bytes = null; // The size was changed in the configuration.
       if (!bytes || (expected && sha256(bytes) !== expected.sha256)) {
         bytes = await photograph(tile, config.imagePixels[tile.level]!, ground);
         if (expected && sha256(bytes) !== expected.sha256) throw new Error(`the USGS now has another photograph for tile ${key}. Run with --update to take the new ones.`);

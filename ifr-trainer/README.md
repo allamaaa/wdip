@@ -95,7 +95,7 @@ npm run scenery:verify  # builds again and compares every byte
 ```
 
 Run `scenery:build` after every new FAA cycle: the ground is fitted to the runways of the navigation data, and `scenery:verify` fails until then.
-The first download is about 270 MB of elevation files and 444 photographs, and takes about 15 minutes because the image service is slow. If it stops,
+The first download is about 270 MB of elevation files and 444 photographs, and takes 10 to 20 minutes because the image service is slow. If it stops,
 run it again: it goes on where it was. Photographs already in `public/scenery` are not downloaded again.
 `npm run scenery:fetch -- --update` takes the newest elevation files and photographs instead of the locked ones.
 
