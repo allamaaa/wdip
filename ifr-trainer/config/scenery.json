@@ -1,0 +1,8 @@
+{
+  "south": 46.48,
+  "west": -97.98,
+  "tileRows": 12,
+  "tileColumns": 9,
+  "refineWithinKm": [12, 1.6],
+  "imagePixels": [512, 512, 1024]
+}

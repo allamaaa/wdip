@@ -1,0 +1,47 @@
+{
+  "retrievedOn": "2026-12-30",
+  "elevation": [
+    {
+      "id": "n47w098",
+      "title": "USGS 3D Elevation Program, 1 arc-second, n47w098",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n47w098/USGS_1_n47w098_20241024.tif",
+      "sha256": "a3b533c4381d44a58717388d5e00ad6e68bc69fea645872c539d0345d12c0a9f",
+      "bytes": 48559893
+    },
+    {
+      "id": "n47w097",
+      "title": "USGS 3D Elevation Program, 1 arc-second, n47w097",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n47w097/USGS_1_n47w097_20260123.tif",
+      "sha256": "c2ea98634817d6e910d37b1a41a5f3f774e501d636df5fee7ea3381fa63ed7c7",
+      "bytes": 46575923
+    },
+    {
+      "id": "n48w098",
+      "title": "USGS 3D Elevation Program, 1 arc-second, n48w098",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n48w098/USGS_1_n48w098_20260123.tif",
+      "sha256": "3b0d593328190a954728f7099655d8e7389f9ce4964cbe22a9f4b3e7a8aaea8e",
+      "bytes": 47882888
+    },
+    {
+      "id": "n48w097",
+      "title": "USGS 3D Elevation Program, 1 arc-second, n48w097",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n48w097/USGS_1_n48w097_20260123.tif",
+      "sha256": "c9c5a4ab16c98388e2a049f15b72425591fe868156ed37fa88f99e19da243b71",
+      "bytes": 46090640
+    },
+    {
+      "id": "n49w098",
+      "title": "USGS 3D Elevation Program, 1 arc-second, n49w098",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n49w098/USGS_1_n49w098_20260123.tif",
+      "sha256": "6e8443691373f3450ae746f0efa9c53b3a6b046e55ec72a246ce420baf2b0e85",
+      "bytes": 47663336
+    },
+    {
+      "id": "n49w097",
+      "title": "USGS 3D Elevation Program, 1 arc-second, n49w097",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n49w097/USGS_1_n49w097_20260123.tif",
+      "sha256": "9a4c741610f16cacc596c95add3635025a30214738445a7c68db0b60e95cae3b",
+      "bytes": 44640947
+    }
+  ]
+}

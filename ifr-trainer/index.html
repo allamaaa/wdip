@@ -7,15 +7,17 @@
 <link rel="stylesheet" href="./src/app/style.css">
 </head>
 <body>
-<div id="app" hidden>
+<div id="app" class="outside" hidden>
   <header>
     <span id="message" role="status"></span>
     <span id="clock"></span>
+    <button id="outside" type="button" aria-pressed="true">Window</button>
     <button id="pause" type="button">Pause</button>
-    <button id="reset" type="button">Reset flight</button>
-    <button id="new" type="button">New flight</button>
+    <button id="reset" type="button">Reset<span> flight</span></button>
+    <button id="new" type="button">New<span> flight</span></button>
     <button id="keys" type="button">Keys</button>
   </header>
+  <div id="window"><canvas id="view" role="img" aria-label="View through the windshield"></canvas><p id="view-message" hidden></p></div>
   <div id="panel">
   <main><div id="gauges">
     <div class="gauge"><canvas id="airspeed" role="img"></canvas></div>

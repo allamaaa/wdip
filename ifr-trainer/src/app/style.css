@@ -14,10 +14,19 @@ header { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; }
 #clock { font-variant-numeric: tabular-nums; margin-right: 8px; }
 #panel { display: contents; }
 #touch { display: none; }
+header [aria-pressed=true] { background: #ff9a2e; color: #16181a; border-color: #ff9a2e; }
+
+/* The view outside. A high window has two rows of gauges below it, a low one a single row, so that everything stays in sight. */
+#window { display: none; }
+.outside #window { display: block; position: relative; grid-column: 1; border-radius: 6px; overflow: hidden; background: #14171a; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+#view-message { position: absolute; inset: 0; margin: auto; height: fit-content; padding: 0 20px; text-align: center; }
+#app.outside { grid-template-rows: auto minmax(150px, 0.62fr) minmax(0, 1fr); }
+.outside aside { grid-column: 2; grid-row: 2 / -1; }
 /* Two rows of four gauges, with a radio below each column and the autopilot below them. --radio and --autopilot are heights, gaps included. */
 /* Gauges never get smaller than this: a low window scrolls instead. */
 main { container-type: size; overflow: hidden auto; }
-#gauges { --radio: 136px; --autopilot: 92px; --size: min(24.6cqw, max(120px, (100cqh - var(--radio) - var(--autopilot) - 12px) / 2)); min-height: 100%; display: grid; grid-template-columns: repeat(4, max(var(--size), min(200px, 24.6cqw))); gap: 4px 0.4cqw; place-content: safe center; }
+#gauges { --radio: 136px; --autopilot: 92px; --size: min(24.6cqw, max(120px, (100cqh - var(--radio) - var(--autopilot) - 12px) / 2)); min-height: 100%; display: grid; grid-template-columns: repeat(4, max(var(--size), min(230px, 24.6cqw))); gap: 4px 0.4cqw; place-content: safe center; }
 main .gauge { width: var(--size); justify-self: center; }
 .gauge { position: relative; aspect-ratio: 1; }
 canvas { display: block; width: 100%; aspect-ratio: 1; }
@@ -103,6 +112,15 @@ button.disconnect:hover { background: #c92d22; }
   .readouts { font-size: 16px; }
 }
 
+/* As much as the smallest gauges need goes to the panel, and the rest to the window. */
+@media (max-height: 899px) { html:not(.touch) #app.outside { grid-template-rows: auto minmax(150px, 1fr) minmax(0, 476px); } }
+@media (max-height: 899px) and (min-width: 1180px) {
+  html:not(.touch) #app.outside { grid-template-rows: auto minmax(150px, 1fr) auto; }
+  html:not(.touch) .outside main { container-type: inline-size; overflow: visible; }
+  html:not(.touch) .outside #gauges { --size: 12.1cqw; grid-template-columns: repeat(8, var(--size)); gap: 4px 0.4cqw; }
+  html:not(.touch) .outside .radio { grid-column: span 2; }
+}
+
 aside { display: flex; flex-direction: column; gap: 9px; overflow-y: auto; }
 .tach { width: 172px; margin: 0 auto; }
 aside label, .flaps, .fuel, .compass, .yoke { display: block; font-size: 14px; }
@@ -145,6 +163,7 @@ dialog h2 { margin: 0 0 8px; }
 .touch { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .touch button, #touch { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .touch #app { height: 100dvh; gap: 4px; padding: 4px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+.touch #app.outside { grid-template-rows: auto minmax(0, 0.36fr) minmax(0, 1fr) auto; }
 .touch header button { padding: 4px 9px; font-size: 14px; white-space: nowrap; }
 .touch #panel { display: block; overflow: hidden auto; overscroll-behavior: contain; }
 .touch main { container-type: normal; overflow: visible; }
@@ -182,15 +201,24 @@ dialog h2 { margin: 0 0 8px; }
 #touch-throttle { grid-row: 1 / -1; writing-mode: vertical-lr; direction: rtl; width: 40px; height: 160px; margin: 0; }
 #stick { flex: none; position: relative; width: 160px; height: 160px; border-radius: 50%; background: #23272a; border: 2px solid #6b7277; touch-action: none; }
 #stick i { position: absolute; inset: 29%; border-radius: 50%; background: #ff9a2e; }
+@media (orientation: portrait) {
+  .touch header { flex-wrap: wrap; gap: 4px 6px; }
+  .touch header button span, .touch #message:empty { display: none; }
+  .touch #message { flex: 1 0 100%; order: 1; }
+  .touch #clock { flex: 1; }
+}
 @media (orientation: landscape) {
   .touch #app { grid-template: auto minmax(0, 1fr) / 168px minmax(0, 1fr) 150px; }
+  .touch #app.outside { grid-template-rows: auto minmax(0, 0.8fr) minmax(0, 1fr); }
+  .touch #window { grid-area: 2 / 2; }
+  .touch .outside #panel { grid-area: 3 / 2; }
   .touch header { grid-column: 1 / -1; }
   .touch header button { min-height: 28px; padding: 1px 9px; }
   .touch #touch { display: contents; }
   .touch #panel { grid-area: 2 / 2; }
-  .touch #touch-left { grid-area: 2 / 1; align-self: end; height: 210px; max-width: none; }
+  .touch #touch-left { grid-area: 2 / 1 / -1; align-self: end; height: 210px; max-width: none; }
   .touch #touch-left .rudder { font-size: 13px; }
-  .touch #stick { grid-area: 2 / 3; align-self: end; width: 150px; height: 150px; }
+  .touch #stick { grid-area: 2 / 3 / -1; align-self: end; width: 150px; height: 150px; }
   .touch #touch-throttle { height: 210px; }
   .touch #gauges { --size: min((100vw - 344px) / 4, (100dvh - 46px) / 2); grid-template-columns: repeat(4, var(--size)); }
   .touch .gauge { grid-column: auto; }

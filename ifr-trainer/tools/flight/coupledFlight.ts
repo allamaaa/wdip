@@ -7,13 +7,13 @@ import { geodesicDirect } from "../../src/geo/geodesy.ts";
 import { approachStart, startRadios } from "../../src/nav/start.ts";
 import { buildStations, courseFrame } from "../../src/nav/stations.ts";
 import { requireValue, type NavData } from "../../src/navdata/index.ts";
-import { variationModel } from "../../src/navdata/variation.ts";
-import { STEP_SEC, type Start, type Weather } from "../../src/sim/flightModel.ts";
+import { STEP_SEC, type Weather } from "../../src/sim/flightModel.ts";
 import type { Action } from "../../src/sim/pilotControls.ts";
-import { Session, type Status } from "../../src/sim/session.ts";
+import { Session, type FlightStart, type Status } from "../../src/sim/session.ts";
+import { buildWorld } from "../../src/sim/world.ts";
 import { DEG, degMag, degTrue } from "../../src/units/angles.ts";
 import { feetMsl, METERS_PER_FOOT, METERS_PER_NAUTICAL_MILE, meters } from "../../src/units/quantity.ts";
-import { aircraft, CALM, runtime } from "./flight.ts";
+import { aircraft, CALM, ground, runtime } from "./flight.ts";
 import { Tracker, type Tracking } from "./instrumentPilot.ts";
 
 const limit = (v: number, most: number, least = -most): number => Math.min(most, Math.max(least, v));
@@ -33,8 +33,8 @@ export class CoupledFlight {
     this.#throttle = session.controls.current.throttle;
   }
 
-  static async begin(nav: NavData, start: Omit<Extract<Start, { kind: "air" }>, "kind">, localizer: string | null, weather: Partial<Weather> = {}, seed = 1): Promise<CoupledFlight> {
-    const stations = buildStations(nav), world = { variationAt: variationModel(nav.waypoints), stations };
+  static async begin(nav: NavData, start: Omit<Extract<FlightStart, { kind: "air" }>, "kind">, localizer: string | null, weather: Partial<Weather> = {}, seed = 1): Promise<CoupledFlight> {
+    const world = buildWorld(nav, ground), { stations } = world;
     const radios = startRadios(stations, start.position, localizer);
     return new CoupledFlight(await Session.begin(runtime, aircraft, { kind: "air", ...start }, { ...CALM, ...weather }, world, radios, seed), start.calibratedKt);
   }
@@ -93,7 +93,7 @@ export async function flyCoupledIls(
   const back = geodesicDirect(begin.position, degTrue(begin.courseTrue + 180), meters(2.5 * METERS_PER_NAUTICAL_MILE));
   const position = geodesicDirect(back, degTrue(begin.courseTrue + away * 90), meters(1.2 * METERS_PER_NAUTICAL_MILE));
   const f = await CoupledFlight.begin(nav, {
-    position, headingTrue: degTrue(begin.courseTrue - away * angle), groundElevation: fieldFt, altitude: begin.altitude, calibratedKt: options.speedKt ?? 90,
+    position, headingTrue: degTrue(begin.courseTrue - away * angle), altitude: begin.altitude, calibratedKt: options.speedKt ?? 90,
   }, facility.ident, weather, options.seed);
   const s = f.session, ap = s.autopilot, { nav1 } = s.radios, modes: string[] = [];
   ap.setHeadingBug(Math.round(s.instruments().headingIndicated));
@@ -155,7 +155,7 @@ export async function flyVor(nav: NavData, ident: string, course: number, weathe
   const back = geodesicDirect(vor.position, degTrue(courseTrue + 180), meters(10 * METERS_PER_NAUTICAL_MILE));
   const f = await CoupledFlight.begin(nav, {
     position: geodesicDirect(back, degTrue(courseTrue + 90), meters(2 * METERS_PER_NAUTICAL_MILE)), headingTrue: degTrue(courseTrue - 45),
-    groundElevation: vor.elevation, altitude: feetMsl(3000), calibratedKt: 100,
+    altitude: feetMsl(3000), calibratedKt: 100,
   }, null, weather, seed);
   const s = f.session, ap = s.autopilot;
   s.radios.nav1.set({ active: vor.frequency, obs: degMag(course) });
@@ -197,7 +197,7 @@ export async function flyBackCourse(nav: NavData, weather: Partial<Weather> = {}
   const out = geodesicDirect(loc.position, loc.courseTrue, meters(9 * METERS_PER_NAUTICAL_MILE));
   const f = await CoupledFlight.begin(nav, {
     position: geodesicDirect(out, degTrue(loc.courseTrue + 90), meters(METERS_PER_NAUTICAL_MILE)), headingTrue: degTrue(loc.courseTrue + 180 + 30),
-    groundElevation: loc.elevation, altitude: faf.altitude.ftMsl, calibratedKt: 90,
+    altitude: faf.altitude.ftMsl, calibratedKt: 90,
   }, facility.ident, weather, seed);
   const s = f.session, ap = s.autopilot, toStepdown = new Tracker(), toMissed = new Tracker();
   // The indicator keeps the front course that it has at the start, as a horizontal situation indicator would.

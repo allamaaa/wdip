@@ -9,7 +9,7 @@ import { nav } from "../navData.ts";
 
 const keys = (...actions: Action[]): ReadonlySet<Action> => new Set(actions);
 const begin = (kt = 100, weather: Partial<Weather> = {}, seed = 1): Promise<CoupledFlight> => CoupledFlight.begin(nav, {
-  position: { latDeg: 47.6, lonDeg: -97.1 }, headingTrue: degTrue(3), groundElevation: feetMsl(840), altitude: feetMsl(3000), calibratedKt: kt,
+  position: { latDeg: 47.6, lonDeg: -97.1 }, headingTrue: degTrue(3), altitude: feetMsl(3000), calibratedKt: kt,
 }, null, weather, seed);
 const wind = (from: number, windKt: number, turbulence: Weather["turbulence"] = "none"): Partial<Weather> => ({ windFromTrue: degTrue(from), windKt, turbulence });
 

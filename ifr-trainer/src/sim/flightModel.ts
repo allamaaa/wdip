@@ -46,7 +46,7 @@ export type Turbulence = "none" | "light" | "moderate" | "severe";
 export type Start = {
   readonly position: LatLon;
   readonly headingTrue: DegTrue;
-  /** Elevation of the flat ground. */
+  /** Elevation of the ground below. */
   readonly groundElevation: FeetMsl;
 } & (
   | { readonly kind: "ground" }
@@ -273,6 +273,11 @@ export class FlightModel {
     this.#set("atmosphere/turbulence/milspec/windspeed_at_20ft_AGL-fps", windAt20FtKt * FPS_PER_KT);
     this.#set("atmosphere/turbulence/milspec/severity", severity);
     this.#set("atmosphere/turb-type", 3); // Dryden spectrum per MIL-F-8785C
+  }
+
+  /** Height of the ground below the aircraft. The ground is level there: a slope lifts the aircraft, but does not tilt it. */
+  setGround(elevation: FeetMsl): void {
+    this.#set("position/terrain-elevation-asl-ft", elevation);
   }
 
   setWeather(weather: Weather): void {

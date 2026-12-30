@@ -64,7 +64,7 @@ describe("autopilot and radios in flight", () => {
   test.each([[11, "none"], [12, "light"], [13, "moderate"], [14, "moderate"]] as const)("five minutes of random use, pattern %i, turbulence %s", async (seed, turbulence) => {
     const r = random(seed), weather: Partial<Weather> = { windFromTrue: degTrue(r.between(0, 360)), windKt: 15, turbulence };
     const f = await CoupledFlight.begin(nav, {
-      position: { latDeg: 47.75, lonDeg: -97.18 }, headingTrue: degTrue(r.between(0, 360)), groundElevation: feetMsl(840), altitude: feetMsl(5000), calibratedKt: 100,
+      position: { latDeg: 47.75, lonDeg: -97.18 }, headingTrue: degTrue(r.between(0, 360)), altitude: feetMsl(5000), calibratedKt: 100,
     }, "IGFK", weather, seed);
     const { session: s } = f, ap = s.autopilot;
     f.press("AP", "FD");

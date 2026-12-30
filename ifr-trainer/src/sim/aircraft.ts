@@ -17,6 +17,8 @@ export const AIRSPEED_LIMITS_KT = { stallFlaps30: 49, stallClean: 55, flapsExten
  * 4.4 x (W/S)^(1/4) = 8.5 ft/s for 2,400 lb on 174 sq ft. Under 14 CFR 23.727, landing gear had to survive up to there.
  */
 export const MAX_TOUCHDOWN_SINK_FPM = 1.2 * 4.4 * (2400 / 174) ** 0.25 * 60;
+/** The pilot's eye relative to the center of gravity, along the aircraft's axes: from EYEPOINT and the balance of the aircraft file. */
+export const PILOT_EYE_M = { forward: 0.13, up: 0.26 } as const;
 /** Rated speed in the engine file. */
 export const MAX_RPM = 2700;
 /** Aviation gasoline, the density that JSBSim assumes. */

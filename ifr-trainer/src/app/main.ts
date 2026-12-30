@@ -1,18 +1,19 @@
 import createJsbsim from "@0x62/jsbsim-wasm/wasm/module";
 import wasmUrl from "@0x62/jsbsim-wasm/wasm/binary?url";
+import { fetchFrom } from "../files.ts";
 import { geodesicDirect, geodesicInverse } from "../geo/geodesy.ts";
-import { fetchFrom, loadNavData, PRACTICE_NOTICE, requireValue, type NavData } from "../navdata/index.ts";
-import { variationModel } from "../navdata/variation.ts";
+import { loadNavData, PRACTICE_NOTICE, requireValue, type NavData } from "../navdata/index.ts";
+import { loadScenery, type Scenery } from "../scenery/index.ts";
 import { FLAP_DETENTS_DEG, FUEL_LB_PER_GALLON, fetchAircraft, type AircraftSource } from "../sim/aircraft.ts";
 import { headingText } from "../autopilot/selectors.ts";
 import type { NavName, RadioSettings } from "../nav/radios.ts";
 import { approachStart, startRadios } from "../nav/start.ts";
-import { buildStations } from "../nav/stations.ts";
-import type { Start, Turbulence, Weather } from "../sim/flightModel.ts";
+import type { Turbulence, Weather } from "../sim/flightModel.ts";
 import type { Action } from "../sim/pilotControls.ts";
-import { Session, type World } from "../sim/session.ts";
+import { Session, type FlightStart, type World } from "../sim/session.ts";
+import { buildWorld } from "../sim/world.ts";
 import { degTrue } from "../units/angles.ts";
-import { feetMsl, meters } from "../units/quantity.ts";
+import { feetMsl, meters, METERS_PER_FOOT } from "../units/quantity.ts";
 import {
   airspeedDial, ALTIMETER_KNOB_STEP, altimeterDial, attitudeDial, headingDial, tachometerDial, turnCoordinatorDial, verticalSpeedDial,
 } from "./gauges/dials.ts";
@@ -25,9 +26,11 @@ import { ACTION_NAMES, ACTIONS, assignKey, DEFAULT_KEYS, isTextEntry, Keyboard, 
 import { makeKnob } from "./knob.ts";
 import { RadioPanel } from "./radioPanel.ts";
 import { makeHoldButton, makeStick, watchForTouch } from "./touch.ts";
+import type { WorldView } from "../view/worldView.ts";
 
 const AIR_START_ALTITUDE = feetMsl(3000);
 const AIR_START_KT = 100;
+const SCENERY = "./scenery/v1/";
 const KEYS_STORAGE = "ifr-trainer.keys.v1";
 
 function element<T extends HTMLElement>(id: string, type: new () => T): T {
@@ -46,7 +49,7 @@ const message = (value: string): void => show("message", value);
 
 // --- Data ------------------------------------------------------------------------------------------------------------
 
-interface Loaded { readonly nav: NavData; readonly aircraft: AircraftSource; readonly world: World }
+interface Loaded { readonly nav: NavData; readonly aircraft: AircraftSource; readonly world: World; readonly scenery: Scenery }
 let loaded: Loaded | null = null;
 let session: Session | null = null;
 let begin: ((radios: RadioSettings | null) => Promise<Session>) | null = null;
@@ -55,11 +58,14 @@ const thresholds = (nav: NavData) => [...nav.airports.values()].flatMap((airport
   runway.ends.map((end, i) => ({ airport, end, opposite: runway.ends[i === 0 ? 1 : 0] }))));
 
 async function load(): Promise<void> {
-  const [nav, aircraft] = await Promise.all([loadNavData(fetchFrom("./navdata/v1/")), fetchAircraft("./aircraft/kestrel170/")]);
-  loaded = { nav, aircraft, world: { variationAt: variationModel(nav.waypoints), stations: buildStations(nav) } };
+  const [nav, aircraft, scenery] = await Promise.all([
+    loadNavData(fetchFrom("./navdata/v1/")), fetchAircraft("./aircraft/kestrel170/"), loadScenery(fetchFrom(SCENERY)),
+  ]);
+  loaded = { nav, aircraft, world: buildWorld(nav, scenery.ground), scenery };
   const runways = select("start-runway");
   for (const { airport, end } of thresholds(nav)) runways.add(new Option(`${airport.ident} runway ${end.ident}`, end.key));
   runways.value = "runway:KGFK/35L";
+  await openWindow(loaded);
   runways.addEventListener("change", offerApproach);
   offerApproach();
   const { cycle, effectiveDate, expirationDate } = nav.manifest;
@@ -79,14 +85,13 @@ function offerApproach(): void {
 }
 
 /** Reads the start screen. The flight can be repeated from the result. */
-function chosenStart({ nav, world }: Loaded): { start: Start; weather: Weather; radios: RadioSettings } {
+function chosenStart({ nav, world }: Loaded): { start: FlightStart; weather: Weather; radios: RadioSettings } {
   const chosen = thresholds(nav).find(({ end }) => end.key === select("start-runway").value);
   if (!chosen) throw new Error("unknown runway");
   const threshold = requireValue(chosen.end.landingThreshold, "threshold");
   const { initialBearing: bearing } = geodesicInverse(threshold, requireValue(chosen.opposite.landingThreshold, "opposite threshold"));
-  const groundElevation = feetMsl(requireValue(chosen.end.thresholdElevationFtMsl, "threshold elevation"));
   const position = geodesicDirect(threshold, bearing, meters(30));
-  const common = { position, headingTrue: bearing, groundElevation }, kind = select("start-kind").value;
+  const common = { position, headingTrue: bearing }, kind = select("start-kind").value;
   const approach = kind === "approach" ? approachStart(nav, chosen.end.key) : null;
   if (kind === "approach" && !approach) throw new Error("this runway has no ILS approach");
   const localizer = chosen.airport.localizers.find((l) => l.runwayEnd === chosen.end.key)?.ident ?? null;
@@ -95,7 +100,7 @@ function chosenStart({ nav, world }: Loaded): { start: Start; weather: Weather; 
     start: kind === "ground"
       ? { ...common, kind: "ground" }
       : approach
-        ? { kind: "air", position: approach.position, headingTrue: approach.courseTrue, groundElevation, altitude: approach.altitude, calibratedKt: AIR_START_KT }
+        ? { kind: "air", position: approach.position, headingTrue: approach.courseTrue, altitude: approach.altitude, calibratedKt: AIR_START_KT }
         : { ...common, kind: "air", altitude: AIR_START_ALTITUDE, calibratedKt: AIR_START_KT },
     weather: {
       windFromTrue: degTrue(input("wind-from").valueAsNumber), windKt: input("wind-speed").valueAsNumber,
@@ -103,6 +108,25 @@ function chosenStart({ nav, world }: Loaded): { start: Start; weather: Weather; 
     },
   };
 }
+
+// --- Window ----------------------------------------------------------------------------------------------------------
+
+let view: WorldView | null = null;
+/** Without WebGL, or when a file is damaged, the flight goes on without a view, as in cloud. */
+async function openWindow({ nav, scenery }: Loaded): Promise<void> {
+  try {
+    const { WorldView } = await import("../view/worldView.ts");
+    view = new WorldView(element("view", HTMLCanvasElement), scenery, nav.airports.values(), fetchFrom(SCENERY));
+  } catch (error) {
+    console.error(error);
+    element("view-message", HTMLParagraphElement).hidden = false;
+    show("view-message", "This browser cannot show the view outside: it needs WebGL 2. The instruments work without it.");
+  }
+}
+button("outside").addEventListener("click", () => {
+  const open = element("app", HTMLDivElement).classList.toggle("outside");
+  button("outside").setAttribute("aria-pressed", String(open));
+});
 
 // --- Flight ----------------------------------------------------------------------------------------------------------
 
@@ -259,6 +283,10 @@ function frame(now: number): void {
     try {
       session.advance(previous === null ? 0 : (now - previous) / 1000, keyboard.held);
       draw(now, session);
+      if (view && element("app", HTMLDivElement).classList.contains("outside")) {
+        const { position, altitude, headingTrue, pitchDeg, rollDeg, timeSec } = session.drawn();
+        view.draw({ position, heightM: altitude * METERS_PER_FOOT, headingTrueDeg: headingTrue, pitchDeg, rollDeg }, timeSec);
+      }
       identAudio.update(session.radios, session.status === "running" ? radioPanel.listening : SILENT);
       if (session.status === "crashed") message("The aircraft struck the ground. Reset the flight or start a new one.");
     } catch (error) {

@@ -3,14 +3,14 @@
  * is used only to measure, at the end, how well the instruments led the aircraft to the runway.
  */
 import { approachStart, startRadios } from "../../src/nav/start.ts";
-import { buildStations, courseFrame, type MarkerType } from "../../src/nav/stations.ts";
+import { courseFrame, type MarkerType } from "../../src/nav/stations.ts";
 import { requireValue, type NavData } from "../../src/navdata/index.ts";
-import { variationModel } from "../../src/navdata/variation.ts";
 import { STEP_SEC, type Weather } from "../../src/sim/flightModel.ts";
 import type { Action } from "../../src/sim/pilotControls.ts";
 import { Session, type Status } from "../../src/sim/session.ts";
+import { buildWorld } from "../../src/sim/world.ts";
 import { angleDifference, DEG, degMag } from "../../src/units/angles.ts";
-import { aircraft, CALM, runtime } from "./flight.ts";
+import { aircraft, CALM, ground, runtime } from "./flight.ts";
 
 const APPROACH_KT = 90;
 /** Decision height of a Category I approach. */
@@ -44,14 +44,14 @@ export class Tracker {
 }
 
 export async function flyIls(nav: NavData, runwayEnd: string, weather: Partial<Weather> = {}, seed = 1): Promise<IlsFlight> {
-  const stations = buildStations(nav), start = approachStart(nav, runwayEnd);
+  const world = buildWorld(nav, ground), { stations } = world, start = approachStart(nav, runwayEnd);
   const airport = [...nav.airports.values()].find((a) => a.localizers.some((l) => l.runwayEnd === runwayEnd));
   const facility = airport?.localizers.find((l) => l.runwayEnd === runwayEnd), end = airport?.runways.flatMap((r) => r.ends).find((e) => e.key === runwayEnd);
   if (!start || !facility || !end) throw new Error(`${runwayEnd} has no ILS approach`);
   const fieldFt = requireValue(end.thresholdElevationFtMsl, "threshold elevation"), course = requireValue(facility.courseMag, "course");
   const s = await Session.begin(runtime, aircraft, {
-    kind: "air", position: start.position, headingTrue: start.courseTrue, groundElevation: fieldFt, altitude: start.altitude, calibratedKt: APPROACH_KT + 10,
-  }, { ...CALM, ...weather }, { variationAt: variationModel(nav.waypoints), stations }, startRadios(stations, start.position, facility.ident), seed);
+    kind: "air", position: start.position, headingTrue: start.courseTrue, altitude: start.altitude, calibratedKt: APPROACH_KT + 10,
+  }, { ...CALM, ...weather }, world, startRadios(stations, start.position, facility.ident), seed);
 
   const localizer = new Tracker(), glideslope = new Tracker(), beam: { dme: number | null; altitude: number }[] = [];
   let r = s.instruments(), n = s.radios.nav1.reading, markerType: MarkerType | null = null;

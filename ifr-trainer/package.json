@@ -20,17 +20,23 @@
     "data:extract": "node tools/pipeline/cli.ts extract",
     "data:build": "node tools/pipeline/cli.ts build",
     "data:verify": "node tools/pipeline/cli.ts verify",
-    "data:update": "npm run data:fetch && npm run data:extract && npm run data:build && npm run data:verify"
+    "data:update": "npm run data:fetch && npm run data:extract && npm run data:build && npm run data:verify",
+    "scenery:fetch": "node --use-env-proxy tools/scenery/cli.ts fetch",
+    "scenery:build": "node tools/scenery/cli.ts build",
+    "scenery:verify": "node tools/scenery/cli.ts verify"
   },
   "dependencies": {
     "@0x62/jsbsim-wasm": "1.2.4-beta.4",
+    "three": "0.187.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "22.20.8",
+    "@types/three": "0.187.0",
     "fast-xml-parser": "5.12.2",
     "fflate": "0.8.4",
     "geographiclib-geodesic": "2.2.0",
+    "geotiff": "3.0.5",
     "pdfjs-dist": "6.5.438",
     "typescript": "7.1.2",
     "vite": "8.4.6",

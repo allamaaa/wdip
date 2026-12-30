@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { wasmBinaryUrl, wasmModuleUrl } from "@0x62/jsbsim-wasm/wasm";
 import { latLon } from "../../src/geo/geodesy.ts";
+import { loadScenery } from "../../src/scenery/index.ts";
 import { AIRCRAFT_FILES, type AircraftSource } from "../../src/sim/aircraft.ts";
 import { FlightModel, STEP_HZ, type Controls, type FlightState, type Runtime, type Start, type Weather } from "../../src/sim/flightModel.ts";
 import { degTrue } from "../../src/units/angles.ts";
@@ -10,6 +11,9 @@ import { feetMsl } from "../../src/units/quantity.ts";
 export const runtime: Runtime = { wasmUrl: wasmBinaryUrl, module: wasmModuleUrl };
 export const aircraft = Object.fromEntries(AIRCRAFT_FILES.map((f) =>
   [f, readFileSync(new URL(`../../public/aircraft/kestrel170/${f}`, import.meta.url), "utf8")])) as AircraftSource;
+
+/** The ground of the simulator. */
+export const { ground } = await loadScenery(async (name) => new Uint8Array(readFileSync(new URL(`../../public/scenery/v1/${name}`, import.meta.url))).buffer);
 
 export const CALM: Weather = { windFromTrue: degTrue(0), windKt: 0, turbulence: "none", altimeterSettingInHg: 29.92 };
 export const NEUTRAL: Controls = {

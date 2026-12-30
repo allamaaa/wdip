@@ -4,7 +4,8 @@ import { Compass } from "../instruments/compass.ts";
 import { SixPack, type SixPackReading } from "../instruments/sixPack.ts";
 import { Radios, type RadioSettings } from "../nav/radios.ts";
 import type { Stations } from "../nav/stations.ts";
-import type { DegMag, VariationEastDeg } from "../units/angles.ts";
+import { angleDifference, degTrue, type DegMag, type DegTrue, type VariationEastDeg } from "../units/angles.ts";
+import { feetMsl, type FeetMsl } from "../units/quantity.ts";
 import { MAX_TOUCHDOWN_SINK_FPM, type AircraftSource } from "./aircraft.ts";
 import { FlightModel, STEP_SEC, type Controls, type FlightState, type Runtime, type Start, type Weather } from "./flightModel.ts";
 import { PilotControls, type Action } from "./pilotControls.ts";
@@ -16,7 +17,14 @@ const MAX_CATCH_UP_SEC = 0.1;
 export interface World {
   readonly variationAt: (at: LatLon) => VariationEastDeg;
   readonly stations: Stations;
+  readonly groundAt: (at: LatLon) => FeetMsl;
 }
+
+/** The world gives the height of the ground. */
+export type FlightStart = Start extends infer S ? S extends Start ? Omit<S, "groundElevation"> : never : never;
+
+/** Position and attitude at the moment of a picture, which falls between two steps. */
+export interface Drawn { readonly position: LatLon; readonly altitude: FeetMsl; readonly headingTrue: DegTrue; readonly pitchDeg: number; readonly rollDeg: number; readonly timeSec: number }
 
 export type Status = "running" | "paused" | "crashed";
 
@@ -30,13 +38,14 @@ export class Session {
   readonly #world: World;
   readonly #compass = new Compass();
   #state: FlightState;
+  #before: FlightState;
   #status: Status = "running";
   #pendingSec = 0;
 
   private constructor(model: FlightModel, controls: Controls, world: World, radios: RadioSettings) {
     this.#model = model;
     this.#world = world;
-    this.#state = model.read();
+    this.#state = this.#before = model.read();
     this.controls = new PilotControls(controls);
     this.sixPack = new SixPack(this.#state.sensors, this.#state.truth.position, world.variationAt(this.#state.truth.position));
     this.radios = new Radios(radios, world.stations);
@@ -46,12 +55,12 @@ export class Session {
   }
 
   static async begin(
-    runtime: Runtime, aircraft: AircraftSource, start: Start, weather: Weather, world: World, radios: RadioSettings, seed: number,
+    runtime: Runtime, aircraft: AircraftSource, start: FlightStart, weather: Weather, world: World, radios: RadioSettings, seed: number,
   ): Promise<Session> {
     const controls: Controls = {
       yokePitch: 0, yokeRoll: 0, rudder: 0, throttle: 0, mixture: 1, flapsDeg: 0, pitchTrim: 0, brakes: 0,
     };
-    const model = await FlightModel.create(runtime, aircraft, start, weather, controls, { seed });
+    const model = await FlightModel.create(runtime, aircraft, { ...start, groundElevation: world.groundAt(start.position) }, weather, controls, { seed });
     return new Session(model, start.kind === "air" ? model.trimmedControls(controls) : controls, world, radios);
   }
 
@@ -66,6 +75,7 @@ export class Session {
   setPaused(paused: boolean): void {
     if (this.#status !== "crashed") this.#status = paused ? "paused" : "running";
     this.#pendingSec = 0;
+    this.#before = this.#state;
   }
 
   /** Advances by the time since the last frame, in whole steps. The remainder is kept for the next frame. */
@@ -85,7 +95,9 @@ export class Session {
     if (!steering && (held.has("trimNoseUp") || held.has("trimNoseDown"))) autopilot.disconnect();
     const servos = autopilot.update(this.#autopilotInputs(), controls.current, steering, STEP_SEC);
     this.#model.setControls(controls.update(held, STEP_SEC, servos));
+    this.#model.setGround(this.#world.groundAt(this.#state.truth.position));
     this.#model.step();
+    this.#before = this.#state;
     const before = this.#state.truth;
     this.#state = this.#model.read();
     const { sensors, truth } = this.#state;
@@ -95,6 +107,18 @@ export class Session {
     this.radios.update(truth, STEP_SEC);
     const hardLanding = !before.wheelsOnGround && truth.wheelsOnGround && before.verticalSpeedFpm < -MAX_TOUCHDOWN_SINK_FPM;
     if (truth.structureContact || hardLanding) this.#status = "crashed";
+  }
+
+  /** For the outside view. Drawing whole steps only would make the ground jerk, since pictures and steps do not coincide. */
+  drawn(): Drawn {
+    const part = this.#status === "running" ? this.#pendingSec / STEP_SEC : 1, a = this.#before, b = this.#state;
+    const between = (from: number, to: number): number => from + (to - from) * part;
+    const turn = (from: number, to: number): number => from + angleDifference(degTrue(to), degTrue(from)) * part;
+    return {
+      position: { latDeg: between(a.truth.position.latDeg, b.truth.position.latDeg), lonDeg: between(a.truth.position.lonDeg, b.truth.position.lonDeg) },
+      altitude: feetMsl(between(a.truth.altitude, b.truth.altitude)), headingTrue: degTrue(turn(a.sensors.headingTrue, b.sensors.headingTrue)),
+      pitchDeg: between(a.sensors.pitchDeg, b.sensors.pitchDeg), rollDeg: between(a.sensors.rollDeg, b.sensors.rollDeg), timeSec: between(a.timeSec, b.timeSec),
+    };
   }
 
   /** The autopilot sees the panel, not the aircraft. */
