@@ -1,6 +1,6 @@
 /** Draws the 3D cockpit. It shows what it is given: the positions come from `src/cockpit/layout.ts`, and the readings from the instruments. */
 import {
-  AmbientLight, BoxGeometry, CanvasTexture, CircleGeometry, CylinderGeometry, DirectionalLight, Group, LinearFilter, Mesh, MeshBasicMaterial, MeshStandardMaterial, PCFShadowMap,
+  AmbientLight, BoxGeometry, CanvasTexture, CircleGeometry, CylinderGeometry, DirectionalLight, Group, LinearFilter, Mesh, MeshBasicMaterial, MeshStandardMaterial, PCFShadowMap, type Object3D,
   PerspectiveCamera, PlaneGeometry, PMREMGenerator, Raycaster, Scene, SRGBColorSpace, Vector2, Vector3, type BufferGeometry, type Material, type WebGLRenderer,
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -8,10 +8,11 @@ import type { KnobId } from "../../cockpit/controls.ts";
 import { drawLowerPrint, drawPedestalPrint, drawPlacard, drawPrint, drawStack, FLAP_GATE_W, TRIM_SCALE, type StackReading } from "../../cockpit/faces.ts";
 import { EYE_AT, FACE_Z, onPanel, PANEL_AT, project, type Camera, type Viewport } from "../../cockpit/head.ts";
 import {
-  AREAS, COVERS, edges, flapHandleY, GAUGES, HEIGHTS, INNER_KNOB_RADIUS, LARGE, LOWER_PRINT, OUTER_KNOB_RADIUS, PEDESTAL_PRINT, pedestalHeight, place, PLACARD, PLACES, PUSH_PULL, STACK,
-  TRIM_WHEEL, yokePartAt, type GaugeId, type Rect, type Round, type YokePart,
+  AREAS, edges, FIXED_PLACES, flapHandleY, HEIGHTS, INNER_KNOB_RADIUS, LARGE, LOWER_PRINT, OUTER_KNOB_RADIUS, PEDESTAL_PRINT, pedestalHeight, place, PLACARD, PUSH_PULL, SLOTS, STACK,
+  TRIM_WHEEL, yokePartAt, type PanelLayout, type Place, type Rect, type Round, type YokePart,
 } from "../../cockpit/layout.ts";
 import { DIALS, type GaugeValues } from "../../cockpit/reading.ts";
+import type { InstrumentId } from "../../instruments/panel.ts";
 import { DialPicture, type Context, type Dial } from "../../gauges/gauge.ts";
 import type { Controls } from "../../sim/flightModel.ts";
 import { FLAP_DETENTS_DEG } from "../../sim/aircraft.ts";
@@ -23,6 +24,8 @@ import { block, colored, knob, lathe, merged, rod } from "./parts.ts";
 
 export interface CockpitReading {
   readonly gauges: GaugeValues;
+  /** Where the instruments and controls are. */
+  readonly layout: PanelLayout;
   readonly stack: StackReading;
   /** Where the pilot has put the levers and the yoke. */
   readonly controls: Controls;
@@ -102,7 +105,7 @@ function picturedBy(geometry: BufferGeometry, area: Rect): BufferGeometry {
   return plain;
 }
 
-interface DialMesh { readonly id: GaugeId; readonly place: Round; readonly picture: DialPicture<unknown>; readonly texture: CanvasTexture; pixels: number }
+interface DialMesh { readonly id: InstrumentId; readonly place: Round; readonly picture: DialPicture<unknown>; readonly texture: CanvasTexture; pixels: number }
 
 export class CockpitView {
   readonly scene = new Scene();
@@ -113,7 +116,11 @@ export class CockpitView {
   readonly #panel = new Group();
   /** Everything in the axes of the airframe. */
   readonly #airframe = new Group();
-  readonly #dials: readonly DialMesh[];
+  /** The instruments that are fitted, with their knobs and the plates over the empty slots. */
+  readonly #fitted = new Group();
+  readonly #fit: (layout: PanelLayout) => void;
+  #layout: PanelLayout | null = null;
+  #dials: readonly DialMesh[] = [];
   readonly #print = new Face(AREAS.panel, true);
   readonly #lowerPrint = new Face(LOWER_PRINT, true);
   readonly #pedestalPrint = new Face(PEDESTAL_PRINT, true);
@@ -178,34 +185,45 @@ export class CockpitView {
     for (const [shape, face] of [[flat(AREAS.panel, 0.4), this.#print], [flat(LOWER_PRINT, 3.4), this.#lowerPrint], [onPedestal, this.#pedestalPrint]] as const) add(shape, face.material).renderOrder = 1;
     add(flat(PLACARD, 1.2), this.#placard.material);
 
-    const gauges = Object.values(GAUGES), holes = [...gauges, ...COVERS];
     const ring = ({ dial, bezel }: typeof LARGE): [number, number][] => [[dial - 0.4, 1.5], [dial - 0.4, 4], [dial + 0.6, 6.5], [bezel - 1.2, 6.5], [bezel, 5.3], [bezel, 0]];
-    add(merged([
-      ...holes.map(({ x, y, ...size }) => lathe(BLACK, [x, -y, 0], ring(size), size.dial === LARGE.dial ? 56 : 40)),
-      // A closed hole has a plain plate with two screws.
-      ...COVERS.flatMap(({ x, y, dial }) => [colored(new CircleGeometry(dial, 48).translate(x, -y, 3), "#33373b"), ...[-1, 1].map((s) => lathe(METAL, [x + s * dial * 0.72, -y, 3], [[3.4, 0], [3, 1.2], [1.2, 1.4], [0, 0.6]], 12))]),
-    ]), parts);
-    this.#dials = (Object.keys(GAUGES) as GaugeId[]).map((id) => {
-      const picture = new DialPicture(DIALS[id] as Dial<unknown>), texture = pictureTexture(picture.canvas), { x, y, dial } = GAUGES[id];
-      add(new CircleGeometry(dial, 64).translate(x, -y, 1.5), new MeshBasicMaterial({ map: texture }));
-      return { id, place: GAUGES[id], picture, texture, pixels: 0 };
-    });
-    add(merged(gauges.map(({ x, y, dial }) => new CircleGeometry(dial, 48).translate(x, -y, 5.5).toNonIndexed())), glass()).renderOrder = 3;
-
-    const keys = PLACES.filter((p) => p.kind === "button" || p.kind === "hold"), inStack = (r: Rect): boolean => r.x > edges(STACK).left && r.x < edges(STACK).right;
+    add(merged(Object.values(SLOTS).map(({ x, y, ...size }) => lathe(BLACK, [x, -y, 0], ring(size), size.dial === LARGE.dial ? 56 : 40))), parts);
+    const keys = FIXED_PLACES.filter((p) => p.kind === "button" || p.kind === "hold");
     const raised = (r: Rect, from: number, to: number): BufferGeometry => new BoxGeometry(r.w, r.h, to - from).translate(r.x, -r.y, (from + to) / 2);
     add(raised(STACK, 0, HEIGHTS.stack - 0.05), lit(new MeshStandardMaterial({ color: "#0d0f10", roughness: 0.6 })));
-    add(merged([picturedBy(flat(STACK, HEIGHTS.stack), STACK), ...keys.filter(inStack).map((r) => picturedBy(raised(r, HEIGHTS.stack, HEIGHTS.button), STACK))]), this.#stack.material);
-    add(merged(keys.filter((r) => !inStack(r)).map((r) => lathe("#25282b", [r.x, -r.y, 0], [[r.w / 2 + 1.5, 0], [r.w / 2 + 1.5, 2], [r.w / 2 - 0.4, 3], [r.w / 2 - 0.6, HEIGHTS.button - 1], [r.w / 2 - 1.8, HEIGHTS.button], [0, HEIGHTS.button - 0.7]], 20))), parts);
+    add(merged([picturedBy(flat(STACK, HEIGHTS.stack), STACK), ...keys.map((r) => picturedBy(raised(r, HEIGHTS.stack, HEIGHTS.button), STACK))]), this.#stack.material);
 
-    for (const p of PLACES) {
-      if (p.kind !== "knob") continue;
+    const knobMesh = (p: Extract<Place, { kind: "knob" }>): Mesh => {
       const shape = p.radius === OUTER_KNOB_RADIUS ? knob(p.radius, HEIGHTS.stack, p.height, "#3f464b", "#e8ebe9", INNER_KNOB_RADIUS - 1)
         : p.radius === INNER_KNOB_RADIUS ? knob(p.radius, HEIGHTS.stack, p.height, METAL, BLACK) : knob(p.radius, 0, p.height, "#33383c", "#f2f2ee");
-      const mesh = add(shape, parts);
+      const mesh = new Mesh(shape, parts);
       mesh.position.set(p.x, -p.y, 0);
       this.#knobs.set(p.id, mesh);
-    }
+      return mesh;
+    };
+    for (const p of FIXED_PLACES) if (p.kind === "knob") this.#panel.add(knobMesh(p));
+    this.#panel.add(this.#fitted);
+    const panes = glass();
+    this.#fit = ({ gauges, covers, places }) => {
+      for (const mesh of this.#fitted.children) if (mesh instanceof Mesh) { mesh.geometry.dispose(); if (mesh.material instanceof MeshBasicMaterial && mesh.material !== panes) mesh.material.dispose(); }
+      for (const { texture } of this.#dials) texture.dispose();
+      for (const [id, mesh] of this.#knobs) if (mesh.parent === this.#fitted) this.#knobs.delete(id);
+      this.#fitted.clear();
+      this.#dials = gauges.map(({ id, ...at }) => {
+        const picture = new DialPicture(DIALS[id] as Dial<unknown>), texture = pictureTexture(picture.canvas);
+        this.#fitted.add(new Mesh(new CircleGeometry(at.dial, 64).translate(at.x, -at.y, 1.5), new MeshBasicMaterial({ map: texture })));
+        return { id, place: at, picture, texture, pixels: 0 };
+      });
+      const windows = new Mesh(merged(gauges.map(({ x, y, dial }) => new CircleGeometry(dial, 48).translate(x, -y, 5.5).toNonIndexed())), panes);
+      windows.renderOrder = 3;
+      const own = places.filter((p) => !FIXED_PLACES.includes(p)), solid = [
+        // An empty slot has a plain plate with two screws.
+        ...covers.flatMap(({ x, y, dial }) => [colored(new CircleGeometry(dial, 48).translate(x, -y, 3), "#33373b"), ...[-1, 1].map((s) => lathe(METAL, [x + s * dial * 0.72, -y, 3], [[3.4, 0], [3, 1.2], [1.2, 1.4], [0, 0.6]], 12))]),
+        ...own.flatMap((r) => (r.kind === "button" ? [lathe("#25282b", [r.x, -r.y, 0], [[r.w / 2 + 1.5, 0], [r.w / 2 + 1.5, 2], [r.w / 2 - 0.4, 3], [r.w / 2 - 0.6, HEIGHTS.button - 1], [r.w / 2 - 1.8, HEIGHTS.button], [0, HEIGHTS.button - 0.7]], 20)] : [])),
+      ];
+      this.#fitted.add(windows, ...(solid.length ? [new Mesh(merged(solid), parts)] : []), ...own.flatMap((p) => (p.kind === "knob" ? [knobMesh(p)] : [])));
+      if (this.#sun) withShadows(this.#fitted);
+      this.#shadowsMoved();
+    };
 
     this.#levers = this.#makeLevers(add, parts);
     const { x, y, behind, radius, wide } = TRIM_WHEEL, notches = 44;
@@ -214,7 +232,7 @@ export class CockpitView {
       ...Array.from({ length: notches }, (_, i) => colored(new BoxGeometry(wide + 1, 3, 3).translate(0, 0, radius).rotateX((i / notches) * 2 * Math.PI), "#3b4045")),
     ]), parts);
     this.#trimWheel.position.set(x, -y, -behind);
-    if (this.#sun) this.scene.traverse((o) => { if (o instanceof Mesh && o.material instanceof MeshStandardMaterial) o.castShadow = o.receiveShadow = true; });
+    if (this.#sun) withShadows(this.scene);
   }
 
   #makeSun(renderer: WebGLRenderer): DirectionalLight {
@@ -300,6 +318,7 @@ export class CockpitView {
     const half = Math.tan(camera.highDeg / 2 * DEG), corner = Math.atan(half * Math.hypot(1, this.camera.aspect)), ahead = Math.acos(Math.cos(camera.yawDeg * DEG) * Math.cos(camera.pitchDeg * DEG));
     for (const mesh of this.#rear) mesh.visible = ahead + corner > Math.PI / 2;
 
+    if (r.layout !== this.#layout) { this.#layout = r.layout; this.#fit(r.layout); }
     /** Pixels per millimeter at a place on the panel. */
     const scaleAt = (x: number, y: number): number => (project(camera, viewport, onPanel(x, y))?.scale ?? 0) * pixelRatio;
     for (const dial of this.#dials) {
@@ -312,7 +331,7 @@ export class CockpitView {
       dial.texture.needsUpdate = true;
     }
     const draw = (face: Face, content: string, paint: (ctx: Context) => void): void => { this.drawnPictures += Number(face.draw(settled ? scaleAt(face.area.x, face.area.y) : null, this.#mostPixels, content, paint)); };
-    draw(this.#print, "", drawPrint);
+    draw(this.#print, r.layout.places.map((p) => `${p.id} ${p.x} ${p.y}`).join(), (ctx) => drawPrint(ctx, r.layout));
     draw(this.#lowerPrint, "", drawLowerPrint);
     draw(this.#pedestalPrint, "", drawPedestalPrint);
     draw(this.#placard, "", drawPlacard);
@@ -347,6 +366,8 @@ export class CockpitView {
     return [yoke!.visible ? 1 : 0, yoke!.position.z, yoke!.rotation.z * 130, throttle.position.z, mixture.position.z, flaps.position.y].map((v) => Math.round(v * 2)).join();
   }
 }
+
+const withShadows = (all: Object3D): void => all.traverse((o) => { if (o instanceof Mesh && o.material instanceof MeshStandardMaterial) o.castShadow = o.receiveShadow = true; });
 
 /** A faint reflection of the windows on the instrument glasses. */
 function glass(): MeshBasicMaterial {

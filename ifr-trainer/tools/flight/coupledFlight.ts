@@ -4,6 +4,8 @@
  */
 import type { AutopilotButton } from "../../src/autopilot/autopilot.ts";
 import { geodesicDirect } from "../../src/geo/geodesy.ts";
+import { isFitted, STANDARD, type Panel } from "../../src/instruments/panel.ts";
+import type { NavReading } from "../../src/nav/radios.ts";
 import { approachStart, startRadios } from "../../src/nav/start.ts";
 import { buildStations, courseFrame } from "../../src/nav/stations.ts";
 import { requireValue, type NavData } from "../../src/navdata/index.ts";
@@ -11,7 +13,7 @@ import { STEP_SEC, type Weather } from "../../src/sim/flightModel.ts";
 import type { Action } from "../../src/sim/pilotControls.ts";
 import { Session, type FlightStart, type Status } from "../../src/sim/session.ts";
 import { buildWorld } from "../../src/sim/world.ts";
-import { DEG, degMag, degTrue } from "../../src/units/angles.ts";
+import { DEG, degMag, degTrue, type DegMag } from "../../src/units/angles.ts";
 import { feetMsl, METERS_PER_FOOT, METERS_PER_NAUTICAL_MILE, meters } from "../../src/units/quantity.ts";
 import { aircraft, CALM, ground, runtime } from "./flight.ts";
 import { Tracker, type Tracking } from "./instrumentPilot.ts";
@@ -33,11 +35,17 @@ export class CoupledFlight {
     this.#throttle = session.controls.current.throttle;
   }
 
-  static async begin(nav: NavData, start: Omit<Extract<FlightStart, { kind: "air" }>, "kind">, localizer: string | null, weather: Partial<Weather> = {}, seed = 1): Promise<CoupledFlight> {
+  static async begin(nav: NavData, start: Omit<Extract<FlightStart, { kind: "air" }>, "kind">, localizer: string | null, weather: Partial<Weather> = {}, seed = 1, panel: Panel = STANDARD): Promise<CoupledFlight> {
     const world = buildWorld(nav, ground), { stations } = world;
     const radios = startRadios(stations, start.position, localizer);
-    return new CoupledFlight(await Session.begin(runtime, aircraft, { kind: "air", ...start }, { ...CALM, ...weather }, world, radios, seed), start.calibratedKt);
+    return new CoupledFlight(await Session.begin(runtime, aircraft, { kind: "air", ...start }, { ...CALM, ...weather }, world, radios, seed, panel), start.calibratedKt);
   }
+
+  /** Heading and NAV 1 as the pilot reads them, on the HSI if there is one. */
+  get heading(): number { const r = this.session.instruments(); return this.#hsi ? r.card.heading : r.headingIndicated; }
+  get reading(): NavReading { const { hsi, nav1 } = this.session.radios; return this.#hsi ? hsi.reading : nav1.reading; }
+  setCourse(course: DegMag): void { const { hsi, nav1 } = this.session.radios; if (this.#hsi) hsi.course = course; else nav1.set({ obs: course }); }
+  get #hsi(): boolean { return isFitted(this.session.panel, "hsi"); }
 
   press(...buttons: AutopilotButton[]): void { for (const b of buttons) this.session.autopilot.press(b); }
 
@@ -84,7 +92,7 @@ export interface CoupledIls {
 
 /** An ILS from a radar vector: 30 degrees off the course, level, 5.5 NM before the final approach fix. */
 export async function flyCoupledIls(
-  nav: NavData, runwayEnd: string, side: "left" | "right", weather: Partial<Weather> = {}, options: { seed?: number; speedKt?: number; angleDeg?: number; log?: (line: string) => void } = {},
+  nav: NavData, runwayEnd: string, side: "left" | "right", weather: Partial<Weather> = {}, options: { seed?: number; speedKt?: number; angleDeg?: number; panel?: Panel; log?: (line: string) => void } = {},
 ): Promise<CoupledIls> {
   const begin = approachStart(nav, runwayEnd), airport = [...nav.airports.values()].find((a) => a.localizers.some((l) => l.runwayEnd === runwayEnd));
   const facility = airport?.localizers.find((l) => l.runwayEnd === runwayEnd), end = airport?.runways.flatMap((r) => r.ends).find((e) => e.key === runwayEnd);
@@ -94,9 +102,9 @@ export async function flyCoupledIls(
   const position = geodesicDirect(back, degTrue(begin.courseTrue + away * 90), meters(1.2 * METERS_PER_NAUTICAL_MILE));
   const f = await CoupledFlight.begin(nav, {
     position, headingTrue: degTrue(begin.courseTrue - away * angle), altitude: begin.altitude, calibratedKt: options.speedKt ?? 90,
-  }, facility.ident, weather, options.seed);
-  const s = f.session, ap = s.autopilot, { nav1 } = s.radios, modes: string[] = [];
-  ap.setHeadingBug(Math.round(s.instruments().headingIndicated));
+  }, facility.ident, weather, options.seed, options.panel);
+  const s = f.session, ap = s.autopilot, modes: string[] = [];
+  ap.setHeadingBug(Math.round(f.heading));
   f.press("AP", "FD", "HDG", "ALT", "APR");
 
   const localizer = new Tracker(), glideslope = new Tracker();
@@ -105,7 +113,7 @@ export async function flyCoupledIls(
   const watch = (): void => {
     const { lateral, lateralArmed, vertical, glideslopeArmed } = ap.annunciations, mode = `${lateral}${lateralArmed ? `+${lateralArmed}` : ""} ${vertical}${glideslopeArmed ? "+GS" : ""}`;
     if (modes.at(-1) !== mode) modes.push(mode);
-    const r = s.instruments(), n = nav1.reading, height = r.altitudeFt - fieldFt;
+    const r = s.instruments(), n = f.reading, height = r.altitudeFt - fieldFt;
     largestBankDeg = Math.max(largestBankDeg, Math.abs(r.rollDeg));
     if (vertical === "ALT") largestAltitudeErrorFt = Math.max(largestAltitudeErrorFt, Math.abs(r.altitudeFt - begin.altitude));
     if (lateral === "APR") {
@@ -116,7 +124,7 @@ export async function flyCoupledIls(
     }
     if (options.log && f.seconds >= next) {
       next += 10;
-      options.log(`${f.seconds.toFixed(0).padStart(4)} ${mode.padEnd(12)} hdg ${r.headingIndicated.toFixed(1)} bank ${r.rollDeg.toFixed(1)} alt ${r.altitudeFt.toFixed(0)} vs ${s.state.truth.verticalSpeedFpm.toFixed(0)} kt ${r.airspeedKt.toFixed(0)} loc ${n.lateral.toFixed(3)} gs ${n.vertical.toFixed(3)} dme ${n.dmeNmi?.toFixed(1)}`);
+      options.log(`${f.seconds.toFixed(0).padStart(4)} ${mode.padEnd(12)} hdg ${f.heading.toFixed(1)} bank ${r.rollDeg.toFixed(1)} alt ${r.altitudeFt.toFixed(0)} vs ${s.state.truth.verticalSpeedFpm.toFixed(0)} kt ${r.airspeedKt.toFixed(0)} loc ${n.lateral.toFixed(3)} gs ${n.vertical.toFixed(3)} dme ${n.dmeNmi?.toFixed(1)}`);
     }
   };
   f.run(900, () => { watch(); return s.instruments().altitudeFt <= fieldFt + 200; });
@@ -125,7 +133,7 @@ export async function flyCoupledIls(
   const atDecision = { localizer: localizer.result, glideslope: glideslope.result, status: s.status };
   const below = { localizer: 0, glideslope: 0 };
   f.run(30, () => {
-    const n = nav1.reading;
+    const n = f.reading;
     below.localizer = Math.max(below.localizer, Math.abs(n.lateral));
     below.glideslope = Math.max(below.glideslope, Math.abs(n.vertical));
     return s.instruments().altitudeFt <= fieldFt + 100;
@@ -148,7 +156,7 @@ export interface VorFlight {
 }
 
 /** Intercepts a course to a VOR at 45 degrees, 10 NM out, and follows it over the station and 8 NM beyond. */
-export async function flyVor(nav: NavData, ident: string, course: number, weather: Partial<Weather> = {}, seed = 3): Promise<VorFlight> {
+export async function flyVor(nav: NavData, ident: string, course: number, weather: Partial<Weather> = {}, seed = 3, panel?: Panel): Promise<VorFlight> {
   const vor = buildStations(nav).vors.find((v) => v.ident === ident);
   if (!vor) throw new Error(`no VOR ${ident}`);
   const courseTrue = degTrue(course + vor.declination);
@@ -156,11 +164,12 @@ export async function flyVor(nav: NavData, ident: string, course: number, weathe
   const f = await CoupledFlight.begin(nav, {
     position: geodesicDirect(back, degTrue(courseTrue + 90), meters(2 * METERS_PER_NAUTICAL_MILE)), headingTrue: degTrue(courseTrue - 45),
     altitude: feetMsl(3000), calibratedKt: 100,
-  }, null, weather, seed);
+  }, null, weather, seed, panel);
   const s = f.session, ap = s.autopilot;
-  s.radios.nav1.set({ active: vor.frequency, obs: degMag(course) });
+  s.radios.nav1.set({ active: vor.frequency });
+  f.setCourse(degMag(course));
   f.run(1);
-  ap.setHeadingBug(s.instruments().headingIndicated);
+  ap.setHeadingBug(f.heading);
   f.press("AP", "HDG", "ALT", "NAV");
   let trackingSec = 0, overshootNmi = 0, trackedNmi = 0, nearBankDeg = 0;
   f.run(1000, () => {
@@ -189,7 +198,7 @@ export interface BackCourseFlight {
 }
 
 /** The charted back course approach to KGFK 17R, with the fixes and altitudes of the procedure: the needle reads in reverse all the way. */
-export async function flyBackCourse(nav: NavData, weather: Partial<Weather> = {}, seed = 1): Promise<BackCourseFlight> {
+export async function flyBackCourse(nav: NavData, weather: Partial<Weather> = {}, seed = 1, panel?: Panel): Promise<BackCourseFlight> {
   const airport = nav.airports.get("KGFK"), approach = airport?.approaches.find((a) => a.kind === "LOC-BC"), facility = airport?.localizers.find((l) => l.key === approach?.localizer);
   const loc = buildStations(nav).locs.find((l) => l.ident === facility?.ident), [faf, stepdown, missed] = approach?.final ?? [];
   const dme = (leg: typeof faf): number => leg?.navaidFix?.distanceNmi ?? NaN;
@@ -198,16 +207,16 @@ export async function flyBackCourse(nav: NavData, weather: Partial<Weather> = {}
   const f = await CoupledFlight.begin(nav, {
     position: geodesicDirect(out, degTrue(loc.courseTrue + 90), meters(METERS_PER_NAUTICAL_MILE)), headingTrue: degTrue(loc.courseTrue + 180 + 30),
     altitude: faf.altitude.ftMsl, calibratedKt: 90,
-  }, facility.ident, weather, seed);
+  }, facility.ident, weather, seed, panel);
   const s = f.session, ap = s.autopilot, toStepdown = new Tracker(), toMissed = new Tracker();
   // The indicator keeps the front course that it has at the start, as a horizontal situation indicator would.
-  ap.setHeadingBug(s.instruments().headingIndicated);
+  ap.setHeadingBug(f.heading);
   f.press("AP", "HDG", "ALT", "BC");
   const captured = f.run(300, () => ap.annunciations.lateral === "BC");
   f.run(30);
   let glideslopeCaptured = false, descending = false;
   f.run(400, () => {
-    const { reading } = s.radios.nav1, distance = reading.dmeNmi ?? Infinity;
+    const { reading } = f, distance = reading.dmeNmi ?? Infinity;
     if (!descending && distance <= dme(faf)) {
       descending = true;
       ap.selectAltitude(stepdown.altitude!.ftMsl);

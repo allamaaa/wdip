@@ -3,7 +3,7 @@
  * x to the right, y up and z to the rear.
  */
 import { DEG } from "../units/angles.ts";
-import { AREAS, edges, MIDDLE_X, PLACES, type AreaName, type Rect, type Sight } from "./layout.ts";
+import { AREAS, edges, FIXED_PLACES, MIDDLE_X, type AreaName, type Rect, type Sight } from "./layout.ts";
 
 export type Point = readonly [x: number, y: number, z: number];
 export interface Viewport { readonly width: number; readonly height: number }
@@ -67,7 +67,7 @@ const LEVERS = { pitchDeg: -24, distanceMm: 540 };
 /** What this view must show: the corners of the area, and the levers where they stand out farthest. */
 export const LEVER_POINTS: readonly Point[] = [
   ...(["left", "right"] as const).flatMap((side) => (["top", "bottom"] as const).map((end) => onPanel(edges(AREAS.levers)[side], edges(AREAS.levers)[end]))),
-  ...PLACES.flatMap((p) => (p.kind === "lever" && p.id !== "trim" ? [-1, 1].flatMap((s) => [onPanel(p.x + s * p.w / 2, p.y, p.height), onPanel(p.x, p.y + s * p.h / 2, p.height)]) : [])),
+  ...FIXED_PLACES.flatMap((p) => (p.kind === "lever" && p.id !== "trim" ? [-1, 1].flatMap((s) => [onPanel(p.x + s * p.w / 2, p.y, p.height), onPanel(p.x, p.y + s * p.h / 2, p.height)]) : [])),
 ];
 function leversView({ width, height }: Viewport, { x, y, zoom }: { readonly x: number; readonly y: number; readonly zoom: number }): Camera {
   const { pitchDeg, distanceMm } = LEVERS, [sin, cos] = [Math.sin(pitchDeg * DEG), Math.cos(pitchDeg * DEG)], area = AREAS.levers, middle = onPanel(area.x, area.y);

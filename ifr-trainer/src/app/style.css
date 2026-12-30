@@ -9,7 +9,7 @@ button:hover { background: #2e3337; }
 header button:disabled { opacity: 0.45; cursor: not-allowed; }
 :focus-visible { outline: 3px solid #ff9a2e; outline-offset: 2px; }
 
-#app { height: 100%; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 250px; gap: 8px 14px; padding: 8px 14px 14px; }
+#app { height: 100%; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(250px, 19.5vw, 390px); gap: 8px 14px; padding: 8px 14px 14px; }
 header { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; }
 #message { flex: 1; font-weight: 700; color: #ffb866; }
 #clock { font-variant-numeric: tabular-nums; margin-right: 8px; }
@@ -180,7 +180,11 @@ body > .instructor { padding: 8px; }
 .loading { padding: 24px; }
 
 aside { display: flex; flex-direction: column; gap: 9px; overflow-y: auto; }
-.tach { width: 172px; margin: 0 auto; }
+/* Tachometer, and the slot right of it. Without an instrument there, the tachometer is in the middle. */
+#side-gauges { display: flex; justify-content: center; gap: 6px; flex: none; }
+#side-gauges .gauge { flex: 0 1 190px; }
+#side-gauges .blank { display: none; }
+#gauges .blank::before { content: ""; position: absolute; inset: 3%; border-radius: 50%; background: #2c3033; border: 3px solid #202325; }
 aside label, .flaps, .fuel, .compass, .timer, #yoke { display: block; font-size: 14px; }
 aside output { font-variant-numeric: tabular-nums; font-weight: 700; }
 input[type=range] { display: block; width: 100%; margin: 3px 0 0; accent-color: #ff9a2e; }
@@ -211,6 +215,9 @@ dialog h2 { margin: 0 0 8px; }
 #start-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 #start-fields label { display: block; font-size: 14px; }
 #start-fields input, #start-fields select { display: block; width: 100%; min-height: 40px; margin-top: 4px; padding: 6px 8px; background: #0d0e0f; border: 1px solid #6b7277; border-radius: 4px; }
+#instruments { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 14px; margin: 0; padding: 8px 0 0; min-width: 0; border: 0; border-top: 1px solid #6b7277; }
+#instruments legend { padding: 0 10px 0 0; font-weight: 700; }
+#instruments .note { grid-column: 1 / -1; margin: 0; font-size: 13px; color: #cfd4d7; }
 #start { width: 100%; min-height: 48px; margin-top: 18px; font-weight: 700; background: #ff9a2e; border-color: #ff9a2e; color: #16181a; }
 #start:disabled { opacity: 0.45; cursor: default; }
 #cycle, #scenery-source { font-size: 13px; color: #b6bcc0; margin: 14px 0 0; }
@@ -254,7 +261,8 @@ dialog h2 { margin: 0 0 8px; }
 .touch .sources button { font-size: 12px; min-height: 36px; }
 .touch .knob { width: 30%; height: 30%; }
 .touch aside { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; padding: 10px 6px; overflow: visible; }
-.touch .tach { width: 100%; max-width: 172px; }
+.touch #side-gauges { grid-column: 1 / -1; }
+.touch #gauges .blank { display: none; }
 .touch input[type=range] { min-height: 32px; }
 .touch #touch { display: flex; justify-content: space-between; gap: 14px; touch-action: none; }
 #touch-left { flex: 1; max-width: 230px; display: grid; grid-template: 40px 34px 1fr / 40px 1fr 1fr; gap: 5px; }

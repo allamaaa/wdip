@@ -9,8 +9,81 @@
 | 5. Terrain, imagery and runways | Complete and approved |
 | 5b. Instructor map, added by the owner | Complete and approved. The fields for latitude and longitude were removed on the owner's request |
 | 6. 3D cockpit | Complete. The owner asked for 6b before going on |
-| 6b. Cockpit after the owner's C172 model, added by the owner | Complete, waits for approval |
+| 6b. Cockpit after the owner's C172 model, added by the owner | Complete and approved |
+| 6c. HSI, bearing indicator and a choice of instruments, added by the owner | Complete, waits for approval |
 | 7-8 | Not started |
+
+# Milestone 6c: HSI, bearing indicator and a choice of instruments
+
+The owner asked on 2026-12-30 for a horizontal situation indicator (HSI), and for a panel whose instruments can be chosen, later also moved. Approved: the HSI takes the place of the
+heading indicator, the NAV 1 gauge stays as a backup for the glideslope, and a bearing indicator goes beside the tachometer.
+
+## Plan
+
+| Part | Task |
+| --- | --- |
+| `src/instruments/panel.ts` | The panel as data: 10 large and 5 small slots, one instrument in each, two presets (HSI, Standard), and the rules for a panel that can be flown |
+| `src/instruments/slavedCompass.ts`, `bearingIndicator.ts` | A directional gyro that a flux valve corrects, for the cards of HSI and bearing indicator; pointers to the VORs of NAV 1 and NAV 2 |
+| `src/nav/radios.ts` | A second course for the receiver NAV 1: HSI and NAV 1 gauge each have their own course knob |
+| `src/sim/session.ts` | The autopilot takes heading and course from the instruments that are fitted |
+| `src/cockpit/`, `src/view/cockpit/`, `src/app/` | Instruments and their knobs go where their slot is, in 3D and in 2D. The choice is on the start screen and is remembered |
+
+## Acceptance criteria and tolerances
+
+| Criterion | Tolerance | Why this much | Result |
+| --- | --- | --- | --- |
+| Heading on the HSI card against the magnetic heading, in an hour of flight and in turns | 0.1 degrees | No failure exists before Milestone 7, so the slaving removes all drift | Met, tested. The free gyro drifts by more than 10 degrees in the same hour |
+| Slaving rate after a misalignment | 3 degrees per minute, within 1 % | Bendix/King KCS 55A | Met, tested from both sides, so that the drift of the gyro cancels out |
+| Deflection of the HSI against the NAV 1 gauge with the same course | equal | Same receiver | Met, tested at 52 radials and 3 courses |
+| Bearing pointer against the bearing computed from positions and the published declination of the VOR | 0.1 degrees | The VOR signal has no error in this simulator | Met, tested at 16 radials of GFK |
+| Bearing pointer on a localizer, or without a signal | 90 degrees to the right of the top, within 0.1 | Bendix/King KNI 582 | Met, tested |
+| HSI on a back course, with the front course set | the bar is on the side of the course | FAA-H-8083-15B, chapter 9 | Met, tested on the drawn picture |
+| Coupled ILS and back course on the HSI | the limits of Milestone 4 | FAA AC 120-29A | Met, see below |
+| Every panel that can be chosen: parts do not touch, every control works in 3D and 2D | exact | Clicks and readings must be unambiguous | Places met and tested for all 11 panels. Knobs operated in a browser with both layouts |
+| Numerals of the new dials in the panel view and in the pilot view; draw calls of the cockpit; gauges redrawn while nothing moves | 14; 11 px; 80; none | As in Milestone 6b | 18.2; 11.6 px; 53; none |
+| Test flights of earlier milestones, with the Standard panel | unchanged | Only the instruments are new | All 35 rows are the same as before |
+
+## Test flights with the HSI
+
+`npm run flight:report`, deflections in fractions of full scale, largest (RMS). The circular allows 0.33 on the localizer and 0.50 on the glideslope.
+
+| Flight | Weather | Result |
+| --- | --- | --- |
+| ILS KGFK/35L | calm | Localizer 0.00 (0.00), glideslope 0.01 (0.01), -1 ft beside the centerline at 200 ft |
+| ILS KGFK/35L | 15 kt from the left ahead, moderate turbulence | Localizer 0.24 (0.10), glideslope 0.36 (0.14), 2 ft beside the centerline at 200 ft |
+| ILS KFAR/18 | 15 kt from the right | Localizer 0.00 (0.00), glideslope 0.01 (0.01), -1 ft beside the centerline at 200 ft |
+| ILS KFAR/36 | 15 kt from the left | Localizer 0.00 (0.00), glideslope 0.01 (0.01), 1 ft beside the centerline at 200 ft |
+| Back course KGFK 17R | calm | Localizer 0.05 (0.02) to the stepdown fix, 0.01 (0.00) from there |
+| Back course KGFK 17R | 15 kt from the right ahead, moderate turbulence | Localizer 0.18 (0.08) to the stepdown fix, 0.32 (0.17) from there |
+| VOR GFK 360 | 15 kt across | 0.01 NM past the course, then within 0.00 NM, largest bank near the station 0 deg |
+| VOR FAR 330 | 15 kt across, light turbulence | 0.02 NM past the course, then within 0.05 NM, largest bank near the station 9 deg |
+
+## Verified
+
+- **Automated:** 661 tests, type check and production build. New: `tests/unit/panelChoice.test.ts`, `slavedCompass.test.ts`, `hsiDial.test.ts` (the drawn picture of the HSI, on the approach, outbound, crossing
+  the course and on the back course) and `tests/sim/coupledHsi.test.ts`. The tests of the panel layout now run for all 11 panels.
+- **In Chromium, with the production build:** 125 checks of the 3D cockpit, mostly with the HSI layout, the knobs with both; 21 of the choice of instruments (start screen, memory, reset, new flight, 2D and 3D); and
+  the older checks of map, autopilot, window sizes, a browser without WebGL and a lost graphics context. A coupled ILS 35L was flown there in real time with the HSI to 200 ft, with 0.3 dots
+  of glideslope deflection at the end and a centered localizer.
+- **By eye:** both layouts, empty slots and swapped instruments in 3D and in 2D, on computers, an emulated phone upright and sideways, and in low windows.
+- **Time for one picture** without a graphics card: 235 and 240 ms with this version against 237 and 234 ms with Milestone 6b on a computer, and 154 ms for both on a phone. This only compares the two.
+- **Not verified:** a real graphics card, a real phone, Firefox, Safari.
+
+## Findings
+
+- **The knob of the NAV 1 gauge covered a screw** when the gauge is beside the tachometer. Found by the test of all panels. The screw was moved.
+- **Two checks of mine could not fail,** in the script for the start screen. They were replaced by real ones, which pass.
+
+## Assumptions and limits
+
+- **The HSI layout is the default** (chosen by the developer). The Standard layout is one choice away.
+- **Sources of the instrument details:** the behavior is from the FAA Instrument Flying Handbook (FAA-H-8083-15B, figures 5-26, 5-38 and 9-13). The slaving rate, the scales, the flags and the resting place of the pointers are
+  from Bendix/King manuals (KCS 55A, KNI 582), which could only be read as extracts in a web search, because their hosts are not reachable from the development machine.
+- **The compass system starts aligned,** and errors of the flux valve in turns are not simulated. Its heading flag exists, but nothing sets it before the failures of Milestone 7.
+- **The heading bug is one setting** for both kinds of heading instrument, as before.
+- **Only three slots can be changed.** Any instrument in any slot, and later free positions, are planned for after Milestone 7.
+- **Without the NAV 1 gauge** the HSI is the only glideslope. That can be chosen; removing both cannot.
+- **The needle lag of the pointers (0.4 s)** is my assumption, as for the other needles.
 
 # Milestone 6b: cockpit after the owner's C172 model
 

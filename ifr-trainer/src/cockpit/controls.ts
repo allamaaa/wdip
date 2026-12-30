@@ -12,7 +12,7 @@ import type { Session } from "../sim/session.ts";
 
 export type RadioName = NavName | "com";
 export type KnobId =
-  | "altimeterSetting" | "headingCard" | "headingBug" | "altitudeOuter" | "altitudeInner"
+  | "altimeterSetting" | "headingCard" | "headingBug" | "hsi.course" | "altitudeOuter" | "altitudeInner"
   | `${NavName}.obs` | `${RadioName}.outer` | `${RadioName}.inner`;
 export type ButtonId = `${RadioName}.swap` | `${NavName}.ident` | `source.${NavName}` | `autopilot.${AutopilotButton}` | "disconnect" | "timerStart" | "timerReset";
 /** Buttons that work only while they are held. */
@@ -116,6 +116,7 @@ export function panelControls(session: () => Session | null, held: ReadonlySet<A
       altimeterSetting: knob("Altimeter setting knob", (s, n) => s.sixPack.setAltimeter(s.sixPack.read().altimeterSettingInHg + n * ALTIMETER_KNOB_STEP)),
       headingCard: knob("Heading indicator realign knob", (s, n) => s.sixPack.turnHeadingCard(n), true),
       headingBug: knob("Heading bug knob", (s, n) => s.autopilot.setHeadingBug(s.autopilot.headingBug + n), true),
+      "hsi.course": knob("HSI course knob", (s, n) => s.radios.hsi.turnCourse(n), true),
       altitudeOuter: knob("Altitude knob, steps of 1,000 feet", altitude(1000)), altitudeInner: knob("Altitude knob, steps of 100 feet", altitude(100)),
       "nav1.obs": knob("NAV 1 course knob", (s, n) => s.radios.nav1.turnObs(n), true), "nav2.obs": knob("NAV 2 course knob", (s, n) => s.radios.nav2.turnObs(n), true),
       "nav1.outer": nav1.outer, "nav1.inner": nav1.inner, "nav2.outer": nav2.outer, "nav2.inner": nav2.inner, "com.outer": com.outer, "com.inner": com.inner,

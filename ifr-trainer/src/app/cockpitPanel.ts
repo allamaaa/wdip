@@ -4,7 +4,7 @@ import { create } from "./elements.ts";
 import { DRAG_PIXELS, HandSpeed, WheelDetents } from "./knob.ts";
 import type { ButtonId, EntryId, HoldId, LeverId, PanelControls } from "../cockpit/controls.ts";
 import { Head, onPanel, project, sight, viewsFor, type Camera, type Point, type ViewName, type Viewport } from "../cockpit/head.ts";
-import { controlAt, flapPosition, inertAt, leverPlace, place, PLACES, sightAt, type LeverPositions, type Place, type YokePart } from "../cockpit/layout.ts";
+import { controlAt, FIXED_PLACES, flapPosition, inertAt, leverPlace, place, sightAt, type LeverPositions, type Place, type YokePart } from "../cockpit/layout.ts";
 import type { Action, Stick } from "../sim/pilotControls.ts";
 import type { CockpitReading, CockpitView } from "../view/cockpit/cockpitView.ts";
 
@@ -50,6 +50,7 @@ export class CockpitPanel {
   #open: EntryId | null = null;
   #camera: Camera | null = null;
   #viewport: Viewport = { width: 1, height: 1 };
+  #places: readonly Place[] = [];
   /** The button that is held down now. */
   pressed: ButtonId | HoldId | null = null;
 
@@ -69,7 +70,7 @@ export class CockpitPanel {
     this.#name.ariaHidden = "true";
     canvas.parentElement!.append(this.#name);
     canvas.addEventListener("pointerleave", () => this.#show(""));
-    for (const p of PLACES) {
+    for (const p of FIXED_PLACES) {
       if (p.kind !== "entry") continue;
       const field = new EntryField("typed", controls.entries[p.id], () => { field.element.hidden = true; this.#open = null; });
       field.element.hidden = true;
@@ -100,6 +101,7 @@ export class CockpitPanel {
     const cockpit = this.#cockpit(), held = (plus: Action, minus: Action): number => Number(this.#held.has(plus)) - Number(this.#held.has(minus));
     if (!cockpit || viewport.width === 0 || viewport.height === 0) return null;
     this.#viewport = viewport;
+    this.#places = reading.layout.places;
     this.#head.look(held("lookRight", "lookLeft"), held("lookUp", "lookDown"), dtSec, viewport);
     this.#camera = this.#head.camera(dtSec, viewport);
     this.#drawViews(viewsFor(viewport));
@@ -128,7 +130,7 @@ export class CockpitPanel {
   }
   #controlAt(event: MouseEvent): Place | null {
     const { x, y } = this.#at(event);
-    return this.#camera && controlAt(sight(this.#camera, this.#viewport, x, y), this.#positions);
+    return this.#camera && controlAt(sight(this.#camera, this.#viewport, x, y), this.#places, this.#positions);
   }
   get #positions(): LeverPositions {
     const { throttle, mixture, flaps, trim } = this.#controls.levers;

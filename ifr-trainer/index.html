@@ -22,18 +22,9 @@
   </header>
   <div id="window"><canvas id="view" role="img" aria-label="View through the windshield"></canvas><p id="view-message" hidden></p></div>
   <div id="panel">
-  <main><div id="gauges">
-    <div class="gauge"><canvas id="airspeed" role="img"></canvas></div>
-    <div class="gauge"><canvas id="attitude" role="img"></canvas></div>
-    <div class="gauge"><canvas id="altimeter" role="img"></canvas><button id="setting-knob" class="knob" type="button" aria-label="Altimeter setting knob"></button></div>
-    <div class="gauge nav"><canvas id="nav1-indicator" role="img"></canvas><button id="obs1-knob" class="knob" type="button" aria-label="NAV 1 course knob"></button></div>
-    <div class="gauge"><canvas id="turn" role="img"></canvas></div>
-    <div class="gauge"><canvas id="heading" role="img"></canvas><button id="heading-knob" class="knob" type="button" aria-label="Heading indicator realign knob"></button><button id="bug-knob" class="knob right" type="button" aria-label="Heading bug knob"></button></div>
-    <div class="gauge"><canvas id="vertical" role="img"></canvas></div>
-    <div class="gauge nav"><canvas id="nav2-indicator" role="img"></canvas><button id="obs2-knob" class="knob" type="button" aria-label="NAV 2 course knob"></button></div>
-  </div></main>
+  <main><div id="gauges"></div></main>
   <aside>
-    <div class="tach"><canvas id="tachometer" role="img"></canvas></div>
+    <div id="side-gauges"></div>
     <div class="compass"><span>Compass</span><output id="compass">---</output></div>
     <label>Throttle <output id="throttle-value"></output><input id="throttle" type="range" min="0" max="1" step="0.01"></label>
     <label>Mixture <output id="mixture-value"></output><input id="mixture" type="range" min="0" max="1" step="0.01"></label>
@@ -68,6 +59,7 @@
       <label>Wind speed, knots<input id="wind-speed" type="number" min="0" max="50" step="1" value="0" required></label>
       <label>Turbulence<select id="turbulence"><option value="none">None</option><option value="light">Light</option><option value="moderate">Moderate</option><option value="severe">Severe</option></select></label>
       <label>Altimeter setting, inHg<input id="qnh" type="number" min="28.10" max="31.00" step="0.01" value="29.92" required></label>
+      <fieldset id="instruments"><legend>Instrument panel</legend></fieldset>
     </div>
     <button id="start" type="submit" disabled>Start flight</button>
     <p id="cycle"></p>

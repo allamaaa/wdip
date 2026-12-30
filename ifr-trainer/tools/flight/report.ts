@@ -1,5 +1,6 @@
 /** Prints the performance and approach tables. Numbers come from flying the simulator, nothing is stored. */
 import { readFileSync } from "node:fs";
+import { WITH_HSI } from "../../src/instruments/panel.ts";
 import { loadNavData } from "../../src/navdata/index.ts";
 import type { Turbulence, Weather } from "../../src/sim/flightModel.ts";
 import { degTrue } from "../../src/units/angles.ts";
@@ -64,4 +65,21 @@ for (const [ident, course, name, weather] of [
 ] as const) {
   const v = await flyVor(nav, ident, course, weather);
   console.log(`| ${ident} ${course} | ${name} | ${v.overshootNmi.toFixed(2)} NM | ${v.trackedNmi.toFixed(2)} NM | ${v.nearBankDeg.toFixed(0)} deg |`);
+}
+
+console.log("\nThe same with the HSI: heading and course for the autopilot come from it.\n\n| Flight | Weather | Result |\n| --- | --- | --- |");
+for (const [runway, side, name, weather] of [
+  ["KGFK/35L", "right", "calm", {}], ["KGFK/35L", "left", "15 kt from the left ahead, moderate turbulence", wind(300, "moderate")], ["KFAR/18", "right", "15 kt from the right", wind(270)],
+  ["KFAR/36", "left", "15 kt from the left", wind(270)],
+] as const) {
+  const f = await flyCoupledIls(nav, `runway:${runway}`, side, weather, { panel: WITH_HSI });
+  console.log(`| ILS ${runway} | ${name} | Localizer ${cell(f.localizer)}, glideslope ${cell(f.glideslope)}, ${f.rightFt.toFixed(0)} ft beside the centerline at 200 ft |`);
+}
+for (const [name, weather] of [["calm", {}], ["15 kt from the right ahead, moderate turbulence", wind(240, "moderate")]] as const) {
+  const b = await flyBackCourse(nav, weather, 1, WITH_HSI);
+  console.log(`| Back course KGFK 17R | ${name} | Localizer ${cell(b.toStepdown)} to the stepdown fix, ${cell(b.toMissed)} from there |`);
+}
+for (const [ident, course, name, weather] of [["GFK", 360, "15 kt across", wind(270)], ["FAR", 330, "15 kt across, light turbulence", wind(240, "light")]] as const) {
+  const v = await flyVor(nav, ident, course, weather, 3, WITH_HSI);
+  console.log(`| VOR ${ident} ${course} | ${name} | ${v.overshootNmi.toFixed(2)} NM past the course, then within ${v.trackedNmi.toFixed(2)} NM, largest bank near the station ${v.nearBankDeg.toFixed(0)} deg |`);
 }

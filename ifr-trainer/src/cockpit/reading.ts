@@ -5,7 +5,8 @@ import {
   type OilReading,
 } from "../gauges/dials.ts";
 import type { Dial } from "../gauges/gauge.ts";
-import { navDial, type NavIndicator } from "../gauges/navDials.ts";
+import { bearingDial, hsiDial, navDial, type BearingValue, type HsiValue, type NavIndicator } from "../gauges/navDials.ts";
+import type { InstrumentId } from "../instruments/panel.ts";
 import type { SixPackReading } from "../instruments/sixPack.ts";
 import type { Annunciations } from "../autopilot/autopilot.ts";
 import type { NavName } from "../nav/radios.ts";
@@ -16,13 +17,16 @@ import type { AutopilotLights } from "./annunciator.ts";
 import { BANDS, type ButtonId, type HoldId, type RadioName } from "./controls.ts";
 import type { StackReading } from "./faces.ts";
 
-export interface GaugeValues {
+/** Also of the instruments that are not fitted now. */
+export interface GaugeValues extends Readonly<Record<InstrumentId, unknown>> {
   readonly airspeed: SixPackReading;
   readonly attitude: SixPackReading & { readonly bars: Annunciations["bars"] };
   readonly altimeter: SixPackReading;
   readonly nav1: NavIndicator;
   readonly turn: SixPackReading;
   readonly heading: SixPackReading & { readonly headingBug: number };
+  readonly hsi: HsiValue;
+  readonly bearing: BearingValue;
   readonly vertical: SixPackReading;
   readonly nav2: NavIndicator;
   readonly timer: number;
@@ -34,7 +38,7 @@ export interface GaugeValues {
 
 export const DIALS: { readonly [K in keyof GaugeValues]: Dial<GaugeValues[K]> } = {
   airspeed: airspeedDial, attitude: attitudeDial, altimeter: altimeterDial, nav1: navDial("NAV 1", true),
-  turn: turnCoordinatorDial, heading: headingDial, vertical: verticalSpeedDial, nav2: navDial("NAV 2", false),
+  turn: turnCoordinatorDial, heading: headingDial, hsi: hsiDial, bearing: bearingDial, vertical: verticalSpeedDial, nav2: navDial("NAV 2", false),
   timer: timerDial, tachometer: tachometerDial, fuel: fuelDial, exhaust: exhaustDial, oil: oilDial,
 };
 
@@ -43,7 +47,8 @@ export function gaugeValues(s: Session): GaugeValues {
   const nav = (name: NavName): NavIndicator => ({ reading: s.radios[name].reading, obs: s.radios[name].settings.obs });
   return {
     airspeed: r, attitude: { ...r, bars: s.autopilot.annunciations.bars }, altimeter: r, nav1: nav("nav1"),
-    turn: r, heading: { ...r, headingBug: s.autopilot.headingBug }, vertical: r, nav2: nav("nav2"),
+    turn: r, heading: { ...r, headingBug: s.autopilot.headingBug }, vertical: r,
+    hsi: { reading: s.radios.hsi.reading, course: s.radios.hsi.course, card: r.card, headingBug: s.autopilot.headingBug }, bearing: { card: r.card, pointers: r.bearings }, nav2: nav("nav2"),
     timer: s.timer.elapsedSec, tachometer: sensors.engineRpm, exhaust: sensors, oil: sensors,
     fuel: { leftGallons: sensors.fuelLeftLb / FUEL_LB_PER_GALLON, rightGallons: sensors.fuelRightLb / FUEL_LB_PER_GALLON },
   };

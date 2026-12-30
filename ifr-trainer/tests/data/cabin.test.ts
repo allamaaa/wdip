@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
-import { GAUGES, INERT, leverPlace, PLACES, REST, YOKE_SWITCHES, yokePartAt } from "../../src/cockpit/layout.ts";
+import { INERT, layoutOf, leverPlace, REST, SLOTS, YOKE_SWITCHES, yokePartAt } from "../../src/cockpit/layout.ts";
 import { EYE_AT, Head, onPanel, viewsFor, type Point, type Viewport } from "../../src/cockpit/head.ts";
 import { DEG } from "../../src/units/angles.ts";
 import { decodeModel, encodeModel, fileSchema, loadModel, MODEL_FILE, MODEL_FOLDER, type Model } from "../../src/view/cockpit/modelFile.ts";
 import { sourceHash } from "../../tools/cockpit/model.ts";
+import { ALL_PANELS } from "../panels.ts";
 
 const file = (name: string): Uint8Array<ArrayBuffer> => new Uint8Array(readFileSync(new URL(`../../public/${MODEL_FOLDER}${name}`, import.meta.url)));
 const { data: text, ...header } = fileSchema.parse(JSON.parse(new TextDecoder().decode(file(MODEL_FILE))));
@@ -85,8 +86,8 @@ describe("cabin file", () => {
         const to = onPanel(x, y, height), hit = firstHit(at, [to[0] - at[0], to[1] - at[1], to[2] - at[2]]);
         expect(hit === null || hit.distance > 0.995, `${view}: ${name}`).toBe(true);
       };
-      if (view !== "levers") for (const [name, g] of Object.entries(GAUGES)) for (let a = 0; a < 360; a += 60) free(g.x + g.dial * Math.sin(a * DEG), g.y - g.dial * Math.cos(a * DEG), 2, name);
-      for (const each of PLACES) {
+      if (view !== "levers") for (const [name, g] of Object.entries(SLOTS)) for (let a = 0; a < 360; a += 60) free(g.x + g.dial * Math.sin(a * DEG), g.y - g.dial * Math.cos(a * DEG), 2, name);
+      for (const each of new Map(ALL_PANELS.flatMap((p) => layoutOf(p).places).map((p) => [`${p.id} ${p.x} ${p.y}`, p])).values()) {
         if ((each.kind === "lever") !== (view === "levers") || each.id === "trim") continue;
         const p = each.kind === "lever" ? leverPlace(each, REST) : each;
         free(p.x, p.y, p.height + 0.5, p.id);

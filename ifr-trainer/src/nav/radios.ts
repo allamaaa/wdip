@@ -13,7 +13,7 @@ const ABEAM_DEG = 3;
 
 export interface Tuned { readonly active: Kilohertz; readonly standby: Kilohertz }
 export interface NavSettings extends Tuned { readonly obs: DegMag }
-export interface RadioSettings { readonly nav1: NavSettings; readonly nav2: NavSettings; readonly com: Tuned; readonly source: NavName }
+export interface RadioSettings { readonly nav1: NavSettings; readonly nav2: NavSettings; /** Set on the HSI, which has its own course knob. */ readonly hsiCourse: DegMag; readonly com: Tuned; readonly source: NavName }
 export type NavName = "nav1" | "nav2";
 
 /** What the course indicator shows, and all that the autopilot knows of the station. */
@@ -36,9 +36,23 @@ export interface NavReading {
 const follow = (value: number, target: number, dtSec: number): number => target + (value - target) * Math.exp(-dtSec / NEEDLE_LAG_SEC);
 const limit = (v: number): number => Math.min(1, Math.max(-1, v));
 
+/** What a receiver gets from the station: the deflection of a localizer, or the radial of a VOR. */
+type Received = { readonly localizer: number } | { readonly radial: DegMag } | null;
+/** The needle for a course that is set on an indicator. A localizer has only one course, and the knob does not change its needle. */
+function deviation(received: Received, course: DegMag): Pick<NavReading, "lateral" | "toFrom"> {
+  if (!received) return { lateral: 0, toFrom: null };
+  if ("localizer" in received) return { lateral: received.localizer, toFrom: null };
+  const from = (received.radial - course) * DEG;
+  return {
+    lateral: -Math.asin(Math.sin(from)) / DEG / VOR_FULL_SCALE_DEG,
+    toFrom: Math.abs(Math.cos(from)) > Math.sin(ABEAM_DEG * DEG) ? (Math.cos(from) > 0 ? "from" : "to") : null,
+  };
+}
+
 export class NavReceiver {
   #settings: NavSettings;
   readonly #stations: Stations;
+  #received: Received = null;
   #reading: NavReading = {
     receiving: null, lateral: 0, vertical: 0, toFrom: null, navFlag: true, glideslopeFlag: true, ident: null, dmeIdent: null, dmeNmi: null,
   };
@@ -50,6 +64,9 @@ export class NavReceiver {
 
   get settings(): NavSettings { return this.#settings; }
   get reading(): NavReading { return this.#reading; }
+  get received(): Received { return this.#received; }
+  /** The radial of a VOR on which the aircraft is, or null without one. */
+  get radial(): DegMag | null { return this.#received && "radial" in this.#received ? this.#received.radial : null; }
   set(change: Partial<NavSettings>): void { this.#settings = { ...this.#settings, ...change }; }
   swap(): void { this.set({ active: this.#settings.standby, standby: this.#settings.active }); }
   turnObs(degrees: number): void { this.set({ obs: degMag(this.#settings.obs + degrees) }); }
@@ -69,13 +86,8 @@ export class NavReceiver {
     // The glideslope has its own transmitter and receiver, so it can work without the localizer.
     const glideslope = hear(locs, glideslopeSignal);
 
-    let lateral = 0, toFrom: NavReading["toFrom"] = null;
-    if (loc) lateral = loc.signal;
-    else if (vor) {
-      const from = (vor.signal.radial - obs) * DEG;
-      if (Math.abs(Math.cos(from)) > Math.sin(ABEAM_DEG * DEG)) toFrom = Math.cos(from) > 0 ? "from" : "to";
-      lateral = -Math.asin(Math.sin(from)) / DEG / VOR_FULL_SCALE_DEG;
-    }
+    this.#received = loc ? { localizer: loc.signal } : vor ? { radial: vor.signal.radial } : null;
+    const { lateral, toFrom } = deviation(this.#received, obs);
     this.#reading = {
       receiving: loc ? "localizer" : vor ? "vor" : null,
       lateral: follow(this.#reading.lateral, limit(lateral), dtSec),
@@ -84,6 +96,22 @@ export class NavReceiver {
       ident: (loc ?? vor)?.station.ident ?? null, dmeIdent: dme?.station.ident ?? null, dmeNmi: dme?.signal ?? null,
     };
   }
+}
+
+/** The course arrow and the deviation bar of the HSI. It is driven by the receiver NAV 1, like the NAV 1 gauge, but has its own course. */
+export class HsiIndicator {
+  course: DegMag;
+  readonly #receiver: NavReceiver;
+  #lateral = 0;
+
+  constructor(course: DegMag, receiver: NavReceiver) {
+    this.course = course;
+    this.#receiver = receiver;
+  }
+  turnCourse(degrees: number): void { this.course = degMag(this.course + degrees); }
+  /** To be called after the receiver has been updated. */
+  update(dtSec: number): void { this.#lateral = follow(this.#lateral, limit(deviation(this.#receiver.received, this.course).lateral), dtSec); }
+  get reading(): NavReading { return { ...this.#receiver.reading, lateral: this.#lateral, toFrom: deviation(this.#receiver.received, this.course).toFrom }; }
 }
 
 /** Keying of the marker lights: FAA Order 8200.1D, chapter 15. Pairs of seconds on and off. */
@@ -106,6 +134,7 @@ export function markerLit(type: MarkerType, timeSec: number): boolean {
 export class Radios {
   readonly nav1: NavReceiver;
   readonly nav2: NavReceiver;
+  readonly hsi: HsiIndicator;
   /** Tunes, but does nothing yet. */
   com: Tuned;
   /** The receiver that drives the DME display, and the autopilot. */
@@ -117,18 +146,20 @@ export class Radios {
   constructor(settings: RadioSettings, stations: Stations) {
     this.nav1 = new NavReceiver(settings.nav1, stations);
     this.nav2 = new NavReceiver(settings.nav2, stations);
+    this.hsi = new HsiIndicator(settings.hsiCourse, this.nav1);
     this.com = settings.com;
     this.source = settings.source;
     this.#stations = stations;
   }
 
   get settings(): RadioSettings {
-    return { nav1: this.nav1.settings, nav2: this.nav2.settings, com: this.com, source: this.source };
+    return { nav1: this.nav1.settings, nav2: this.nav2.settings, hsiCourse: this.hsi.course, com: this.com, source: this.source };
   }
 
   update(antenna: Antenna, dtSec: number): void {
     this.nav1.update(antenna, dtSec);
     this.nav2.update(antenna, dtSec);
+    this.hsi.update(dtSec);
     const marker = this.#stations.markers.find((m) => inMarkerBeam(m, antenna))?.type ?? null;
     this.#markerSec = marker !== null && marker === this.#marker ? this.#markerSec + dtSec : 0;
     this.#marker = marker;

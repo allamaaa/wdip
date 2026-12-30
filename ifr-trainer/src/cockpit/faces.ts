@@ -5,8 +5,8 @@ import { FLAP_DETENTS_DEG } from "../sim/aircraft.ts";
 import type { AutopilotLights } from "./annunciator.ts";
 import type { ButtonId, HoldId, RadioName } from "./controls.ts";
 import {
-  ACTIVE_READOUTS, AUTOPILOT_UNIT, COVERS, DME_READOUT, DME_UNIT, edges, FLAP_TRAVEL, flapHandleY, GAUGES, INERT, LOWER_PANEL_Y, MARKER_LAMPS, MODE_DISPLAY, OUTER_KNOB_RADIUS, place, PLACARD,
-  PLACES, RADIO_UNITS, STACK, type Rect,
+  ACTIVE_READOUTS, AUTOPILOT_UNIT, DME_READOUT, DME_UNIT, edges, FIXED_PLACES, FLAP_TRAVEL, flapHandleY, INERT, LOWER_PANEL_Y, MARKER_LAMPS, MODE_DISPLAY, OUTER_KNOB_RADIUS, place, PLACARD,
+  RADIO_UNITS, SLOTS, STACK, type PanelLayout, type Rect,
 } from "./layout.ts";
 
 const FONT = "\"B612\", \"DejaVu Sans\", Verdana, sans-serif";
@@ -48,12 +48,12 @@ function shadow(ctx: Context, x: number, y: number, inner: number, outer: number
 }
 
 /** Lettering and soft shadows on the gray panel. The ground is transparent: the panel itself shows through. */
-export function drawPrint(ctx: Context): void {
-  for (const { x, y, bezel } of [...Object.values(GAUGES), ...COVERS]) shadow(ctx, x, y, bezel, bezel + 6, 0.5);
-  for (const p of PLACES) if (p.kind === "knob" && p.x < edges(STACK).left) shadow(ctx, p.x, p.y, p.radius, p.radius + 4, 0.55);
-  const { left, right } = { left: place("button", "timerStart"), right: place("button", "timerReset") };
-  words(ctx, "START", left.x, left.y + 11, TYPE.small, INK, { weight: 700 });
-  words(ctx, "RESET", right.x, right.y + 11, TYPE.small, INK, { weight: 700 });
+export function drawPrint(ctx: Context, { places }: PanelLayout): void {
+  for (const { x, y, bezel } of Object.values(SLOTS)) shadow(ctx, x, y, bezel, bezel + 6, 0.5);
+  for (const p of places) {
+    if (p.kind === "knob" && p.x < edges(STACK).left) shadow(ctx, p.x, p.y, p.radius, p.radius + 4, 0.55);
+    if (p.id === "timerStart" || p.id === "timerReset") words(ctx, p.id === "timerStart" ? "START" : "RESET", p.x, p.y + 11, TYPE.small, INK, { weight: 700 });
+  }
   printInert(ctx, false, INK);
 }
 /** Names of the parts without a function. */
@@ -182,7 +182,7 @@ export function drawStack(ctx: Context, r: StackReading): void {
   words(ctx, a.rollArmed, left + 40, lower, TYPE.armed, WHITE, { align: "left" });
   words(ctx, a.pitch, left + 95, upper + 0.4, TYPE.modes, ORANGE, { align: "left", weight: 700 });
   words(ctx, a.pitchArmed, left + 95, lower, TYPE.armed, WHITE, { align: "left" });
-  for (const p of PLACES) {
+  for (const p of FIXED_PLACES) {
     if (p.kind !== "button" || !p.id.startsWith("autopilot.")) continue;
     const name = p.id.slice("autopilot.".length);
     key(p.id, name, { lit: a.lit.includes(name), ring: a.armed === name });
@@ -193,7 +193,7 @@ export function drawStack(ctx: Context, r: StackReading): void {
   caption("ALT SEL", altitude.x, edges(altitude).top - 5);
   readout(altitude, r.altitude, WHITE, 11, true);
   // Soft shadows under the knobs.
-  for (const p of PLACES) {
+  for (const p of FIXED_PLACES) {
     if (p.kind !== "knob" || p.radius !== OUTER_KNOB_RADIUS) continue;
     const g = ctx.createRadialGradient(p.x, p.y + 2, OUTER_KNOB_RADIUS * 0.8, p.x, p.y + 2, OUTER_KNOB_RADIUS + 4);
     g.addColorStop(0, "rgb(0 0 0 / 0.7)");

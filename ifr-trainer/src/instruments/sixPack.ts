@@ -2,10 +2,11 @@
  * The six basic flight instruments. Each reads only the physical quantities that its real counterpart senses, and keeps its own
  * state, so that a blocked line or a failed gyro will have its real consequences (failures are Milestone 7).
  */
-import { DEG, degMag, normalize180, normalize360, type DegMag, type VariationEastDeg } from "../units/angles.ts";
+import { DEG, degMag, normalize360, type DegMag, type VariationEastDeg } from "../units/angles.ts";
 import type { LatLon } from "../geo/geodesy.ts";
 import type { Sensors } from "../sim/flightModel.ts";
 import { airspeedFromPressureKt, altitudeFromPressureFt } from "./atmosphere.ts";
+import { gyroDriftDeg } from "./gyro.ts";
 
 /** Range of the altimeter setting window. */
 export const ALTIMETER_SETTING_RANGE_INHG = [28.1, 31.0] as const;
@@ -33,8 +34,6 @@ const BALL_LAG_SEC = 0.3;
  */
 const VERTICAL_SPEED_LAG_SEC = 2.5;
 
-const EARTH_RATE_DEG_SEC = 360 / 86164.0905;
-
 export interface SixPackReading {
   readonly airspeedKt: number;
   readonly pitchDeg: number;
@@ -61,7 +60,7 @@ export class SixPack {
   #ball: number;
   #verticalSpeed = 0;
   #previousAltitudeFt: number;
-  #previousLonDeg: number;
+  #previousPosition: LatLon;
 
   /** The heading indicator starts set to the magnetic heading, as after a preflight check. */
   constructor(sensors: Sensors, position: LatLon, variation: VariationEastDeg) {
@@ -69,7 +68,7 @@ export class SixPack {
     this.#gyroOffsetDeg = -variation;
     this.#ball = SixPack.#ballTarget(sensors);
     this.#previousAltitudeFt = altitudeFromPressureFt(sensors.staticPressurePsf, 29.92);
-    this.#previousLonDeg = position.lonDeg;
+    this.#previousPosition = position;
   }
 
   /** The ball rests where the apparent vertical is: gravity plus the sideways acceleration that it feels. */
@@ -86,11 +85,8 @@ export class SixPack {
     this.#turnRate = follow(this.#turnRate, canted * TURN_CALIBRATION, dtSec, TURN_LAG_SEC);
     this.#ball = follow(this.#ball, SixPack.#ballTarget(sensors), dtSec, BALL_LAG_SEC);
 
-    // The gyro keeps its direction in space while the earth turns below it, and while meridians converge along the way east or
-    // west. In the United States the indication falls by about 15 deg/h times the sine of the latitude: near 11 deg/h here.
-    const eastwardDeg = normalize180(position.lonDeg - this.#previousLonDeg);
-    this.#previousLonDeg = position.lonDeg;
-    this.#gyroOffsetDeg -= (EARTH_RATE_DEG_SEC * dtSec + eastwardDeg) * Math.sin(position.latDeg * DEG);
+    this.#gyroOffsetDeg -= gyroDriftDeg(this.#previousPosition, position, dtSec);
+    this.#previousPosition = position;
 
     const pressureAltitudeFt = altitudeFromPressureFt(sensors.staticPressurePsf, 29.92);
     const climbFpm = ((pressureAltitudeFt - this.#previousAltitudeFt) / dtSec) * 60;
@@ -102,7 +98,7 @@ export class SixPack {
   jump(sensors: Sensors, position: LatLon): void {
     this.#sensors = sensors;
     this.#previousAltitudeFt = altitudeFromPressureFt(sensors.staticPressurePsf, 29.92);
-    this.#previousLonDeg = position.lonDeg;
+    this.#previousPosition = position;
   }
 
   setAltimeter(inHg: number): void {

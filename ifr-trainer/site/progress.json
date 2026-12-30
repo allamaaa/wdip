@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-30T10:26Z",
-  "headline": "The cockpit now follows your C172 model",
-  "summary": "The cabin is rebuilt after the X-Plane model you sent, with working yokes, sunlight and shadows. The compass readout and the HDG select knob are gone. Weather and failures come next.",
+  "updated": "2026-12-30T11:16Z",
+  "headline": "The panel now has an HSI, and you choose the instruments",
+  "summary": "An HSI is below the attitude indicator, and a bearing indicator is beside the tachometer. The start screen lets you change three slots or go back to the standard panel. Weather and failures come next.",
   "current": 6,
   "fraction": 1,
   "build": "sim/",
@@ -41,61 +41,61 @@
   ],
   "tasks": [
     {
-      "name": "New cabin and panel",
+      "name": "HSI",
       "state": "done",
-      "note": "Panel, seats, doors, windows, pedals, yokes, struts and propeller, shaped after your model"
+      "note": "Course, localizer and glideslope on a compass card that does not drift. Left knob for the course, right knob for the heading bug"
     },
     {
-      "name": "Compass and HDG select knob removed",
+      "name": "Bearing indicator",
       "state": "done",
-      "note": "Set the heading bug with the right knob of the heading indicator"
+      "note": "Green pointer to the VOR on NAV 1, yellow pointer to the VOR on NAV 2"
     },
     {
-      "name": "Working yoke",
+      "name": "Choice of instruments",
       "state": "done",
-      "note": "Drag it to fly. The red button disconnects the autopilot, and the switch above trims"
+      "note": "Two layouts and three slots on the start screen, remembered, in 3D and in 2D"
     },
     {
-      "name": "Names of the parts",
+      "name": "Autopilot on the HSI",
       "state": "done",
-      "note": "Point at anything on the panel. Switches without a function say \"not simulated\""
-    },
-    {
-      "name": "New engine gauges",
-      "state": "done",
-      "note": "Exhaust temperature, fuel flow, oil temperature and oil pressure"
+      "note": "It takes heading and course from the instruments that are fitted"
     },
     {
       "name": "Milestone 7: weather, failures, instructor screen",
       "state": "next",
       "note": "Waits for your approval"
+    },
+    {
+      "name": "Any instrument in any slot",
+      "state": "next",
+      "note": "Planned for after Milestone 7"
     }
   ],
   "figures": [
     {
-      "value": "594",
+      "value": "661",
       "label": "automated tests passing",
-      "note": "18 more than before the new cockpit"
+      "note": "67 more than before the HSI"
     },
     {
-      "value": "126",
-      "label": "checks of the new cockpit in a real browser",
+      "value": "11",
+      "label": "instrument panels you can choose",
+      "note": "Each one tested for overlaps and for every control"
+    },
+    {
+      "value": "146",
+      "label": "checks of cockpit and choice in a real browser",
       "note": "Mouse, wheel, keyboard, and fingers on an emulated phone"
     },
     {
-      "value": "2.8 MB",
-      "label": "size of the new cabin",
-      "note": "Loaded once, at the start"
+      "value": "1 ft",
+      "label": "farthest from the centerline at 200 ft with the HSI",
+      "note": "Autopilot, 3 approaches in calm air and 15 kt crosswind"
     },
     {
-      "value": "123,462",
-      "label": "triangles in the pilot's view of the cockpit",
-      "note": "30,992 before. That is why I need you to check that it still runs smoothly"
-    },
-    {
-      "value": "3 ft",
-      "label": "farthest from the centerline at 200 ft on autopilot",
-      "note": "Calm air and 15 kt crosswind, 9 approaches, unchanged since Milestone 4"
+      "value": "0.24",
+      "label": "largest localizer deflection in moderate turbulence",
+      "note": "HSI, ILS 35L, fraction of full scale. The FAA limit is 0.33"
     },
     {
       "value": "2613",
@@ -105,12 +105,12 @@
   ],
   "owner": [
     {
-      "title": "Try the new cockpit, and approve it",
-      "detail": "It draws about four times as much as before. Tell me if it no longer runs smoothly on your computer or phone."
+      "title": "Try the HSI panel, and approve it",
+      "detail": "It is the default now. Choose \"Standard, heading indicator\" on the start screen for the old one."
     },
     {
-      "title": "How should the heading indicator be realigned in 3D?",
-      "detail": "It drifts, and without a compass the 3D cockpit shows nothing to set it by. For now, switch to the 2D panel, which still has the readout."
+      "title": "Does the 3D cockpit run smoothly?",
+      "detail": "Tell me if it does not on your computer or phone. I can only test without a graphics card."
     },
     {
       "title": "Should the instructor map show the approach fixes?",
@@ -118,6 +118,10 @@
     }
   ],
   "log": [
+    {
+      "time": "2026-12-30T11:16Z",
+      "text": "The HSI, the bearing indicator and the choice of instruments are complete. They are in the simulator on this page."
+    },
     {
       "time": "2026-12-30T10:26Z",
       "text": "The new cockpit is complete. It is in the simulator on this page."

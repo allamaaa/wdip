@@ -156,4 +156,5 @@ The text above is the original specification. These decisions came later.
 | 2026-12-30 | Milestone 6b, before weather and failures: the 3D cockpit follows the owner's X-Plane model of the C172, rebuilt for the browser. The owner has permission for it and will not sell the simulator. Names, logos and labels of the manufacturers stay out, as in the original specification. |
 | 2026-12-30 | No digital compass on the 3D panel, and no HDG select knob below the autopilot. The heading bug is set with its knob on the heading indicator. |
 | 2026-12-30 | The logic of the electrical system and of the fuel system is left out for now. |
+| 2026-12-30 | Milestone 6c, before weather and failures: a horizontal situation indicator (HSI) in place of the heading indicator, with the NAV 1 gauge kept as a backup for the glideslope, and a bearing indicator beside the tachometer. The pilot chooses the instruments: two layouts and three slots now. Any instrument in any slot, and later free positions, can follow after Milestone 7. |
 | 2026-12-30 | The surface color of runway 17R/35L does not matter. Joysticks and gamepads have low priority. |

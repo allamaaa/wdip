@@ -3,14 +3,20 @@ import { describe, expect, it } from "vitest";
 import { TYPE } from "../../src/cockpit/faces.ts";
 import { areaScale, Head, LEVER_POINTS, onPanel, project, sight, viewsFor, type Camera, type ViewName, type Viewport } from "../../src/cockpit/head.ts";
 import {
-  ACTIVE_READOUTS, AREAS, AUTOPILOT_UNIT, controlAt, COVERS, DME_READOUT, DME_UNIT, edges, flapHandleY, flapPosition, GAUGES, INERT, inertAt, LARGE, leverPlace, MARKER_LAMPS, MODE_DISPLAY, place, PLACARD, PLACES,
-  PUSH_PULL, RADIO_UNITS, REST, SMALL, STACK, type Place, type Rect, yokePartAt, YOKE_SWITCHES,
+  ACTIVE_READOUTS, AREAS, AUTOPILOT_UNIT, controlAt, DME_READOUT, DME_UNIT, edges, flapHandleY, flapPosition, INERT, inertAt, LARGE, layoutOf, leverPlace, MARKER_LAMPS, MODE_DISPLAY, place, PLACARD,
+  PUSH_PULL, RADIO_UNITS, REST, SLOTS, SMALL, STACK, type Place, type Rect, yokePartAt, YOKE_SWITCHES,
 } from "../../src/cockpit/layout.ts";
 import { NUMERALS, SMALL_NUMERALS } from "../../src/gauges/gauge.ts";
 import { DEG } from "../../src/units/angles.ts";
 import { SceneFrame } from "../../src/view/frame.ts";
 import { depthPart, placeEye } from "../../src/view/worldView.ts";
 import { SCREWS } from "../../tools/cockpit/cabin.ts";
+import { ALL_PANELS, nameOf } from "../panels.ts";
+
+const LAYOUTS = ALL_PANELS.map((p) => [nameOf(p), layoutOf(p)] as const);
+/** Every place that a control has in any panel. */
+const ALL_PLACES = [...new Map(LAYOUTS.flatMap(([, l]) => l.places).map((p) => [`${p.id} ${p.x} ${p.y}`, p])).values()];
+const ROUNDS = Object.entries(SLOTS);
 
 /** The page at 1080p with the browser's own bars, less the header and the margins of the page. */
 const FULL_HD: Viewport = { width: 1892, height: 876 };
@@ -26,13 +32,14 @@ const apart = (a: Rect, b: Rect): boolean => Math.abs(a.x - b.x) >= (a.w + b.w) 
 const inside = (a: Rect, b: Rect): boolean => { const [i, o] = [edges(a), edges(b)]; return i.left >= o.left && i.right <= o.right && i.top >= o.top && i.bottom <= o.bottom; };
 
 describe("panel layout", () => {
-  it("has every control once", () => {
-    expect(new Set(PLACES.map((p) => p.id)).size).toBe(PLACES.length);
+  it.each(LAYOUTS)("fills every slot once, and has every control once: %s", (_, { gauges, covers, places }) => {
+    expect(new Set(places.map((p) => p.id)).size).toBe(places.length);
+    expect(new Set(gauges.map((g) => g.id)).size).toBe(gauges.length);
+    expect([...gauges, ...covers].map((g) => `${g.x} ${g.y} ${g.dial}`).sort()).toEqual(ROUNDS.map(([, g]) => `${g.x} ${g.y} ${g.dial}`).sort());
   });
-  it("keeps instruments and controls apart", () => {
-    const gauges = [...Object.entries(GAUGES), ...COVERS.map((c, i) => [`cover ${i}`, c] as const)];
-    for (const [i, [name, a]] of gauges.entries()) {
-      for (const [other, b] of gauges.slice(i + 1)) expect(Math.hypot(a.x - b.x, a.y - b.y), `${name} and ${other}`).toBeGreaterThan(a.bezel + b.bezel);
+  it.each(LAYOUTS)("keeps instruments and controls apart: %s", (_, { places: PLACES }) => {
+    for (const [i, [name, a]] of ROUNDS.entries()) {
+      for (const [other, b] of ROUNDS.slice(i + 1)) expect(Math.hypot(a.x - b.x, a.y - b.y), `${name} and ${other}`).toBeGreaterThan(a.bezel + b.bezel);
       for (const p of PLACES) expect(Math.hypot(a.x - p.x, a.y - p.y), `${name} and ${p.id}`).toBeGreaterThanOrEqual(a.bezel + (p.kind === "knob" ? p.radius : p.id.startsWith("timer") ? p.w / 2 : 0));
       expect(apart({ ...a, w: 2 * a.bezel, h: 2 * a.bezel }, STACK), name).toBe(true);
     }
@@ -48,7 +55,7 @@ describe("panel layout", () => {
     for (const [part, unit] of parts) {
       expect(inside(part, unit)).toBe(true);
       expect(inside(unit, STACK)).toBe(true);
-      for (const p of PLACES) expect(apart(part, outline(p)), p.id).toBe(true);
+      for (const p of ALL_PLACES) expect(apart(part, outline(p)), p.id).toBe(true);
     }
   });
   it("moves the levers as their positions say", () => {
@@ -62,21 +69,22 @@ describe("panel layout", () => {
     }
   });
   it("puts no screw, placard or part without a function where something else is", () => {
-    const rounds = [...Object.values(GAUGES), ...COVERS];
+    const rounds = Object.values(SLOTS);
     for (const [i, a] of INERT.entries()) {
       for (const g of rounds) expect(Math.hypot(a.x - g.x, a.y - g.y), a.label).toBeGreaterThan(g.bezel + a.w / 2);
-      for (const p of PLACES) expect(apart(a, outline(p)), `${a.label} and ${p.id}`).toBe(true);
+      for (const p of ALL_PLACES) expect(apart(a, outline(p)), `${a.label} and ${p.id}`).toBe(true);
       for (const b of INERT.slice(i + 1)) expect(apart(a, b), `${a.label} and ${b.label}`).toBe(true);
     }
     for (const [x, y] of SCREWS) {
       const screw: Rect = { x, y, w: 9, h: 9 }, name = `screw ${x} ${y}`;
       for (const g of rounds) expect(Math.hypot(x - g.x, y - g.y), name).toBeGreaterThan(g.bezel + 4);
-      for (const p of [...PLACES.map(outline), ...INERT, STACK, PLACARD]) expect(apart(screw, p), `${name} at ${p.x} ${p.y}`).toBe(true);
+      for (const p of [...ALL_PLACES.map(outline), ...INERT, STACK, PLACARD]) expect(apart(screw, p), `${name} at ${p.x} ${p.y}`).toBe(true);
     }
   });
-  it("has neither a compass nor a second heading selector", () => {
-    expect(Object.keys(GAUGES)).not.toContain("compass");
-    expect(PLACES.filter((p) => p.id.startsWith("heading")).map((p) => p.id).sort()).toEqual(["headingBug", "headingCard"]);
+  it.each(LAYOUTS)("has neither a digital compass nor a second heading selector: %s", (_, { gauges, places }) => {
+    expect(gauges.map((g) => g.id)).not.toContain("compass");
+    const hsi = gauges.some((g) => g.id === "hsi");
+    expect(places.filter((p) => /^(heading|hsi)/.test(p.id)).map((p) => p.id).sort()).toEqual(hsi ? ["headingBug", "hsi.course"] : ["headingBug", "headingCard"]);
   });
 });
 
@@ -158,7 +166,7 @@ describe("views", () => {
   it("keeps the yoke indicator of a computer off the instruments and controls", () => {
     for (const viewport of [...SIZES.slice(0, 4), { width: 1572, height: 836 }, { width: 1252, height: 656 }, { width: 996, height: 618 }]) for (const view of viewsFor(viewport)) {
       const { camera } = lookingAt(view, viewport), [wide, high] = viewport.width > 1152 ? [106, 150] : [76, 112];
-      for (const { x, y, reach } of [...Object.values(GAUGES).map((g) => ({ ...g, reach: g.dial })), ...PLACES.map((p) => ({ x: p.x, y: p.y, reach: 0 }))]) {
+      for (const { x, y, reach } of [...Object.values(SLOTS).map((g) => ({ ...g, reach: g.dial })), ...ALL_PLACES.map((p) => ({ x: p.x, y: p.y, reach: 0 }))]) {
         const at = project(camera, viewport, onPanel(x, y));
         // It is in the lower left corner: see `.cockpit #yoke` in style.css.
         // The close view of the radios shows a neighboring gauge that the edge of the picture cuts off. It is not there to be read.
@@ -185,7 +193,7 @@ describe("views", () => {
   });
   it("are readable at 1080p", () => {
     const px = (view: ViewName, x: number, y: number, mm: number): number => project(lookingAt(view, FULL_HD).camera, FULL_HD, onPanel(x, y))!.scale * mm;
-    const { attitude, vertical, fuel } = GAUGES, digits = ACTIVE_READOUTS.nav1, high = (part: number, { dial }: typeof LARGE): number => part / 100 * dial;
+    const { b1: attitude, c2: vertical, s2: fuel } = SLOTS, digits = ACTIVE_READOUTS.nav1, high = (part: number, { dial }: typeof LARGE): number => part / 100 * dial;
     const seen = {
       gauge: px("panel", attitude.x, attitude.y, 2 * LARGE.dial), numerals: px("panel", vertical.x, vertical.y, high(NUMERALS, LARGE)), small: px("panel", fuel.x, fuel.y, high(SMALL_NUMERALS, SMALL)),
       digits: px("panel", digits.x, digits.y, TYPE.digits), label: px("panel", digits.x, digits.y, TYPE.small),
@@ -227,28 +235,28 @@ describe("pointing at controls", () => {
     const r = (p.radius + p.inner) / 2;
     return [[p.x - r, p.y], [p.x + r, p.y], [p.x, p.y - r], [p.x, p.y + r]];
   };
-  const check = (camera: Camera, viewport: Viewport, positions = REST): readonly string[] => {
+  const check = (places: readonly Place[], camera: Camera, viewport: Viewport, positions = REST): readonly string[] => {
     const seen: string[] = [];
-    for (const each of PLACES) {
+    for (const each of places) {
       const p = each.kind === "lever" ? leverPlace(each, positions) : each, at = targets(p).map(([x, y]) => project(camera, viewport, onPanel(x, y, p.height)));
       if (at.some((a) => !a || a.x < 0 || a.y < 0 || a.x > viewport.width || a.y > viewport.height)) continue;
       seen.push(p.id);
-      expect(at.map((a) => controlAt(sight(camera, viewport, a!.x, a!.y), positions)?.id), p.id).toContain(p.id);
+      expect(at.map((a) => controlAt(sight(camera, viewport, a!.x, a!.y), places, positions)?.id), p.id).toContain(p.id);
     }
     return seen;
   };
-  it("finds each control where it is seen, in every view and size, also with a turned head and zoomed", () => {
+  it.each(LAYOUTS)("finds each control where it is seen, in every view and size, also with a turned head and zoomed: %s", (_, { places: PLACES }) => {
     for (const viewport of SIZES) {
       const seen = new Set<string>();
       for (const view of viewsFor(viewport)) {
-        const { head, camera } = lookingAt(view, viewport), here = check(camera, viewport);
+        const { head, camera } = lookingAt(view, viewport), here = check(PLACES, camera, viewport);
         for (const id of here) seen.add(id);
         if (view === "levers") expect(here).toEqual(expect.arrayContaining(["throttle", "mixture", "flaps", "trim"]));
         if (view === "panel") expect(here.length).toBeGreaterThanOrEqual(PLACES.filter((p) => p.kind !== "lever").length);
-        for (const [right, down] of [[90, 20], [-160, -30], [40, -60]] as const) { head.drag(right, down, viewport); check(head.camera(0, viewport), viewport); }
+        for (const [right, down] of [[90, 20], [-160, -30], [40, -60]] as const) { head.drag(right, down, viewport); check(PLACES, head.camera(0, viewport), viewport); }
         head.zoomBy(2.2);
-        check(head.camera(0, viewport), viewport);
-        for (const p of [0, 0.4, 1]) check(camera, viewport, { throttle: p, mixture: 1 - p, flaps: p, trim: p });
+        check(PLACES, head.camera(0, viewport), viewport);
+        for (const p of [0, 0.4, 1]) check(PLACES, camera, viewport, { throttle: p, mixture: 1 - p, flaps: p, trim: p });
       }
       expect([...seen].sort(), `${viewport.width}`).toEqual(PLACES.map((p) => p.id).sort());
     }
@@ -262,7 +270,7 @@ describe("pointing at controls", () => {
       for (const p of INERT) {
         const at = project(camera, FULL_HD, onPanel(p.x, p.y, p.height));
         if (!at || at.x < 0 || at.y < 0 || at.x > FULL_HD.width || at.y > FULL_HD.height) continue;
-        const line = sight(camera, FULL_HD, at.x, at.y), control = controlAt(line);
+        const line = sight(camera, FULL_HD, at.x, at.y), control = controlAt(line, ALL_PLACES);
         if (control) { expect(control.height, `${control.id} in front of ${p.label}`).toBeGreaterThan(p.height); continue; }
         seen++;
         expect(inertAt(line)?.label).toBe(p.label);
@@ -278,12 +286,12 @@ describe("pointing at controls", () => {
     for (const [x, y, z] of [[disconnect.x, disconnect.y, 140], [trim.x, trim.y, 150], [-disconnect.x, disconnect.y, 155], [0, 0, 155], [disconnect.x, disconnect.y - 9, 156]] as const) expect(yokePartAt(x, y, z)).toBe("yoke");
   });
   it("finds nothing beside the controls, or when looking away from the panel", () => {
-    const { camera, head } = lookingAt("pilot", FULL_HD), at = project(camera, FULL_HD, onPanel(GAUGES.attitude.x, GAUGES.attitude.y))!;
-    expect(controlAt(sight(camera, FULL_HD, at.x, at.y))).toBeNull();
-    expect(controlAt(sight(camera, FULL_HD, 900, 60))).toBeNull();
+    const { camera, head } = lookingAt("pilot", FULL_HD), at = project(camera, FULL_HD, onPanel(SLOTS.b1.x, SLOTS.b1.y))!;
+    expect(controlAt(sight(camera, FULL_HD, at.x, at.y), ALL_PLACES)).toBeNull();
+    expect(controlAt(sight(camera, FULL_HD, 900, 60), ALL_PLACES)).toBeNull();
     for (let i = 0; i < 10; i++) head.drag(400, 0, FULL_HD);
     const back = head.camera(0, FULL_HD);
-    for (let x = 0; x < FULL_HD.width; x += 97) for (let y = 0; y < FULL_HD.height; y += 61) expect(controlAt(sight(back, FULL_HD, x, y))).toBeNull();
+    for (let x = 0; x < FULL_HD.width; x += 97) for (let y = 0; y < FULL_HD.height; y += 61) expect(controlAt(sight(back, FULL_HD, x, y), ALL_PLACES)).toBeNull();
   });
 });
 

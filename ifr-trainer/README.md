@@ -3,7 +3,7 @@
 A browser-based instrument flight simulator for KGFK (Grand Forks) and KFAR (Fargo).
 **For simulator practice only. Never use it for real-world navigation.**
 
-State: Milestone 6b. The aircraft can be flown from a 3D cockpit or a 2D panel, by hand or with the autopilot, with working radios and ILS approaches, over
+State: Milestone 6c. The aircraft can be flown from a 3D cockpit or a 2D panel, by hand or with the autopilot, with working radios and ILS approaches, over
 real terrain with aerial photographs and lit runways, and an instructor can move it on a map. See `PROGRESS.md` for what is implemented, tested and unverified, `SPEC.md` for the complete specification, and `AGENTS.md` for the engineering rules.
 
 ## Install
@@ -49,15 +49,25 @@ or course knob takes larger steps. Press buttons, and click a standby frequency 
 two fingers, to zoom. A click on the view button looks straight ahead again. Drag the yoke to fly with the mouse. Its red button disconnects the autopilot, and the switch above trims while it is held. A click elsewhere on the yoke, or the "Yoke" button, puts it away, because it
 covers a part of the panel. The small square at the lower left shows yoke and rudder. Switches, breakers, heating and the fuel selector are for looks and say "not simulated".
 
+**Instrument panel.** The start screen has two layouts, with an HSI or with the drifting heading indicator, and three slots whose instrument can be chosen: below the attitude indicator, right of
+the altimeter, and right of the tachometer. The choice is remembered and holds from the next new flight on, in 3D and in 2D. "Reset flight" keeps the instruments of the flight.
+
+**HSI.** Set the course with its left knob and the heading bug with the right one. The yellow bar in the arrow moves to the side where the course is, and the white triangle points toward the VOR or away from
+it. The pointer at the left is the glideslope, with two dots as full scale. It shows NAV 1 and does not drift. For a back course leave the front course set: then the bar does not read in reverse.
+Its course and that of the NAV 1 gauge are set separately.
+
+**Bearing indicator.** The tip of the green pointer shows the magnetic bearing to the VOR of NAV 1, and that of the hollow yellow one to the VOR of NAV 2. The tail shows the radial. A pointer rests at the
+right when its receiver has a localizer or no signal.
+
 **Radios.** The upper frequency is active, the lower one is standby, and the arrows swap them. The outer ring of the knob changes the MHz of the
 standby frequency and the center the kHz. Or select the standby frequency, type a new one and press Enter. "Ident" plays the Morse
 identifier. NAV 1 / NAV 2 below "DME" selects the receiver for the distance. The knob on a course indicator sets its course.
 
-**Autopilot.** AP switches it on and FD shows only the flight director bars. HDG follows the magenta bug, which the right knob of the heading indicator sets. NAV and APR the course on the indicator of the
-selected receiver, BC the back course (leave the front course set). ALT holds the altitude and VS a vertical speed, which UP and DN change. To climb: select the
+**Autopilot.** AP switches it on and FD shows only the flight director bars. HDG follows the magenta bug, which the right knob of the heading indicator or HSI sets. NAV and APR follow the course on the indicator of the
+selected receiver (with an HSI, NAV 1 means the HSI), BC the back course (leave the front course set). ALT holds the altitude and VS a vertical speed, which UP and DN change. To climb: select the
 altitude, press VS, press UP. The display shows active modes above and armed modes below. It has no control of the power: keep the airspeed yourself.
 
-**Heading indicator.** It drifts, as in the airplane. The 3D cockpit has no compass: to realign it, switch to the 2D panel, fly straight and level, and set it to the compass readout there.
+**Heading indicator.** It drifts, as in the airplane. To realign it, turn its left knob until it agrees with the card of the bearing indicator, which does not drift. The 2D panel also has a compass readout.
 
 **View outside.** Beside the 2D panel it looks straight ahead, and "Window" hides or shows it. The view and the 3D cockpit need WebGL 2, which every current browser has.
 
@@ -176,7 +186,7 @@ src/geo/              WGS 84 geodesics and local coordinates
 public/aircraft/      the aircraft, as JSBSim model files
 src/navdata/          data schema (v1), browser loader, magnetic variation
 src/sim/              flight model, controls and flight session
-src/instruments/      six-pack, compass and timer
+src/instruments/      six-pack, slaved compass, bearing indicator, timer, and the choice of instruments
 src/nav/              radio signals, receivers, tuning, Morse, approach start
 src/autopilot/        autopilot and flight director
 src/scenery/          ground, tiles, runway markings and lights, as data without graphics

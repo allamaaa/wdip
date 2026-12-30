@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { Annunciator } from "../../src/cockpit/annunciator.ts";
 import { panelControls, type EntryId, type KnobId, type LeverId, type PanelControls } from "../../src/cockpit/controls.ts";
-import { PLACES } from "../../src/cockpit/layout.ts";
+import { layoutOf } from "../../src/cockpit/layout.ts";
 import { gaugeValues, stackReading } from "../../src/cockpit/reading.ts";
 import type { NavName } from "../../src/nav/radios.ts";
 import type { Action } from "../../src/sim/pilotControls.ts";
@@ -12,10 +12,12 @@ import { variationEast } from "../../src/units/angles.ts";
 import { feetMsl } from "../../src/units/quantity.ts";
 import { aircraft, CALM, inAir, runtime } from "../../tools/flight/flight.ts";
 import { stations } from "../navData.ts";
+import { STANDARD, WITH_HSI, type Panel } from "../../src/instruments/panel.ts";
+import { ALL_PANELS } from "../panels.ts";
 
 const START = inAir(3000, 100);
-const beginSession = (): Promise<Session> => Session.begin(runtime, aircraft, START, CALM,
-  { variationAt: () => variationEast(2.8), stations, groundAt: () => feetMsl(0), covers: () => true }, startRadios(stations, START.position, "IGFK"), 1);
+const beginSession = (panel?: Panel): Promise<Session> => Session.begin(runtime, aircraft, START, CALM,
+  { variationAt: () => variationEast(2.8), stations, groundAt: () => feetMsl(0), covers: () => true }, startRadios(stations, START.position, "IGFK"), 1, panel);
 
 /** Every control of the panel, operated through the functions that the 2D panel and the 3D cockpit share. */
 describe("panel controls", () => {
@@ -33,7 +35,7 @@ describe("panel controls", () => {
 
   it("exist for each place of the 3D panel, and each has its place", () => {
     const all = { knob: c.knobs, button: c.buttons, hold: c.holds, lever: c.levers, entry: c.entries };
-    for (const [kind, controls] of Object.entries(all)) expect(PLACES.filter((p) => p.kind === kind).map((p) => p.id).sort(), kind).toEqual(Object.keys(controls).sort());
+    for (const [kind, controls] of Object.entries(all)) expect([...new Set(ALL_PANELS.flatMap((p) => layoutOf(p).places).filter((p) => p.kind === kind).map((p) => p.id))].sort(), kind).toEqual(Object.keys(controls).sort());
     const labels = Object.values(all).flatMap((controls) => Object.values(controls).map((x) => x.label));
     expect(new Set(labels).size).toBe(labels.length);
   });
@@ -66,6 +68,35 @@ describe("panel controls", () => {
     expect(c.entries["com.standby"].enter("118.975")).toBe(true);
     expect(turned("com.inner", 1)).toMatchObject({ radios: { com: { standby: "118.000" } } });
     expect(turned("com.outer", 2)).toMatchObject({ radios: { com: { standby: "120.000" } } });
+  });
+
+  it("the HSI has its own course, and shares the heading bug", () => {
+    const { obs } = s.radios.nav1.settings, { course } = s.radios.hsi;
+    expect(course).toBe(obs);
+    c.knobs["hsi.course"].turn(-20);
+    expect(gaugeValues(s).hsi.course).toBe((course + 340) % 360);
+    expect(s.radios.nav1.settings.obs).toBe(obs);
+    c.knobs["nav1.obs"].turn(5);
+    expect(gaugeValues(s).hsi.course).toBe((course + 340) % 360);
+    c.knobs.headingBug.turn(3);
+    expect(gaugeValues(s).hsi.headingBug).toBe(s.autopilot.headingBug);
+    expect(s.radios.settings.hsiCourse).toBe((course + 340) % 360);
+  });
+
+  it("the autopilot follows the instruments that are fitted", async () => {
+    // Both gyros are put off by 30 degrees each in its own way: only the drifting one has a knob for it.
+    for (const [panel, heading] of [[STANDARD, 30], [WITH_HSI, 0]] as const) {
+      s = await beginSession(panel);
+      expect(s.panel).toBe(panel);
+      c.knobs.headingCard.turn(30);
+      c.buttons["autopilot.AP"].press();
+      c.buttons["autopilot.HDG"].press();
+      s.autopilot.setHeadingBug(heading);
+      fly(20);
+      // It holds the heading that its own indicator shows at the bug. The nose has not moved.
+      expect(Math.abs(s.instruments().rollDeg), `${heading}`).toBeLessThan(2);
+      expect(Math.abs((((s.instruments().card.heading + 180) % 360) - 180))).toBeLessThan(4);
+    }
   });
 
   it("radio buttons", () => {

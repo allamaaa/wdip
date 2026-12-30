@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { BufferAttribute, Color, type BufferGeometry } from "three";
 import { mergeVertices, toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { FACE_Z, PANEL_TOP_Y } from "../../src/cockpit/head.ts";
-import { edges, GAUGES, MIDDLE_X, STACK } from "../../src/cockpit/layout.ts";
+import { edges, MIDDLE_X, SLOTS, STACK } from "../../src/cockpit/layout.ts";
 import { GRAINS, GROUPS, MATERIALS, type Model, type ModelMesh } from "../../src/view/cockpit/modelFile.ts";
 import { daylight } from "./bake.ts";
 import { buildParts, YOKES_AT, type Part } from "./cabin.ts";
@@ -134,7 +134,7 @@ function packed(batch: readonly Solid[], lightOf: (s: Solid) => Float32Array): M
 
 /** The mean light on the face of the panel where the instruments and the radios are. */
 function panelLight(solids: readonly Solid[], lightOf: (s: Solid) => Float32Array): [number, number, number] {
-  const left = GAUGES.fuel.x - MIDDLE_X, right = edges(STACK).right - MIDDLE_X, sum = [0, 0, 0];
+  const left = SLOTS.s2.x - MIDDLE_X, right = edges(STACK).right - MIDDLE_X, sum = [0, 0, 0];
   let n = 0;
   for (const s of solids) {
     if (s.part.group !== "cabin" || s.part.material !== "panel") continue;

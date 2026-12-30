@@ -1,7 +1,10 @@
 import { Autopilot, type AutopilotInputs } from "../autopilot/autopilot.ts";
 import type { LatLon } from "../geo/geodesy.ts";
+import { BearingIndicator, type Pointers } from "../instruments/bearingIndicator.ts";
 import { Compass } from "../instruments/compass.ts";
+import { isFitted, STANDARD, type Panel } from "../instruments/panel.ts";
 import { SixPack, type SixPackReading } from "../instruments/sixPack.ts";
+import { SlavedCompass, type CompassCard } from "../instruments/slavedCompass.ts";
 import { Timer } from "../instruments/timer.ts";
 import { Radios, type RadioSettings } from "../nav/radios.ts";
 import type { Stations } from "../nav/stations.ts";
@@ -53,35 +56,43 @@ export class Session {
   readonly radios: Radios;
   readonly autopilot: Autopilot;
   readonly timer = new Timer();
+  /** The instruments that the pilot sees. The autopilot is wired to them. */
+  readonly panel: Panel;
   readonly #model: FlightModel;
   readonly #world: World;
   readonly #compass = new Compass();
+  readonly #slaved: SlavedCompass;
+  readonly #bearings = new BearingIndicator();
   #state: FlightState;
   #before: FlightState;
   #status: Status = "running";
   #pendingSec = 0;
   #ended = false;
 
-  private constructor(model: FlightModel, controls: Controls, world: World, radios: RadioSettings) {
+  private constructor(model: FlightModel, controls: Controls, world: World, radios: RadioSettings, panel: Panel) {
+    this.panel = panel;
     this.#model = model;
     this.#world = world;
     this.#state = this.#before = model.read();
     this.controls = new PilotControls(controls);
-    this.sixPack = new SixPack(this.#state.sensors, this.#state.truth.position, world.variationAt(this.#state.truth.position));
+    const { sensors, truth: { position } } = this.#state, variation = world.variationAt(position);
+    this.sixPack = new SixPack(sensors, position, variation);
+    this.#slaved = new SlavedCompass(sensors, position, variation);
     this.radios = new Radios(radios, world.stations);
     // Long enough for the needles to settle: the receivers were on before the flight.
     this.radios.update(this.#state.truth, 60);
+    this.#pointToStations(60);
     this.autopilot = new Autopilot(this.#autopilotInputs());
   }
 
   static async begin(
-    runtime: Runtime, aircraft: AircraftSource, start: FlightStart, weather: Weather, world: World, radios: RadioSettings, seed: number,
+    runtime: Runtime, aircraft: AircraftSource, start: FlightStart, weather: Weather, world: World, radios: RadioSettings, seed: number, panel: Panel = STANDARD,
   ): Promise<Session> {
     const controls: Controls = {
       yokePitch: 0, yokeRoll: 0, rudder: 0, throttle: 0, mixture: 1, flapsDeg: 0, pitchTrim: 0, brakes: 0,
     };
     const model = await FlightModel.create(runtime, aircraft, { ...start, groundElevation: world.groundAt(start.position) }, weather, controls, { seed });
-    return new Session(model, start.kind === "air" ? model.trimmedControls(controls) : controls, world, radios);
+    return new Session(model, start.kind === "air" ? model.trimmedControls(controls) : controls, world, radios, panel);
   }
 
   get status(): Status {
@@ -123,9 +134,12 @@ export class Session {
     const { sensors, truth } = this.#state;
     this.sixPack.update(sensors, truth.position, STEP_SEC);
     this.timer.update(STEP_SEC);
-    this.#compass.update(sensors, this.sixPack.read().airspeedKt, this.#world.variationAt(truth.position), STEP_SEC);
+    const variation = this.#world.variationAt(truth.position);
+    this.#compass.update(sensors, this.sixPack.read().airspeedKt, variation, STEP_SEC);
+    this.#slaved.update(sensors, truth.position, variation, STEP_SEC);
     // The antennas are where the aircraft really is. Everything after them sees only the received signals.
     this.radios.update(truth, STEP_SEC);
+    this.#pointToStations(STEP_SEC);
     const hardLanding = !before.wheelsOnGround && truth.wheelsOnGround && before.verticalSpeedFpm < -MAX_TOUCHDOWN_SINK_FPM;
     if (truth.structureContact || hardLanding) this.#status = "crashed";
   }
@@ -176,8 +190,11 @@ export class Session {
     this.#state = this.#before = this.#model.read();
     const { sensors, truth } = this.#state;
     this.sixPack.jump(sensors, truth.position);
-    this.#compass.update(sensors, this.sixPack.read().airspeedKt, this.#world.variationAt(truth.position), STEP_SEC);
+    const variation = this.#world.variationAt(truth.position);
+    this.#compass.update(sensors, this.sixPack.read().airspeedKt, variation, STEP_SEC);
+    this.#slaved.jump(sensors, truth.position, variation);
     this.radios.update(truth, 60);
+    this.#pointToStations(60);
     this.autopilot.jump(this.#autopilotInputs(), this.controls.current, changed);
   }
 
@@ -193,14 +210,22 @@ export class Session {
     };
   }
 
-  /** The autopilot sees the panel, not the aircraft. */
-  #autopilotInputs(): AutopilotInputs {
-    const { source } = this.radios, { reading, settings } = this.radios[source];
-    return { instruments: this.sixPack.read(), nav: reading, course: settings.obs, station: `${source} ${settings.active}` };
+  #pointToStations(dtSec: number): void {
+    const { nav1, nav2 } = this.radios;
+    this.#bearings.update({ nav1: nav1.radial, nav2: nav2.radial }, this.#slaved.read().heading, dtSec);
   }
 
-  instruments(): SixPackReading & { readonly compass: DegMag | null } {
-    return { ...this.sixPack.read(), compass: this.#compass.read() };
+  /** The autopilot sees the panel, not the aircraft: heading from the HSI if there is one, and with NAV 1 also the course. */
+  #autopilotInputs(): AutopilotInputs {
+    const { source } = this.radios, { settings, reading } = this.radios[source], instruments = this.sixPack.read(), station = `${source} ${settings.active}`;
+    if (!isFitted(this.panel, "hsi")) return { instruments, nav: reading, course: settings.obs, station };
+    const { hsi } = this.radios, onHsi = source === "nav1";
+    return { instruments: { ...instruments, headingIndicated: this.#slaved.read().heading }, nav: onHsi ? hsi.reading : reading, course: onHsi ? hsi.course : settings.obs, station };
+  }
+
+  instruments(): SixPackReading & { readonly compass: DegMag | null; /** Of HSI and bearing indicator. */ readonly card: CompassCard; readonly bearings: Pointers } {
+    const card = this.#slaved.read();
+    return { ...this.sixPack.read(), compass: this.#compass.read(), card, bearings: this.#bearings.read(card.heading) };
   }
 
   end(): void {

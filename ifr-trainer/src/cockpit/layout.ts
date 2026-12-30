@@ -6,6 +6,7 @@
  * whole millimeters. The radio stack holds this simulator's own units.
  */
 import type { AutopilotButton } from "../autopilot/autopilot.ts";
+import type { InstrumentId, Panel, SlotId } from "../instruments/panel.ts";
 import type { NavName } from "../nav/radios.ts";
 import type { ButtonId, EntryId, HoldId, KnobId, LeverId, RadioName } from "./controls.ts";
 
@@ -32,17 +33,14 @@ export const LARGE: GaugeSize = { dial: 40.5, bezel: 43 }, SMALL: GaugeSize = { 
 export type Round = GaugeSize & { readonly x: number; readonly y: number };
 const large = (x: number, y: number): Round => ({ x, y, ...LARGE }), small = (x: number, y: number): Round => ({ x, y, ...SMALL });
 
-export type GaugeId = "airspeed" | "attitude" | "altimeter" | "nav1" | "turn" | "heading" | "vertical" | "nav2" | "tachometer" | "timer" | "fuel" | "exhaust" | "oil";
 const COLUMNS = [-92, -4, 84, 178] as const, ROWS = [72, 165, 259] as const;
-/** The round instruments. The attitude indicator is straight ahead of the pilot. */
-export const GAUGES: Readonly<Record<GaugeId, Round>> = {
-  airspeed: large(COLUMNS[0], ROWS[0]), attitude: large(COLUMNS[1], ROWS[0]), altimeter: large(COLUMNS[2], ROWS[0]), nav1: large(COLUMNS[3], ROWS[0]),
-  turn: large(COLUMNS[0], ROWS[1]), heading: large(COLUMNS[1], ROWS[1]), vertical: large(COLUMNS[2], ROWS[1]), nav2: large(COLUMNS[3], ROWS[1]),
-  tachometer: large(COLUMNS[2], ROWS[2]),
-  timer: small(-178, 88), fuel: small(-239, 162), exhaust: small(-178, 162), oil: small(-239, 234),
+/** The holes for round instruments. Which instrument is in which slot is for the pilot to choose. Slot `b1` is straight ahead of them. */
+export const SLOTS: Readonly<Record<SlotId, Round>> = {
+  a1: large(COLUMNS[0], ROWS[0]), b1: large(COLUMNS[1], ROWS[0]), c1: large(COLUMNS[2], ROWS[0]), d1: large(COLUMNS[3], ROWS[0]),
+  a2: large(COLUMNS[0], ROWS[1]), b2: large(COLUMNS[1], ROWS[1]), c2: large(COLUMNS[2], ROWS[1]), d2: large(COLUMNS[3], ROWS[1]),
+  c3: large(COLUMNS[2], ROWS[2]), d3: large(COLUMNS[3], ROWS[2]),
+  s1: small(-178, 88), s2: small(-239, 162), s3: small(-178, 162), s4: small(-239, 234), s5: small(-178, 234),
 };
-/** Holes of instruments that this aircraft does not have, closed with a plate: ADF, and vacuum with ammeter. */
-export const COVERS: readonly Round[] = [large(COLUMNS[3], ROWS[2]), small(-178, 234)];
 
 // --- Controls ----------------------------------------------------------------------------------------------------------
 
@@ -58,7 +56,7 @@ export type Place =
 
 /** In the free corners between the round instruments. */
 const CORNER = 39;
-const corner = (gauge: GaugeId, side: -1 | 1, id: KnobId): Place => ({ kind: "knob", id, x: GAUGES[gauge].x + side * CORNER, y: GAUGES[gauge].y + CORNER, radius: 9, height: HEIGHTS.knob });
+const corner = (side: -1 | 1, id: KnobId) => ({ x, y }: Round): Place => ({ kind: "knob", id, x: x + side * CORNER, y: y + CORNER, radius: 9, height: HEIGHTS.knob });
 
 export const STACK: Rect = box(246, 14, 172, 326);
 const at = (left: number, top: number, w: number, h: number): Rect => box(edges(STACK).left + left, edges(STACK).top + top, w, h);
@@ -103,10 +101,15 @@ const LEVERS: readonly Place[] = [
   { kind: "lever", id: "trim", x: 187, y: 581, w: 30, h: 150, height: HEIGHTS.trim, travel: 700 },
 ];
 
-export const PLACES: readonly Place[] = [
-  corner("altimeter", -1, "altimeterSetting"), corner("nav1", -1, "nav1.obs"), corner("nav2", -1, "nav2.obs"),
-  corner("heading", -1, "headingCard"), corner("heading", 1, "headingBug"),
-  push("timerStart", { x: GAUGES.timer.x - 27, y: GAUGES.timer.y + 32, w: 12, h: 12 }), push("timerReset", { x: GAUGES.timer.x + 27, y: GAUGES.timer.y + 32, w: 12, h: 12 }),
+/** Knobs and buttons that belong to an instrument, and go with it to its slot. */
+const OWN_CONTROLS: Partial<Readonly<Record<InstrumentId, readonly ((at: Round) => Place)[]>>> = {
+  altimeter: [corner(-1, "altimeterSetting")], nav1: [corner(-1, "nav1.obs")], nav2: [corner(-1, "nav2.obs")],
+  heading: [corner(-1, "headingCard"), corner(1, "headingBug")], hsi: [corner(-1, "hsi.course"), corner(1, "headingBug")],
+  timer: ([[-1, "timerStart"], [1, "timerReset"]] as const).map(([side, id]) => ({ x, y }: Round): Place => push(id, { x: x + side * 27, y: y + 32, w: 12, h: 12 })),
+};
+
+/** Everything on the panel that is there with any instruments. */
+export const FIXED_PLACES: readonly Place[] = [
   push("source.nav1", at(69, 17, 25, 19)), push("source.nav2", at(95, 17, 25, 19)),
   ...radio("nav1"), ...radio("nav2"), ...radio("com"),
   ...MODE_ROWS.flatMap((row, j) => row.map((name, i) => push(`autopilot.${name}`, at(4 + i * 33, 239 + j * 21, 32, 19)))),
@@ -115,10 +118,32 @@ export const PLACES: readonly Place[] = [
   ...LEVERS,
 ];
 export const place = <K extends Place["kind"]>(kind: K, id: string): Extract<Place, { kind: K }> => {
-  const found = PLACES.find((p) => p.kind === kind && p.id === id);
+  const found = FIXED_PLACES.find((p) => p.kind === kind && p.id === id);
   if (!found) throw new Error(`the panel has no ${kind} "${id}"`);
   return found as Extract<Place, { kind: K }>;
 };
+
+export interface PanelLayout {
+  readonly gauges: readonly (Round & { readonly id: InstrumentId })[];
+  /** Slots without an instrument, closed with a plate. */
+  readonly covers: readonly Round[];
+  /** All controls: the fixed ones, and those of the instruments that are fitted. */
+  readonly places: readonly Place[];
+}
+const layouts = new WeakMap<Panel, PanelLayout>();
+/** Where everything is with these instruments. The same panel gives the same object, so that a change is easy to notice. */
+export function layoutOf(panel: Panel): PanelLayout {
+  const known = layouts.get(panel);
+  if (known) return known;
+  const slots = Object.keys(SLOTS) as SlotId[];
+  const gauges = slots.flatMap((slot) => { const id = panel[slot]; return id ? [{ id, ...SLOTS[slot] }] : []; });
+  const layout: PanelLayout = {
+    gauges, covers: slots.filter((slot) => !panel[slot]).map((slot) => SLOTS[slot]),
+    places: [...gauges.flatMap((g) => (OWN_CONTROLS[g.id] ?? []).map((make) => make(g))), ...FIXED_PLACES],
+  };
+  layouts.set(panel, layout);
+  return layout;
+}
 
 /** Positions of the levers, from 0 to 1. */
 export type LeverPositions = Readonly<Record<LeverId, number>>;
@@ -193,9 +218,9 @@ export function sightAt({ from, to }: Sight, height: number): { readonly x: numb
 }
 const covers = (r: Rect, hit: { readonly x: number; readonly y: number }): boolean => Math.abs(hit.x - r.x) <= r.w / 2 && Math.abs(hit.y - r.y) <= r.h / 2;
 /** The control that the pilot points at. Each is hit at the height of its own top, and the highest one wins. */
-export function controlAt(sight: Sight, positions: LeverPositions = REST): Place | null {
+export function controlAt(sight: Sight, places: readonly Place[], positions: LeverPositions = REST): Place | null {
   let best: Place | null = null;
-  for (const each of PLACES) {
+  for (const each of places) {
     const p = each.kind === "lever" ? leverPlace(each, positions) : each, hit = sightAt(sight, p.height);
     if (!hit || (best && best.height >= p.height)) continue;
     if (p.kind === "knob" || (p.kind === "lever" && p.id in PUSH_PULL) ? Math.hypot(hit.x - p.x, hit.y - p.y) <= (p.kind === "knob" ? p.radius : p.w / 2) : covers(p as Rect, hit)) best = p;
@@ -213,7 +238,7 @@ export const LOWER_PRINT: Rect = box(-288, 329, 848, 126), PEDESTAL_PRINT: Rect 
 /** A placard right of the radios. */
 export const PLACARD: Rect = box(438, 52, 140, 48);
 
-const instruments = [...Object.values(GAUGES), ...COVERS].map(({ x, y, bezel }): Rect => ({ x, y, w: 2 * bezel, h: 2 * bezel }));
+const instruments = Object.values(SLOTS).map(({ x, y, bezel }): Rect => ({ x, y, w: 2 * bezel, h: 2 * bezel }));
 export const AREAS = {
   /** Seen from the front, the knobs of the radios reach a little over the edge of the stack. */
   panel: around([...instruments, STACK, box(edges(STACK).right, 100, 13, 100)], 3), instruments: around(instruments, 2), radios: around([STACK], 3),

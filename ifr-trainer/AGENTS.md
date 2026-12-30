@@ -66,6 +66,9 @@ Work on one milestone at a time. Stop after each and wait for the owner's explic
   face. **Cockpit axes** (`src/cockpit/head.ts`): millimeters from the pilot's eye, x right, y up, z to the rear. Only `onPanel` and `sight` convert between them.
 - A new control needs three entries: its place in `layout.ts`, its action in `controls.ts` and its drawing in `src/view/cockpit/`. Both panels call the same action. The tests fail if a
   place or an action is missing, or if two controls overlap.
+- Which instrument is in which slot is data: `src/instruments/panel.ts` has the slots, presets and rules, and `layoutOf(panel)` in `layout.ts` the places of dials, plates and controls. Knobs of an
+  instrument belong to it (`OWN_CONTROLS`) and move with it. Test every panel of `tests/panels.ts`, not only the presets.
+- The autopilot is wired to the fitted instruments (`Session.#autopilotInputs`): with an HSI, heading and the course of NAV 1 come from the HSI. Every indicator has its own course.
 - The cabin is made at build time by `tools/cockpit/` and only drawn by `src/view/cockpit/cabin.ts`. After a change to `tools/cockpit/`, `src/cockpit/layout.ts` or
   `src/view/cockpit/modelFile.ts` run `npm run cockpit:build`: a test fails until then. Never commit or publish the owner's X-Plane files or a part of them (`LICENSES.md`).
 - **Airframe axes** (`tools/cockpit/`): millimeters, x right of the middle of the aircraft, y up, z to the rear.

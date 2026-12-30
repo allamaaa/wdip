@@ -15,11 +15,13 @@ import { degTrue } from "../units/angles.ts";
 import { feetMsl, meters, METERS_PER_FOOT } from "../units/quantity.ts";
 import { Annunciator } from "../cockpit/annunciator.ts";
 import { panelControls } from "../cockpit/controls.ts";
+import { layoutOf } from "../cockpit/layout.ts";
 import { gaugeValues, stackReading } from "../cockpit/reading.ts";
 import { soundDisconnectAlert } from "./audio.ts";
 import { CockpitPanel } from "./cockpitPanel.ts";
 import { button, create, element, input, select, show } from "./elements.ts";
 import { FlatPanel } from "./flatPanel.ts";
+import { PanelChoice } from "./panelChoice.ts";
 import { IdentAudio } from "./identAudio.ts";
 import { ACTION_NAMES, ACTIONS, assignKey, COCKPIT_ACTIONS, DEFAULT_KEYS, isTextEntry, Keyboard, keyLabel, parseKeyMap, type KeyMap } from "./keys.ts";
 import { makeHoldButton, makeStick, watchForTouch } from "./touch.ts";
@@ -283,7 +285,7 @@ function draw(now: number, dtSec: number, s: Session): void {
   if (!three) flatPanel.draw(now, s, gauges, stack, lights);
   if (!view || mapShown() || !(three || app.classList.contains("outside"))) return;
   const drawn = s.drawn(), { position, altitude, headingTrue, pitchDeg, rollDeg } = drawn;
-  const head = three ? cockpitPanel.update({ gauges, stack, controls: s.controls.current, flapsDeg: s.state.sensors.flapsDeg, timeSec: s.state.timeSec }, dtSec, view.viewport) : null;
+  const head = three ? cockpitPanel.update({ gauges, layout: layoutOf(s.panel), stack, controls: s.controls.current, flapsDeg: s.state.sensors.flapsDeg, timeSec: s.state.timeSec }, dtSec, view.viewport) : null;
   view.draw({ position, heightM: altitude * METERS_PER_FOOT, headingTrueDeg: headingTrue, pitchDeg, rollDeg }, drawn.timeSec, head);
 }
 
@@ -309,15 +311,16 @@ function frame(now: number): void {
 
 // --- Dialogs ---------------------------------------------------------------------------------------------------------
 
+const panelChoice = new PanelChoice(element("instruments", HTMLFieldSetElement));
 const startDialog = element("start-dialog", HTMLDialogElement), keysDialog = element("keys-dialog", HTMLDialogElement);
 show("notice", PRACTICE_NOTICE);
 startDialog.addEventListener("cancel", (event) => { if (!session) event.preventDefault(); });
 element("start-form", HTMLFormElement).addEventListener("submit", (event) => {
   event.preventDefault();
   if (!loaded) return;
-  const { aircraft, world } = loaded, { start, weather, radios } = chosenStart(loaded);
+  const { aircraft, world } = loaded, { start, weather, radios } = chosenStart(loaded), { panel } = panelChoice;
   // A new seed gives new turbulence on every flight.
-  begin = (kept) => Session.begin({ wasmUrl, module: createJsbsim }, aircraft, start, weather, world, kept ?? radios, 1 + Math.floor(Math.random() * 1e6));
+  begin = (kept) => Session.begin({ wasmUrl, module: createJsbsim }, aircraft, start, weather, world, kept ?? radios, 1 + Math.floor(Math.random() * 1e6), panel);
   void startFlight(null);
 });
 button("pause").addEventListener("click", () => setPaused(session?.status === "running"));

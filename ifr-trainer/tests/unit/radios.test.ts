@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { geodesicDirect, latLon } from "../../src/geo/geodesy.ts";
 import { morse, sentInSlot, SLOT_SEC } from "../../src/nav/morse.ts";
-import { MARKER_KEYING, markerLit, NavReceiver, Radios } from "../../src/nav/radios.ts";
+import { HsiIndicator, MARKER_KEYING, markerLit, NavReceiver, Radios } from "../../src/nav/radios.ts";
 import { isRestricted, parseRestrictions } from "../../src/nav/restrictions.ts";
 import { SERVICE_VOLUMES } from "../../src/nav/serviceVolumes.ts";
 import type { Dme, Stations, Vor } from "../../src/nav/stations.ts";
@@ -58,8 +58,28 @@ describe("VOR indicator", () => {
   });
 });
 
+describe("HSI on the receiver NAV 1", () => {
+  /** On a radial, 20 nmi out, with one course on the NAV 1 gauge and another on the HSI. */
+  const both = (radial: number, obs: number, course: number) => {
+    const receiver = new NavReceiver(tuned(obs), stations), hsi = new HsiIndicator(degMag(course), receiver);
+    receiver.update({ position: geodesicDirect(site.position, degTrue(radial + 5), meters(37040)), altitude: 4000 }, 100);
+    hsi.update(100);
+    return { gauge: receiver.reading, hsi: hsi.reading };
+  };
+  test("shows the same as the gauge with the same course, at every place", () => {
+    for (let radial = 0; radial < 360; radial += 7) for (const course of [0, 93, 200]) { const { gauge, hsi } = both(radial, course, course); expect(hsi).toEqual(gauge); }
+  });
+  test("has its own course", () => {
+    for (let radial = 0; radial < 360; radial += 7) {
+      const { gauge, hsi } = both(radial, 40, 130);
+      expect(gauge).toEqual(reading(radial, 40));
+      expect(hsi).toEqual(reading(radial, 130));
+    }
+  });
+});
+
 test("swapping, the source selector and the DME", () => {
-  const radios = new Radios({ nav1: tuned(0), nav2: { ...tuned(0), active: kilohertz(111000) }, com: { active: kilohertz(118000), standby: kilohertz(121500) }, source: "nav1" }, stations);
+  const radios = new Radios({ nav1: tuned(0), nav2: { ...tuned(0), active: kilohertz(111000) }, hsiCourse: degMag(90), com: { active: kilohertz(118000), standby: kilohertz(121500) }, source: "nav1" }, stations);
   const antenna = { position: geodesicDirect(site.position, degTrue(0), meters(18520)), altitude: 1000 + 6076.12 };
   radios.update(antenna, 0.1);
   expect(radios.dmeNmi).toBeCloseTo(Math.hypot(10, 1), 2);
