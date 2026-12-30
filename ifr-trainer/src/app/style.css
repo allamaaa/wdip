@@ -150,7 +150,8 @@ dialog h2 { margin: 0 0 8px; }
 #start-fields input, #start-fields select { display: block; width: 100%; min-height: 40px; margin-top: 4px; padding: 6px 8px; background: #0d0e0f; border: 1px solid #6b7277; border-radius: 4px; }
 #start { width: 100%; min-height: 48px; margin-top: 18px; font-weight: 700; background: #ff9a2e; border-color: #ff9a2e; color: #16181a; }
 #start:disabled { opacity: 0.45; cursor: default; }
-#cycle { font-size: 13px; color: #b6bcc0; margin: 14px 0 0; }
+#cycle, #scenery-source { font-size: 13px; color: #b6bcc0; margin: 14px 0 0; }
+#scenery-source { margin-top: 2px; }
 #key-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
 #key-list li { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
 #key-list button { min-width: 74px; }

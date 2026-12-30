@@ -71,6 +71,8 @@ async function load(): Promise<void> {
   const { cycle, effectiveDate, expirationDate } = nav.manifest;
   const expired = Date.now() >= Date.parse(`${expirationDate}T09:01:00Z`);
   show("cycle", `FAA data cycle ${cycle}, valid ${effectiveDate} to ${expirationDate}${expired ? " (expired)" : ""}.`);
+  const { imagery } = scenery.file;
+  show("scenery-source", `Terrain: USGS 3D Elevation Program.${imagery ? ` Photographs: ${imagery.title.split(".")[0]}, retrieved ${imagery.retrievedOn}.` : " No photographs."}`);
   show("load-status", "");
   element("start-fields", HTMLDivElement).hidden = false;
   button("start").disabled = false;
@@ -116,7 +118,10 @@ let view: WorldView | null = null;
 async function openWindow({ nav, scenery }: Loaded): Promise<void> {
   try {
     const { WorldView } = await import("../view/worldView.ts");
-    view = new WorldView(element("view", HTMLCanvasElement), scenery, nav.airports.values(), fetchFrom(SCENERY));
+    view = new WorldView(element("view", HTMLCanvasElement), scenery, nav.airports.values(), fetchFrom(SCENERY), {
+      // Phones have little memory, and close pages that use too much.
+      ...(matchMedia("(pointer: coarse)").matches && { largestPhotographPixels: 512 }),
+    });
   } catch (error) {
     console.error(error);
     element("view-message", HTMLParagraphElement).hidden = false;

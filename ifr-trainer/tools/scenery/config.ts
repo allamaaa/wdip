@@ -32,8 +32,13 @@ export const loadConfig = (): SceneryConfig => readJson(paths.config, configSche
 export const lockSchema = z.strictObject({
   retrievedOn: z.iso.date(),
   elevation: z.array(sourceSchema).min(1),
+  /** The files are named by tile. Null while they are being replaced. */
+  imagery: z.strictObject({
+    title: z.string().min(1), service: z.url(), retrievedOn: z.iso.date(),
+    files: z.record(z.string(), z.strictObject({ sha256: z.string().regex(/^[0-9a-f]{64}$/), bytes: z.number().int().positive() })),
+  }).nullable(),
 });
 export type SceneryLock = z.infer<typeof lockSchema>;
 
 export const readLock = (): SceneryLock => readJson(paths.lock, lockSchema);
-export const cached = (source: Source): string => path.join(paths.cache, path.posix.basename(new URL(source.url).pathname));
+export const cached = (source: Pick<Source, "url">): string => path.join(paths.cache, path.posix.basename(new URL(source.url).pathname));

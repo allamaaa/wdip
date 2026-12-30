@@ -10,6 +10,15 @@
 
 Addresses, dates and SHA-256 hashes of the original files: `data/sources.lock.json`.
 
+## USGS and USDA data
+
+| Data | Where in this repository | Terms |
+| --- | --- | --- |
+| 3D Elevation Program (3DEP), 1 arc-second | `public/scenery/v1/heights.bin` (resampled, and fitted to the FAA elevations at the runways) | Public domain, USGS |
+| National Agriculture Imagery Program (NAIP) orthoimagery, from the image service of The National Map | `public/scenery/v1/images/` (JPEG files as the service returned them) | Public domain, USGS and USDA Farm Service Agency |
+
+Addresses, retrieval date and SHA-256 hashes: `data/scenery.lock.json`. The USGS asks for acknowledgement: the start screen names both sources.
+
 The FAA requires products made from the CIFP to carry the following disclaimers (FAA CIFP Disclaimer, item 7):
 
 > a. Under 10 U.S.C. 456, no civil action may be brought against the United States on the basis of the content of a
@@ -32,6 +41,7 @@ Versions are pinned in `package.json`, and the complete dependency tree in `pack
 | Package | Version | License | Used for | Shipped to the browser |
 | --- | --- | --- | --- | --- |
 | zod | 4.6.7 | MIT | Schema validation | yes |
+| three | 0.187.0 | MIT | Drawing the view outside | yes |
 | @0x62/jsbsim-wasm | 1.2.4-beta.4 | MIT for the TypeScript wrapper, LGPL-2.1 for the JSBSim WebAssembly file inside | Flight model | yes |
 | typescript | 7.1.2 | Apache-2.0 | Type checking | no |
 | vite | 8.4.6 | MIT | Production build | no |
@@ -40,9 +50,11 @@ Versions are pinned in `package.json`, and the complete dependency tree in `pack
 | fflate | 0.8.4 | MIT | ZIP archives | no |
 | pdfjs-dist | 6.5.438 | Apache-2.0 | Text layer of the charts | no |
 | geographiclib-geodesic | 2.2.0 | MIT | Independent reference in the geodesy tests | no |
+| geotiff | 3.0.5 | MIT | Reading the USGS elevation files | no |
 | @types/node | 22.20.8 | MIT | Type declarations | no |
+| @types/three | 0.187.0 | MIT | Type declarations | no |
 
-Indirect development dependencies are under MIT, Apache-2.0, ISC, BSD-3-Clause or MPL-2.0 (license fields of
+Indirect development dependencies are under MIT, Apache-2.0, ISC, BSD-3-Clause, Zlib, CC0-1.0 or MPL-2.0 (license fields of
 `package-lock.json`). None of them is shipped.
 
 JSBSim is used unchanged, as a separate `.wasm` file that can be replaced. Its license is in `public/licenses/LGPL-2.1.txt`. Source code:
@@ -62,4 +74,4 @@ The aircraft files are modified copies from JSBSim 1.2.4 (PyPI package `jsbsim` 
 model is not endorsed by the manufacturer. This model is not to be sold." That is more restrictive than LGPL-2.1. It has to be clarified with
 the JSBSim project before the simulator is ever sold.
 
-There are no textures or sounds yet. The gauges are drawn by this project's own code. Every file added later must be listed here.
+There are no sound files. The gauges, runways, markings and lights are drawn by this project's own code, and the only textures are the photographs above. Every file added later must be listed here.

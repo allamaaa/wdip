@@ -33,8 +33,12 @@ Written by `npm run scenery:build`. Do not edit.
 | KFAR/13 - 31 | 0.19% |
 | KFAR/18 - 36 | 0.12% |
 
-## Ground tiles
+## Photographs
 
-- Level 0: 108
-- Level 1: 208
-- Level 2: 128
+USGS, USDA, The National Map: Orthoimagery. January 09, 2025.
+
+| Level | Tiles | Meters per pixel, north-south | Size, MB |
+| --- | --- | --- | --- |
+| 0 | 108 | 34.8 | 5.6 |
+| 1 | 208 | 8.7 | 10.0 |
+| 2 | 128 | 1.1 | 24.8 |

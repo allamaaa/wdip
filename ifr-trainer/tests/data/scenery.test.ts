@@ -1,5 +1,5 @@
 /** The scenery files as they are delivered, against the FAA data and against facts that the build does not use. */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { geodesicInverse } from "../../src/geo/geodesy.ts";
@@ -11,6 +11,8 @@ import { DEG } from "../../src/units/angles.ts";
 import { METERS_PER_FOOT } from "../../src/units/quantity.ts";
 import { loadConfig, paths, readLock } from "../../tools/scenery/config.ts";
 import { steepest } from "../../tools/scenery/fit.ts";
+import { imageFile, jpegSize } from "../../tools/scenery/imagery.ts";
+import { sha256 } from "../../tools/pipeline/lock.ts";
 import { nav } from "../navData.ts";
 
 const read = async (name: string): Promise<ArrayBuffer> => new Uint8Array(readFileSync(path.join(paths.output, name))).buffer;
@@ -52,6 +54,21 @@ describe("ground", () => {
       expect(here.map((t) => t.level)).toEqual([2]);
     }
   });
+});
+
+describe("photographs", () => {
+  it("cover every tile, undamaged and in the intended size", () => {
+    const { imagePixels } = loadConfig(), { imagery } = readLock();
+    expect(Object.keys(imagery!.files).length).toBe(file.tiles.length);
+    for (const tile of file.tiles) {
+      const bytes = readFileSync(path.join(paths.output, tile.image!.file)), pixels = imagePixels[tile.level]!;
+      expect(tile.image!.file).toBe(imageFile(tile));
+      expect(sha256(bytes)).toBe(tile.image!.sha256);
+      expect(jpegSize(bytes)).toEqual({ width: pixels, height: pixels });
+    }
+  });
+  it("are the only ones in the folder", () => expect(readdirSync(path.join(paths.output, "images")).map((f) => `images/${f}`).sort()).toEqual(file.tiles.map((t) => t.image!.file).sort()));
+  it("name their source and date", () => expect(file.imagery).toEqual({ title: expect.stringContaining("USDA"), service: expect.stringContaining("nationalmap.gov"), retrievedOn: expect.stringMatching(/^\d{4}-\d\d-\d\d$/) }));
 });
 
 describe("airports", () => {

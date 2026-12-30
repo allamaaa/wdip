@@ -3,8 +3,8 @@
 A browser-based instrument flight simulator for KGFK (Grand Forks) and KFAR (Fargo).
 **For simulator practice only. Never use it for real-world navigation.**
 
-State: Milestone 4. The aircraft can be flown on 2D instruments over flat ground, by hand or with the autopilot, with working radios and ILS
-approaches. There is no scenery yet. See `PROGRESS.md` for what is implemented, tested and unverified, `SPEC.md` for the complete specification, and `AGENTS.md` for the engineering rules.
+State: Milestone 5. The aircraft can be flown on 2D instruments, by hand or with the autopilot, with working radios and ILS approaches, over
+real terrain with aerial photographs and lit runways. See `PROGRESS.md` for what is implemented, tested and unverified, `SPEC.md` for the complete specification, and `AGENTS.md` for the engineering rules.
 
 ## Install
 
@@ -47,6 +47,8 @@ identifier. NAV 1 / NAV 2 below "DME" selects the receiver for the distance. The
 selected receiver, BC the back course (leave the front course set). ALT holds the altitude and VS a vertical speed, which UP and DN change. To climb: select the
 altitude, press VS, press UP. The display shows active modes above and armed modes below. It has no control of the power: keep the airspeed yourself.
 
+**View outside.** It looks straight ahead, and "Window" hides or shows it. It needs WebGL 2, which every current browser has.
+
 **Phones and tablets.** The joystick moves the yoke: pull it down to raise the nose. Tap a rudder button for a small push, or hold it for more.
 Throttle, trim and brakes are beside it. Scroll the panel for the radios, flaps and mixture.
 
@@ -84,10 +86,26 @@ npm run data:verify  # compares the result with the published charts
 
 The same inputs give the same bytes. After `npm run data:build`, `git status` shows no change.
 
+## Rebuild the scenery
+
+```sh
+npm run scenery:fetch   # elevation and photographs from the USGS into .cache/usgs, checked against data/scenery.lock.json
+npm run scenery:build   # -> public/scenery/v1 and data/reports/scenery-report.md
+npm run scenery:verify  # builds again and compares every byte
+```
+
+Run `scenery:build` after every new FAA cycle: the ground is fitted to the runways of the navigation data, and `scenery:verify` fails until then.
+The first download is about 270 MB of elevation files and 444 photographs, and takes about 15 minutes because the image service is slow. If it stops,
+run it again: it goes on where it was. Photographs already in `public/scenery` are not downloaded again.
+`npm run scenery:fetch -- --update` takes the newest elevation files and photographs instead of the locked ones.
+
+`config/scenery.json` sets the area, the distance from a runway within which the ground is sharper, and the size of the photographs.
+
 ## Move to a new FAA cycle (every 28 days)
 
 ```sh
-npm run data:update  # fetch (current cycle) -> extract -> build -> verify
+npm run data:update    # fetch (current cycle) -> extract -> build -> verify
+npm run scenery:build  # fits the ground to the runways of the new cycle
 ```
 
 The steps can also be run one at a time: `data:fetch`, `data:extract`, `data:build`, `data:verify`. For a particular cycle, run
@@ -124,7 +142,9 @@ data/sources.lock.json   address, SHA-256 and size of every FAA file of the cycl
 data/extracts/        untouched FAA records of the region, and the text of the charts
 data/overrides/       procedures transcribed from charts by hand
 data/reports/         build report and comparison with the charts (generated)
-public/navdata/v1/    the data files that the simulator loads (generated)
+public/navdata/v1/    the navigation files that the simulator loads (generated)
+public/scenery/v1/    heights and photographs that the simulator loads (generated)
+data/scenery.lock.json   address, SHA-256 and size of every USGS file
 src/units/            unit types and angle conventions
 src/geo/              WGS 84 geodesics and local coordinates
 public/aircraft/      the aircraft, as JSBSim model files
@@ -133,9 +153,12 @@ src/sim/              flight model, controls and flight session
 src/instruments/      six-pack and compass
 src/nav/              radio signals, receivers, tuning, Morse, approach start
 src/autopilot/        autopilot and flight director
+src/scenery/          ground, tiles, runway markings and lights, as data without graphics
+src/view/             the view outside, drawn with Three.js
 src/app/              the page: gauges, radio and autopilot panels, keys, knobs, touch controls, sound
 site/                 progress website
 tools/pipeline/       fetch, extract, build, verify
+tools/scenery/        USGS download, fit of the ground, scenery build
 tools/flight/         test pilots, coupled flights, performance and approach report
 tools/reference/      records the native JSBSim reference
 tests/unit, tests/data, tests/sim   tests of the parts, of the complete data, and of the flight

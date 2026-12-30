@@ -9,10 +9,10 @@ import { chartUrl, datasetSources } from "./sources.ts";
 const ATTEMPTS = 4;
 const TIMEOUT_MS = 10 * 60_000;
 
-export async function download(url: string): Promise<Buffer> {
+export async function download(url: string, { attempts = ATTEMPTS, timeoutMs = TIMEOUT_MS } = {}): Promise<Buffer> {
   for (let attempt = 1; ; attempt++) {
     try {
-      const response = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+      const response = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
       if (response.status === 404) throw new Error(`${url} does not exist (HTTP 404). Is it published yet?`);
       if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
       const data = Buffer.from(await response.arrayBuffer());
@@ -22,7 +22,7 @@ export async function download(url: string): Promise<Buffer> {
       }
       return data;
     } catch (e) {
-      if (attempt === ATTEMPTS || (e as Error).message.includes("404")) throw e;
+      if (attempt === attempts || (e as Error).message.includes("404")) throw e;
       await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt));
     }
   }

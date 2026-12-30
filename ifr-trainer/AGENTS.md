@@ -54,6 +54,11 @@ Work on one milestone at a time. Stop after each and wait for the owner's explic
   indicators and the autopilot see only its results (`NavReading`), never a position.
 - The autopilot gets `AutopilotInputs` and returns servo positions, nothing else. Do not add a true position, airspeed or wind to that type. After a change to its
   gains, run `npm run flight:report` and check speeds from 75 to 125 kt, not only the 90 kt of the tests.
+- `src/scenery/` decides what stands where, as numbers that tests can check. `src/view/` only draws it. Runway markings follow AC 150/5340-1M and lights
+  AC 150/5340-30J and FAA Order JO 6850.2C: change them only with the document at hand.
+- The wheels and the picture use the same `Ground`. Its triangles are cut from south-west to north-east everywhere. Do not add a second height source.
+- **Scene axes**: x east, y up, z south, in meters from the origin of `SceneFrame`. Only `src/view/` uses them.
+- No airport-specific code: a runway is drawn from its data file, and whatever cannot be drawn is reported by `missingScenery`.
 - Needle deflections are fractions of full scale. Positive is right and up. A needle points to where the aircraft must go.
 - After a change to `public/aircraft/kestrel170/`, record the native reference again (README, "Check") and run `npm run flight:report`.
 - Code in `src/` runs in the browser and must not import Node modules. Code in `tools/` runs in Node at build time.

@@ -11,6 +11,7 @@ import { paths as navPaths } from "../pipeline/config.ts";
 import { sha256 } from "../pipeline/lock.ts";
 import { cached, CELLS_PER_TILE, loadConfig, paths, readLock, STEPS_PER_DEGREE, type SceneryConfig } from "./config.ts";
 import { GridAverage, readElevation } from "./elevation.ts";
+import { imageFile, lockedImage } from "./imagery.ts";
 import { fitGround, steepest, type ControlPoint } from "./fit.ts";
 
 const OFFSET_M = 0, SCALE_M = 0.01;
@@ -41,13 +42,13 @@ export const runwayThresholds = (nav: NavData): (readonly [ControlPoint, Control
   }));
 
 /** Points at most 100 m apart along every runway. */
-function alongRunways(runways: ReturnType<typeof runwayThresholds>): LatLon[] {
+export function alongRunways(runways: ReturnType<typeof runwayThresholds>): LatLon[] {
   return runways.flatMap(([{ position: a }, { position: b }]) => Array.from({ length: 51 }, (_, i) => (
     { latDeg: a.latDeg + (b.latDeg - a.latDeg) * i / 50, lonDeg: a.lonDeg + (b.lonDeg - a.lonDeg) * i / 50 })));
 }
 
 /** Covers the region with tiles, finer ones near the runways. */
-export function tileTree(config: SceneryConfig, ground: Ground, points: readonly LatLon[]): TileIndex[] {
+export function tileTree(config: SceneryConfig, ground: Pick<Ground, "position">, points: readonly LatLon[]): TileIndex[] {
   const split = (tile: TileIndex): TileIndex[] => {
     const within = config.refineWithinKm[tile.level];
     if (within === undefined) return [tile];
@@ -82,11 +83,18 @@ async function produce(): Promise<{ readonly files: ReadonlyMap<string, Uint8Arr
   });
   const file = "heights.bin", grid = { ...shape, offsetM: OFFSET_M, scaleM: SCALE_M, file, sha256: sha256(bytes) };
   const ground = Ground.decode(grid, bytes.buffer), toFeet = (m: number): number => Math.round(m / METERS_PER_FOOT * 10) / 10;
-  const tiles: Tile[] = tileTree(config, ground, alongRunways(runways)).map((tile) => ({ ...tile, image: null }));
+  const { imagery } = lock;
+  if (!imagery) throw new Error("the photographs are missing. Run `npm run scenery:fetch`.");
+  const images = new Map<string, Uint8Array>();
+  const tiles: Tile[] = tileTree(config, ground, alongRunways(runways)).map((tile) => {
+    const image = lockedImage(tile, imagery);
+    images.set(imageFile(tile), image);
+    return { ...tile, image: { file: imageFile(tile), sha256: sha256(image) } };
+  });
   const scenery: SceneryFile = {
     schemaVersion: SCENERY_VERSION, notice: PRACTICE_NOTICE, sources: lock.elevation, grid,
     runwayFit: ends.map((p) => ({ end: p.end, faaElevationFtMsl: toFeet(p.heightM), usgsElevationFtMsl: toFeet(usgsGround.heightM(p.position)) })),
-    cellsPerTile: CELLS_PER_TILE, tiles, imagery: null,
+    cellsPerTile: CELLS_PER_TILE, tiles, imagery: { title: imagery.title, service: imagery.service, retrievedOn: imagery.retrievedOn },
   };
 
   const report = [
@@ -99,9 +107,13 @@ async function produce(): Promise<{ readonly files: ReadonlyMap<string, Uint8Arr
     }), "",
     "## Steepest 100 m of each runway", "", "| Runway | Slope in the simulator |", "| --- | --- |",
     ...runways.map(([a, b]) => `| ${a.end.replace("runway:", "")} - ${b.end.split("/")[1]} | ${(100 * steepest(ground, a.position, b.position)).toFixed(2)}% |`), "",
-    "## Ground tiles", "", ...config.imagePixels.map((_, level) => `- Level ${level}: ${tiles.filter((t) => t.level === level).length}`), "",
+    "## Photographs", "", imagery.title, "", "| Level | Tiles | Meters per pixel, north-south | Size, MB |", "| --- | --- | --- | --- |",
+    ...config.imagePixels.map((pixels, level) => {
+      const files = tiles.filter((t) => t.level === level).map((t) => images.get(imageFile(t))!), degrees = CELLS_PER_TILE / TILE_SPLIT ** level / STEPS_PER_DEGREE.lat;
+      return `| ${level} | ${files.length} | ${(degrees * 111_200 / pixels).toFixed(1)} | ${(files.reduce((sum, f) => sum + f.length, 0) / 1e6).toFixed(1)} |`;
+    }), "",
   ].join("\n");
-  return { files: new Map([[file, bytes], ["scenery.json", new TextEncoder().encode(`${JSON.stringify(scenerySchema.parse(scenery))}\n`)]]), report };
+  return { files: new Map([...images, [file, bytes], ["scenery.json", new TextEncoder().encode(`${JSON.stringify(scenerySchema.parse(scenery))}\n`)]]), report };
 }
 
 export async function buildScenery(): Promise<void> {

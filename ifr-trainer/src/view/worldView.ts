@@ -14,7 +14,8 @@ import { Terrain } from "./terrain.ts";
 
 /** Angles of view. A low and wide window shows more to the sides rather than less up and down. */
 const WIDE_DEG = 75, LEAST_HIGH_DEG = 30;
-const NEAR_M = 1, FAR_M = 250_000;
+/** The haze leaves a thousandth of the contrast at the far end. */
+const NEAR_M = 1, FAR_M = 90_000;
 /**
  * Illuminance at the eye, in lux, at which a lamp becomes visible by day. It is chosen so that a PAPI is seen from 5 miles, as the
  * Aeronautical Information Manual says (2-1-2). ICAO Annex 3 uses 0.0001 for a normal and 0.001 for a bright day.
@@ -36,11 +37,12 @@ export class WorldView {
   #size = "";
 
   /** Throws when the browser has no WebGL. */
-  constructor(canvas: HTMLCanvasElement, { file, ground }: Scenery, airports: Iterable<AirportFile>, readImage: ReadFile) {
+  constructor(canvas: HTMLCanvasElement, { file, ground }: Scenery, airports: Iterable<AirportFile>, readImage: ReadFile, { largestPhotographPixels = Infinity } = {}) {
     this.#renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
     this.#renderer.outputColorSpace = SRGBColorSpace;
     this.#frame = new SceneFrame(ground.position((ground.shape.rows - 1) / 2, (ground.shape.columns - 1) / 2));
-    this.#terrain = new Terrain(file.tiles, file.cellsPerTile, ground, this.#frame, readImage);
+    this.#terrain = new Terrain(file.tiles, file.cellsPerTile, ground, this.#frame, readImage, largestPhotographPixels);
+    canvas.addEventListener("webglcontextlost", () => this.#terrain.forget());
     this.#scene.fog = haze();
     this.#scene.add(this.#sky.mesh, this.#terrain.group);
     for (const airport of airports) {

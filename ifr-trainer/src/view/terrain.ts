@@ -29,15 +29,24 @@ function triangles(cells: number): BufferAttribute {
   return new BufferAttribute(indices, 1);
 }
 
+function drop(p: Photograph): void {
+  p.texture?.dispose();
+  p.texture = null;
+  p.state = "absent";
+}
+
 export class Terrain {
   readonly group = new Group();
   readonly #photographs: readonly Photograph[];
   readonly #pieces: readonly Piece[];
   readonly #read: ReadFile;
+  readonly #largestPixels: number;
   #downloads = 0;
 
-  constructor(tiles: readonly Tile[], cellsPerTile: number, ground: Ground, frame: SceneFrame, readImage: ReadFile) {
+  /** @param largestPixels wider photographs are made smaller, to save graphics memory. */
+  constructor(tiles: readonly Tile[], cellsPerTile: number, ground: Ground, frame: SceneFrame, readImage: ReadFile, largestPixels: number) {
     this.#read = readImage;
+    this.#largestPixels = largestPixels;
     const shared = new Map<string, BufferAttribute>();
     const cached = (key: string, make: () => BufferAttribute): BufferAttribute => {
       const found = shared.get(key) ?? make();
@@ -83,9 +92,7 @@ export class Terrain {
       const distance = Math.max(0, Math.hypot(camera.x - p.middle[0], camera.y - p.middle[1], camera.z - p.middle[2]) - p.radius), within = LOAD_WITHIN_M[p.tile.level] ?? 0;
       if (p.state === "absent" && distance < within) wanted.push({ photograph: p, distance: distance / within });
       if (p.state === "ready" && distance > within * DROP_FACTOR) {
-        p.texture?.dispose();
-        p.texture = null;
-        p.state = "absent";
+        drop(p);
       }
     }
     // The coarse ones first: they are small, and cover everything.
@@ -103,6 +110,11 @@ export class Terrain {
     }
   }
 
+  /** After the graphics card has lost its memory. The photographs are loaded again. */
+  forget(): void {
+    for (const p of this.#photographs) if (p.state === "ready") drop(p);
+  }
+
   /** Every photograph near the camera is there. */
   get settled(): boolean {
     return this.#downloads === 0;
@@ -112,8 +124,14 @@ export class Terrain {
     p.state = "loading";
     this.#downloads++;
     try {
-      const picture = await createImageBitmap(new Blob([await this.#read(p.tile.image!.file)]), { imageOrientation: "flipY", colorSpaceConversion: "none" });
+      let picture = await createImageBitmap(new Blob([await this.#read(p.tile.image!.file)]), { imageOrientation: "flipY", colorSpaceConversion: "none" });
+      if (picture.width > this.#largestPixels) {
+        const full = picture;
+        picture = await createImageBitmap(full, { resizeWidth: this.#largestPixels, resizeHeight: this.#largestPixels, resizeQuality: "medium" });
+        full.close();
+      }
       const texture = new Texture(picture);
+      texture.onUpdate = () => picture.close(); // The graphics card has its own copy now.
       texture.flipY = false; // Already done: the graphics card cannot turn an ImageBitmap over.
       texture.colorSpace = SRGBColorSpace;
       texture.minFilter = LinearMipmapLinearFilter;
