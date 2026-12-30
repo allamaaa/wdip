@@ -20,7 +20,7 @@ const CONTACT = {
   hidden: "The simulator cannot be seen, so its flight stands still. Keep it in sight beside this window.",
 } as const;
 
-/** A number as people type it: "3000", "3,000" or "-97.18". Null for anything else. */
+/** A number as people type it: "3000", "3,000" or "-5". Null for anything else. */
 export function parseNumber(text: string): number | null {
   const s = text.trim().replace("\u2212", "-");
   return /^-?(\d+|\d{1,3}(,\d{3})+)(\.\d+)?$/.test(s) ? Number(s.replaceAll(",", "")) : null;
@@ -71,7 +71,7 @@ export class InstructorMap {
 
     const side = create("div", "side");
     this.#controls.append(this.#pause, this.#headingRow(), ...this.#sliderRow("Altitude", "ft MSL", { least: 0, most: HIGHEST_FT, step: 100 }, (a) => a.altitudeFtMsl, (altitudeFtMsl) => ({ altitudeFtMsl })),
-      ...this.#sliderRow("Ground speed", "kt", { ...SPEED_SLIDER_KT, step: 1 }, (a) => a.groundSpeedKt, (groundSpeedKt) => ({ groundSpeedKt })), this.#positionRow());
+      ...this.#sliderRow("Ground speed", "kt", { ...SPEED_SLIDER_KT, step: 1 }, (a) => a.groundSpeedKt, (groundSpeedKt) => ({ groundSpeedKt })));
     side.append(this.#controls, this.#layers(), ...footer);
     this.element.append(view, side);
   }
@@ -178,17 +178,6 @@ export class InstructorMap {
     this.#sliders.push({ element: slider, shown: value });
     row.append(caption(label, unit, field), slider);
     return [row];
-  }
-
-  #positionRow(): HTMLElement {
-    const row = create("div", "setting position"), here = (): AircraftReport["position"] => this.#client.aircraft!.position;
-    // The number pad of an iPhone has no minus sign.
-    const signed = (input: HTMLInputElement): HTMLInputElement => { input.inputMode = "text"; return input; };
-    row.append(
-      caption("Latitude", "\u00B0", this.#field("Latitude, degrees north", 10, (a) => a.position.latDeg.toFixed(5), (latDeg) => Math.abs(latDeg) <= 90 ? { position: { latDeg, lonDeg: here().lonDeg } } : null)),
-      caption("Longitude", "\u00B0", signed(this.#field("Longitude, degrees east, negative in the west", 10, (a) => a.position.lonDeg.toFixed(5), (lonDeg) => Math.abs(lonDeg) <= 180 ? { position: { latDeg: here().latDeg, lonDeg } } : null))),
-    );
-    return row;
   }
 
   #layers(): HTMLElement {

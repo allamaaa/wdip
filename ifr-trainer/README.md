@@ -50,8 +50,8 @@ altitude, press VS, press UP. The display shows active modes above and armed mod
 
 **View outside.** It looks straight ahead, and "Window" hides or shows it. It needs WebGL 2, which every current browser has.
 
-**Instructor map.** "Map" or M opens it over the panel while the flight goes on, and "Open in its own window" beside it. Drag the orange aircraft to move it. Heading, altitude, ground
-speed and position can also be typed, or set with the dial and the sliders. A new ground speed also sets throttle and trim for level flight. What the aircraft cannot do is refused with the reason.
+**Instructor map.** "Map" or M opens it over the panel while the flight goes on, and "Open in its own window" beside it. Drag the orange aircraft to move it. Heading, altitude and ground
+speed can be typed, or set with the dial and the sliders. A new ground speed also sets throttle and trim for level flight. What the aircraft cannot do is refused with the reason.
 The magenta line is the flown track. Wheel, two fingers or the buttons zoom. The window of the simulator must stay in sight: browsers stop pages that cannot be seen. The map can also be opened as
 `instructor.html`, in the same browser.
 

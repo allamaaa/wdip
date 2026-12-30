@@ -6,9 +6,48 @@
 | 2. Flight model, 2D six-pack, keyboard | Complete and approved |
 | 3. Radios, course indicators, glideslope, DME, markers. Added by the owner: touch controls | Complete and approved |
 | 4. Autopilot and flight director | Complete and approved |
-| 5. Terrain, imagery and runways | Complete. The owner went on to 5b on 2026-12-30 |
-| 5b. Instructor map, added by the owner | Complete, waiting for approval |
-| 6-8 | Not started |
+| 5. Terrain, imagery and runways | Complete and approved |
+| 5b. Instructor map, added by the owner | Complete and approved. The fields for latitude and longitude were removed on the owner's request |
+| 6. 3D cockpit | In progress |
+| 7-8 | Not started |
+
+# Milestone 6: 3D cockpit
+
+The owner approved on 2026-12-30: working instruments and controls first, a plain cabin built from code, the 2D panel kept for phones. Added the same day: a switch
+between the 3D cockpit and the 2D panel on every device, phones included.
+
+## Plan
+
+| Part | Task |
+| --- | --- |
+| `src/cockpit/layout.ts` | The panel as data, in millimeters: where every instrument and control sits. No graphics, so that tests can check it |
+| `src/cockpit/controls.ts` | What every knob, button, lever and entry does. The 2D panel and the 3D cockpit use the same functions, so they cannot differ |
+| `src/cockpit/head.ts` | Where the pilot looks: pilot view, zoom to the panel or to a part of it, look-around |
+| `src/gauges/` | The dials, moved out of `src/app/`, because both panels draw them. New: timer, fuel, compass |
+| `src/view/cockpit/` | Draws panel, controls and cabin with Three.js, in a second pass over the outside view. The cabin is a file of its own, so that a model can replace it |
+| `src/app/` | Mouse, wheel and fingers on the 3D panel, typing into its readouts, and the switch between the panels |
+
+The layout: six-pack in front of the pilot, both NAV indicators right of it, timer, tachometer, fuel and compass below, the radio stack with the autopilot in the
+middle, and the levers for throttle, mixture, trim and flaps right of it. The flap and trim positions are shown beside their levers.
+
+## Acceptance criteria and tolerances
+
+Sizes are in CSS pixels, at 1920 x 1080 with the browser's own bars (page 1920 x 940).
+
+| Criterion | Tolerance | Why this much | Result |
+| --- | --- | --- | --- |
+| Panel view: diameter of a gauge; numerals on the dials; radio digits; smallest label of a control | 200; 14; 26; 10 px | "Readable at 1080p". The 2D panel has 230, 17, 22 and 13 px | |
+| Pilot view: numerals on the dials; radio digits | 11; 18 px | To be read in passing, with the runway in sight | |
+| Pilot view shows the whole panel, and the horizon in level flight | exact | A fixed view must do for flying | |
+| No instrument or control overlaps another | exact | Clicks must be unambiguous | |
+| A click in the middle of each control reaches this control, in every view that shows it, also with a turned head | exact | | |
+| Every control works by mouse: click, drag and wheel. A finger works too | exact | Specification | |
+| Each action does the same in both panels | same function | | |
+| The outside view keeps the direction of the aircraft: a point at the horizon straight ahead is at the same place for both passes | 0.5 px | A needle and the runway must agree | |
+| Flight keys do nothing while a frequency is typed. Invalid entries are refused | exact | Specification | |
+| Without WebGL, or switched off, the 2D panel works as before | exact | | |
+| Load: triangles and draw calls that the cockpit adds; gauges redrawn while nothing moves | 60,000 and 80; none | 60 images per second on a mid-range laptop, which cannot be measured here | |
+| Test flights of Milestones 2 to 5 | unchanged | Only the panel is new | |
 
 # Milestone 5b: instructor map
 
