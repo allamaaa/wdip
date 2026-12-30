@@ -1,14 +1,25 @@
+/** Movement of the hand for one detent. */
+export const DRAG_PIXELS = 6;
+
+/** Turns wheel events into whole detents. Trackpads send many small movements, which are collected. */
+export class WheelDetents {
+  #rest = 0;
+  turn(event: WheelEvent): number {
+    this.#rest += -Math.sign(event.deltaY) * Math.min(1, Math.abs(event.deltaY) / 40);
+    const detents = Math.trunc(this.#rest);
+    this.#rest -= detents;
+    return detents;
+  }
+}
+
 /** A panel knob: turn it with the mouse wheel, by dragging up or down, by clicking its left or right half, or with arrow keys. */
 export function makeKnob(element: HTMLElement, turn: (detents: number) => void): void {
   let dragFrom: number | null = null;
   let dragged = false;
-  let wheel = 0;
+  const wheel = new WheelDetents();
   element.addEventListener("wheel", (event) => {
     event.preventDefault();
-    // Trackpads send many small movements: collect them into detents.
-    wheel += -Math.sign(event.deltaY) * Math.min(1, Math.abs(event.deltaY) / 40);
-    const detents = Math.trunc(wheel);
-    wheel -= detents;
+    const detents = wheel.turn(event);
     if (detents) turn(detents);
   }, { passive: false });
   element.addEventListener("pointerdown", (event) => {
@@ -18,9 +29,9 @@ export function makeKnob(element: HTMLElement, turn: (detents: number) => void):
   });
   element.addEventListener("pointermove", (event) => {
     if (dragFrom === null) return;
-    const detents = Math.trunc((dragFrom - event.clientY) / 6);
+    const detents = Math.trunc((dragFrom - event.clientY) / DRAG_PIXELS);
     if (detents === 0) return;
-    dragFrom -= detents * 6;
+    dragFrom -= detents * DRAG_PIXELS;
     dragged = true;
     turn(detents);
   });

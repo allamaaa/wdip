@@ -2,6 +2,7 @@ import { Autopilot, type AutopilotInputs } from "../autopilot/autopilot.ts";
 import type { LatLon } from "../geo/geodesy.ts";
 import { Compass } from "../instruments/compass.ts";
 import { SixPack, type SixPackReading } from "../instruments/sixPack.ts";
+import { Timer } from "../instruments/timer.ts";
 import { Radios, type RadioSettings } from "../nav/radios.ts";
 import type { Stations } from "../nav/stations.ts";
 import { angleDifference, degTrue, type DegMag, type DegTrue, type VariationEastDeg } from "../units/angles.ts";
@@ -51,6 +52,7 @@ export class Session {
   readonly sixPack: SixPack;
   readonly radios: Radios;
   readonly autopilot: Autopilot;
+  readonly timer = new Timer();
   readonly #model: FlightModel;
   readonly #world: World;
   readonly #compass = new Compass();
@@ -120,6 +122,7 @@ export class Session {
     this.#state = this.#model.read();
     const { sensors, truth } = this.#state;
     this.sixPack.update(sensors, truth.position, STEP_SEC);
+    this.timer.update(STEP_SEC);
     this.#compass.update(sensors, this.sixPack.read().airspeedKt, this.#world.variationAt(truth.position), STEP_SEC);
     // The antennas are where the aircraft really is. Everything after them sees only the received signals.
     this.radios.update(truth, STEP_SEC);

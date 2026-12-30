@@ -1,6 +1,6 @@
 /**
  * Round instruments, drawn on a canvas. Drawing uses a coordinate system with its origin at the center of the dial and a radius
- * of 100, and does not depend on the page, so the same functions can draw the textures of the 3D panel later.
+ * of 100, and does not depend on the page: the 2D panel and the 3D cockpit show the same pictures.
  */
 export type Context = CanvasRenderingContext2D;
 
@@ -9,6 +9,8 @@ export interface Dial<T> {
   face(ctx: Context): void;
   /** The parts that move, below the glass. */
   hands(ctx: Context, value: T): void;
+  /** Numbers and words that decide how the hands look. A change of a number by less than 1 cannot be seen. */
+  shows(value: T): readonly (number | string | null)[];
 }
 
 export const WHITE = "#f2f2ee", BLACK = "#0d0e0f", ORANGE = "#ff9a2e", GREEN = "#2fa84f", YELLOW = "#f0c52b", RED = "#dc3a2f";
@@ -84,31 +86,37 @@ export function scale(points: readonly (readonly [number, number])[]): (value: n
   };
 }
 
-export class Gauge<T> {
-  readonly #canvas: HTMLCanvasElement;
+/** The picture of one instrument. It is drawn again only when something in it has visibly moved. */
+export class DialPicture<T> {
+  readonly canvas: HTMLCanvasElement;
   readonly #dial: Dial<T>;
   #face: HTMLCanvasElement | null = null;
+  #shown = "";
 
-  constructor(canvas: HTMLCanvasElement, dial: Dial<T>) {
-    this.#canvas = canvas;
+  constructor(dial: Dial<T>, canvas = document.createElement("canvas")) {
+    this.canvas = canvas;
     this.#dial = dial;
   }
 
-  draw(value: T): void {
-    const pixels = Math.round(this.#canvas.clientWidth * devicePixelRatio);
-    if (pixels === 0) return;
+  /** @param pixels width and height. @returns whether the picture has changed. */
+  draw(value: T, pixels: number): boolean {
+    if (pixels === 0) return false;
+    const shows = `${pixels}|${this.#dial.shows(value).map((v) => (typeof v === "number" ? Math.round(v) : v)).join("|")}`;
+    if (shows === this.#shown) return false;
+    this.#shown = shows;
     if (this.#face?.width !== pixels) {
-      this.#canvas.width = this.#canvas.height = pixels;
+      this.canvas.width = this.canvas.height = pixels;
       this.#face = document.createElement("canvas");
       this.#face.width = this.#face.height = pixels;
-      const face = Gauge.#context(this.#face);
+      const face = DialPicture.#context(this.#face);
       disc(face, 100, "#26292c");
       disc(face, 96, BLACK);
       this.#dial.face(face);
     }
-    const ctx = Gauge.#context(this.#canvas);
+    const ctx = DialPicture.#context(this.canvas);
     ctx.drawImage(this.#face, -100, -100, 200, 200);
     this.#dial.hands(ctx, value);
+    return true;
   }
 
   static #context(canvas: HTMLCanvasElement): Context {
@@ -119,5 +127,18 @@ export class Gauge<T> {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(half / 100, 0, 0, half / 100, half, half);
     return ctx;
+  }
+}
+
+/** An instrument on the page, as large as the page makes it. */
+export class Gauge<T> {
+  readonly #picture: DialPicture<T>;
+
+  constructor(canvas: HTMLCanvasElement, dial: Dial<T>) {
+    this.#picture = new DialPicture(dial, canvas);
+  }
+
+  draw(value: T): void {
+    this.#picture.draw(value, Math.round(this.#picture.canvas.clientWidth * devicePixelRatio));
   }
 }

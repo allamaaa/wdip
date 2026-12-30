@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-30T03:38Z",
-  "headline": "The instructor map is ready: drag the airplane anywhere",
-  "summary": "Your extra milestone is built. The map shows every station and both airports, moves the airplane, sets its heading, altitude and ground speed, and draws its track. The 3D cockpit comes next.",
-  "current": 5,
+  "updated": "2026-12-30T05:09Z",
+  "headline": "The 3D cockpit is ready",
+  "summary": "You now sit in the airplane, and every knob, button and lever works. One button switches between the 3D cockpit and the 2D panel, also on phones. Weather and failures come next.",
+  "current": 6,
   "fraction": 1,
   "build": "sim/",
   "milestones": [
@@ -41,56 +41,56 @@
   ],
   "tasks": [
     {
-      "name": "Drag the airplane on a map",
+      "name": "3D panel",
       "state": "done",
-      "note": "With the mouse or a finger. Impossible places are refused, and the map says why"
+      "note": "12 gauges, radios, autopilot and levers. The needles are the same as on the 2D panel"
     },
     {
-      "name": "Set heading, altitude and ground speed",
+      "name": "Working controls",
       "state": "done",
-      "note": "Type them, or use the dial and the sliders. The airplane flies on steadily at the new value"
+      "note": "Click, drag or turn the mouse wheel. Click a standby frequency to type a new one"
     },
     {
-      "name": "Track of the airplane",
+      "name": "Pilot view, closer views and looking around",
       "state": "done",
-      "note": "One point for every second of flight, with a gap where it was moved"
+      "note": "Drag to look around, turn the wheel to zoom, key V for the next view"
     },
     {
-      "name": "All stations and both airports",
+      "name": "Switch between 3D and 2D",
       "state": "done",
-      "note": "10 VOR and DME stations, 3 localizers, 2 marker beacons, 7 runways, all from the FAA data"
+      "note": "On every device. Computers start in 3D and phones in 2D, and your choice is remembered"
     },
     {
-      "name": "Map inside the simulator or in its own window",
+      "name": "Latitude and longitude removed from the map",
       "state": "done",
-      "note": "Key M or the Map button. The two windows find each other"
+      "note": "The airplane is moved by dragging"
     },
     {
-      "name": "Milestone 6: 3D cockpit",
+      "name": "Milestone 7: weather, failures, instructor screen",
       "state": "next",
       "note": "Waits for your approval"
     }
   ],
   "figures": [
     {
-      "value": "550",
+      "value": "576",
       "label": "automated tests passing",
-      "note": "49 of them new for the instructor map"
+      "note": "26 of them new for the cockpit"
     },
     {
-      "value": "3,240",
-      "label": "random changes in 81 test flights",
-      "note": "Each one was carried out exactly or refused with a reason"
+      "value": "104",
+      "label": "checks of the cockpit in a real browser",
+      "note": "Mouse, wheel, keyboard, and fingers on an emulated phone"
     },
     {
-      "value": "0.01 kt",
-      "label": "largest error of the ground speed after a change",
-      "note": "Also in 30 kt of wind"
+      "value": "220 px",
+      "label": "size of a gauge in the panel view",
+      "note": "On a 1920 x 1080 screen"
     },
     {
-      "value": "5 ft",
-      "label": "altitude change in 20 s after a new ground speed",
-      "note": "Nobody touches throttle or trim, wings held level"
+      "value": "30,992",
+      "label": "triangles in the cockpit",
+      "note": "The limit I set was 60,000"
     },
     {
       "value": "3 ft",
@@ -105,23 +105,31 @@
   ],
   "owner": [
     {
-      "title": "Try the map, and approve it",
-      "detail": "Start a flight and press M, or the Map button. Drag the orange airplane, set a new altitude, and close the map to fly on."
+      "title": "Try the cockpit, and approve it",
+      "detail": "On a phone, press 3D at the top. Tell me if it does not run smoothly, or if a control is hard to use."
+    },
+    {
+      "title": "When do you want joystick and gamepad support?",
+      "detail": "Your specification asks for it, but names no milestone. It does not work yet."
     },
     {
       "title": "Is runway 17R/35L at Grand Forks asphalt or concrete?",
       "detail": "The FAA airport data says asphalt, but its airport diagram and the photograph say concrete. I draw asphalt for now. Only the color depends on it."
     },
     {
-      "title": "Keep the compass readout?",
-      "detail": "It is not in your specification. Without it, the drifting heading indicator could not be realigned."
-    },
-    {
-      "title": "How do the joystick and rudder buttons feel?",
+      "title": "How do the joystick and rudder buttons on the phone feel?",
       "detail": "I could only test an emulated phone. Too sensitive or too slow are both easy to change."
     }
   ],
   "log": [
+    {
+      "time": "2026-12-30T05:09Z",
+      "text": "Milestone 6 is complete. The simulator on this page now has the 3D cockpit."
+    },
+    {
+      "time": "2026-12-30T04:17Z",
+      "text": "Milestone 6 started. You approved the instructor map, and asked for a switch between 3D and 2D on phones too."
+    },
     {
       "time": "2026-12-30T03:38Z",
       "text": "The instructor map is complete. It is in the simulator on this page."

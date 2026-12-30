@@ -1,90 +1,57 @@
 /** The radio stack on the page: NAV 1, NAV 2, COM, and the unit with DME, source selector and marker lights. */
-import type { NavName, Radios, Tuned } from "../nav/radios.ts";
-import { COM_BAND, frequencyText, NAV_BAND, parseFrequency, turnKilohertz, turnMegahertz, type Band } from "../nav/tuning.ts";
+import { RADIO_NAMES, type PanelControls, type RadioName } from "../cockpit/controls.ts";
+import type { StackReading } from "../cockpit/faces.ts";
+import type { NavName } from "../nav/radios.ts";
 import { create, setText } from "./elements.ts";
 import { EntryField } from "./entryField.ts";
 import { makeKnob } from "./knob.ts";
 
-const NAMES: Readonly<Record<NavName, string>> = { nav1: "NAV 1", nav2: "NAV 2" };
-
 /** One radio with an active and a standby frequency. The knobs and the keyboard change the standby frequency. */
 class Tuner {
   readonly element: HTMLElement;
+  readonly #name: RadioName;
   readonly #active: HTMLOutputElement;
   readonly #standby: EntryField;
-  readonly #band: Band;
-  readonly #get: () => Tuned | null;
-  readonly #set: (t: Tuned) => void;
 
-  constructor(name: string, band: Band, get: () => Tuned | null, set: (t: Tuned) => void, extra: HTMLElement | null) {
-    this.#band = band;
-    this.#get = get;
-    this.#set = set;
-    this.element = create("section", "radio", "", `${name} radio`);
-    this.#active = create("output", "active", "", `${name} active frequency`);
-    this.#standby = new EntryField("standby", `${name} standby frequency`, 7, () => { const t = get(); return t && frequencyText(t.standby, band); }, (typed) => {
-      const standby = parseFrequency(typed, band);
-      if (standby !== null) this.#tune(() => standby);
-      return standby !== null;
-    });
-    const swap = create("button", "swap", "\u21C5", `${name}: swap active and standby`);
-    const outer = create("button", "outer", "", `${name} megahertz knob`), inner = create("button", "inner", "", `${name} kilohertz knob`);
-    const title = create("h2", "", name), knobs = create("div", "knobs"), readouts = create("div", "readouts");
+  constructor(name: RadioName, { knobs, buttons, entries }: PanelControls, extra: HTMLElement | null) {
+    const title = RADIO_NAMES[name], outer = knobs[`${name}.outer`], inner = knobs[`${name}.inner`], swap = buttons[`${name}.swap`];
+    this.#name = name;
+    this.element = create("section", "radio", "", `${title} radio`);
+    this.#active = create("output", "active", "", `${title} active frequency`);
+    this.#standby = new EntryField("standby", entries[`${name}.standby`]);
+    const swapButton = create("button", "swap", "\u21C5", swap.label), outerButton = create("button", "outer", "", outer.label), innerButton = create("button", "inner", "", inner.label);
+    const box = create("div", "knobs"), readouts = create("div", "readouts");
     readouts.append(this.#active, this.#standby.element);
-    knobs.append(outer, inner);
-    this.element.append(title, ...(extra ? [extra] : []), readouts, swap, knobs);
-    swap.addEventListener("click", () => {
-      const t = get();
-      if (t) set({ active: t.standby, standby: t.active });
-    });
-    makeKnob(outer, (detents) => this.#tune((t) => turnMegahertz(t.standby, detents, band)));
-    makeKnob(inner, (detents) => this.#tune((t) => turnKilohertz(t.standby, detents, band)));
+    box.append(outerButton, innerButton);
+    this.element.append(create("h2", "", title), ...(extra ? [extra] : []), readouts, swapButton, box);
+    swapButton.addEventListener("click", swap.press);
+    makeKnob(outerButton, outer.turn);
+    makeKnob(innerButton, inner.turn);
   }
 
-  #tune(next: (t: Tuned) => Tuned["standby"]): void {
-    const t = this.#get();
-    if (t) this.#set({ active: t.active, standby: next(t) });
-  }
-
-  draw(): void {
-    const t = this.#get();
-    if (!t) return;
-    setText(this.#active, frequencyText(t.active, this.#band));
+  draw(r: StackReading): void {
+    setText(this.#active, r.radios[this.#name].active);
     this.#standby.draw();
   }
 }
 
 export class RadioPanel {
   readonly elements: readonly HTMLElement[];
-  /** Which receivers the pilot listens to. */
-  readonly listening = new Set<NavName>();
   readonly #tuners: readonly Tuner[];
-  readonly #radios: () => Radios | null;
   readonly #dme = create("output", "dme-distance", "", "DME distance");
   readonly #sources: Readonly<Record<NavName, HTMLButtonElement>>;
+  readonly #idents: Readonly<Record<NavName, HTMLButtonElement>>;
   readonly #lights: Readonly<Record<"OM" | "MM" | "IM", HTMLElement>>;
 
-  constructor(radios: () => Radios | null) {
-    this.#radios = radios;
-    const receiver = (name: NavName): Tuner => {
-      const ident = create("button", "ident", "Ident", `${NAMES[name]}: listen to the Morse identifier`);
-      ident.setAttribute("aria-pressed", "false");
-      ident.addEventListener("click", () => {
-        if (!this.listening.delete(name)) this.listening.add(name);
-        ident.setAttribute("aria-pressed", String(this.listening.has(name)));
-      });
-      return new Tuner(NAMES[name], NAV_BAND, () => radios()?.[name].settings ?? null, (t) => radios()?.[name].set(t), ident);
-    };
-    this.#tuners = [
-      receiver("nav1"), receiver("nav2"),
-      new Tuner("COM", COM_BAND, () => radios()?.com ?? null, (t) => { const r = radios(); if (r) r.com = t; }, null),
-    ];
-    const source = (name: NavName): HTMLButtonElement => {
-      const b = create("button", "", NAMES[name], `DME and autopilot use ${NAMES[name]}`);
-      b.addEventListener("click", () => { const r = radios(); if (r) r.source = name; });
+  constructor(controls: PanelControls) {
+    const press = (className: string, name: string, id: `source.${NavName}` | `${NavName}.ident`): HTMLButtonElement => {
+      const { label, press } = controls.buttons[id], b = create("button", className, name, label);
+      b.addEventListener("click", press);
       return b;
     };
-    this.#sources = { nav1: source("nav1"), nav2: source("nav2") };
+    this.#idents = { nav1: press("ident", "Ident", "nav1.ident"), nav2: press("ident", "Ident", "nav2.ident") };
+    this.#sources = { nav1: press("", RADIO_NAMES.nav1, "source.nav1"), nav2: press("", RADIO_NAMES.nav2, "source.nav2") };
+    this.#tuners = [new Tuner("nav1", controls, this.#idents.nav1), new Tuner("nav2", controls, this.#idents.nav2), new Tuner("com", controls, null)];
     this.#lights = { OM: create("b", "outer-marker", "O"), MM: create("b", "middle-marker", "M"), IM: create("b", "inner-marker", "I") };
     const unit = create("section", "radio dme", "", "DME and marker beacons"), sources = create("div", "sources", "", "Source"), lights = create("div", "lights", "", "Marker lights: outer, middle, inner");
     sources.setAttribute("role", "group");
@@ -95,12 +62,13 @@ export class RadioPanel {
     this.elements = [...this.#tuners.map((t) => t.element), unit];
   }
 
-  draw(): void {
-    const r = this.#radios();
-    if (!r) return;
-    for (const t of this.#tuners) t.draw();
-    setText(this.#dme, r.dmeNmi === null ? "--.- NM" : `${r.dmeNmi.toFixed(1)} NM`);
-    for (const name of ["nav1", "nav2"] as const) this.#sources[name].setAttribute("aria-pressed", String(r.source === name));
-    for (const type of ["OM", "MM", "IM"] as const) this.#lights[type].classList.toggle("on", r.markerLight === type);
+  draw(r: StackReading): void {
+    for (const t of this.#tuners) t.draw(r);
+    setText(this.#dme, r.dme);
+    for (const name of ["nav1", "nav2"] as const) {
+      this.#sources[name].setAttribute("aria-pressed", String(r.source === name));
+      this.#idents[name].setAttribute("aria-pressed", String(r.listening.includes(name)));
+    }
+    for (const type of ["OM", "MM", "IM"] as const) this.#lights[type].classList.toggle("on", r.marker === type);
   }
 }

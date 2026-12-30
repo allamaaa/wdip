@@ -41,7 +41,7 @@ Versions are pinned in `package.json`, and the complete dependency tree in `pack
 | Package | Version | License | Used for | Shipped to the browser |
 | --- | --- | --- | --- | --- |
 | zod | 4.6.7 | MIT | Schema validation | yes |
-| three | 0.187.0 | MIT | Drawing the view outside | yes |
+| three | 0.187.0 | MIT | Drawing the view outside and the 3D cockpit, with `BufferGeometryUtils` and `RoomEnvironment` from its `examples/jsm` folder | yes |
 | @0x62/jsbsim-wasm | 1.2.4-beta.4 | MIT for the TypeScript wrapper, LGPL-2.1 for the JSBSim WebAssembly file inside | Flight model | yes |
 | typescript | 7.1.2 | Apache-2.0 | Type checking | no |
 | vite | 8.4.6 | MIT | Production build | no |

@@ -152,3 +152,4 @@ The text above is the original specification. These decisions came later.
 | 2026-12-30 | The instructor's map comes first, before Milestone 6: a window where the aircraft can be dragged, and its heading, ground speed and altitude changed, with the flown track as a trail, and all navaids and airports of the simulator. |
 | 2026-12-30 | The instructor's map has no fields for latitude and longitude: the aircraft is moved by dragging only. |
 | 2026-12-30 | The 3D cockpit can be switched on and off on every device, phones included. The 2D panel stays. Default (chosen by the developer): 3D on computers, 2D on phones. |
+| 2026-12-30 | 3D cockpit: working instruments and controls first, a plain cabin built from code. Keys added by the developer: V for the next view, arrow keys to look around. |

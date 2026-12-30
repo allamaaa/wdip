@@ -112,10 +112,13 @@ export class InstructorMap {
   // --- Controls ------------------------------------------------------------------------------------------------------
 
   #field(label: string, maxLength: number, shown: (a: AircraftReport) => string, enter: (value: number) => Change | null): HTMLInputElement {
-    const field = new EntryField("", label, maxLength, () => { const { aircraft } = this.#client; return aircraft && shown(aircraft); }, (text) => {
-      const value = parseNumber(text), change = value === null ? null : enter(value);
-      if (change) void this.#change(change);
-      return change !== null;
+    const field = new EntryField("", {
+      label, maxLength, shown: () => { const { aircraft } = this.#client; return aircraft && shown(aircraft); },
+      enter: (text) => {
+        const value = parseNumber(text), change = value === null ? null : enter(value);
+        if (change) void this.#change(change);
+        return change !== null;
+      },
     });
     this.#fields.push(field);
     return field.element;

@@ -3,7 +3,7 @@
 A browser-based instrument flight simulator for KGFK (Grand Forks) and KFAR (Fargo).
 **For simulator practice only. Never use it for real-world navigation.**
 
-State: Milestone 5b. The aircraft can be flown on 2D instruments, by hand or with the autopilot, with working radios and ILS approaches, over
+State: Milestone 6. The aircraft can be flown from a 3D cockpit or a 2D panel, by hand or with the autopilot, with working radios and ILS approaches, over
 real terrain with aerial photographs and lit runways, and an instructor can move it on a map. See `PROGRESS.md` for what is implemented, tested and unverified, `SPEC.md` for the complete specification, and `AGENTS.md` for the engineering rules.
 
 ## Install
@@ -36,9 +36,17 @@ Or the production build: `npm run build`, then `npm run preview`. It needs a web
 | X | Control wheel steering: hold it, fly by hand, release it |
 | P | Pause |
 | M | Instructor map |
+| V | Next view in the 3D cockpit |
+| Arrow keys | Look around in the 3D cockpit |
 
 Every key can be changed under "Keys". Levers move with the mouse. Knobs turn with the mouse wheel, by dragging, or by clicking their
 left or right side.
+
+**3D cockpit.** The "3D cockpit" button switches between the cockpit and the 2D panel at any time, also on phones, and the choice is remembered. At first computers show the
+cockpit and phones the panel. Everything on the panel works: turn the wheel over a knob or a lever, drag it, or click the left or right side of a knob; press buttons; click a
+standby frequency, the heading or the altitude to type a new one. The buttons "Pilot" and "Panel" choose the view, and a small picture has "Gauges", "Radios" and "Levers" instead of
+"Panel". Drag anywhere else to look around, and turn the wheel there, or use two fingers, to zoom. A click on the view button looks straight ahead again. The small
+square at the lower right shows yoke and rudder, and can be dragged with the mouse.
 
 **Radios.** The upper frequency is active, the lower one is standby, and the arrows swap them. The outer ring of the knob changes the MHz of the
 standby frequency and the center the kHz. Or select the standby frequency, type a new one and press Enter. "Ident" plays the Morse
@@ -48,7 +56,7 @@ identifier. NAV 1 / NAV 2 below "DME" selects the receiver for the distance. The
 selected receiver, BC the back course (leave the front course set). ALT holds the altitude and VS a vertical speed, which UP and DN change. To climb: select the
 altitude, press VS, press UP. The display shows active modes above and armed modes below. It has no control of the power: keep the airspeed yourself.
 
-**View outside.** It looks straight ahead, and "Window" hides or shows it. It needs WebGL 2, which every current browser has.
+**View outside.** Beside the 2D panel it looks straight ahead, and "Window" hides or shows it. The view and the 3D cockpit need WebGL 2, which every current browser has.
 
 **Instructor map.** "Map" or M opens it over the panel while the flight goes on, and "Open in its own window" beside it. Drag the orange aircraft to move it. Heading, altitude and ground
 speed can be typed, or set with the dial and the sliders. A new ground speed also sets throttle and trim for level flight. What the aircraft cannot do is refused with the reason.
@@ -156,13 +164,15 @@ src/geo/              WGS 84 geodesics and local coordinates
 public/aircraft/      the aircraft, as JSBSim model files
 src/navdata/          data schema (v1), browser loader, magnetic variation
 src/sim/              flight model, controls and flight session
-src/instruments/      six-pack and compass
+src/instruments/      six-pack, compass and timer
 src/nav/              radio signals, receivers, tuning, Morse, approach start
 src/autopilot/        autopilot and flight director
 src/scenery/          ground, tiles, runway markings and lights, as data without graphics
 src/instructor/       instructor map without its page: projection, contents, track, messages between the windows
-src/view/             the view outside, drawn with Three.js
-src/app/              the page: gauges, radio and autopilot panels, keys, knobs, touch controls, sound
+src/view/             the view outside and the 3D cockpit, drawn with Three.js
+src/cockpit/          the panel as data: places of the controls, what they do, the pilot's views
+src/gauges/           the dials, for both panels
+src/app/              the page: 2D panel, mouse and fingers in the 3D cockpit, keys, touch controls, map, sound
 site/                 progress website
 tools/pipeline/       fetch, extract, build, verify
 tools/scenery/        USGS download, fit of the ground, scenery build

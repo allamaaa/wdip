@@ -11,6 +11,8 @@
   <header>
     <span id="message" role="status"></span>
     <span id="clock"></span>
+    <div id="views" role="group" aria-label="View"></div>
+    <button id="cockpit-button" type="button" aria-pressed="false" aria-label="3D cockpit">3D<span> cockpit</span></button>
     <button id="outside" type="button" aria-pressed="true">Window</button>
     <button id="map-button" type="button" aria-pressed="false">Map</button>
     <button id="pause" type="button">Pause</button>
@@ -38,7 +40,8 @@
     <label>Elevator trim <output id="trim-value"></output><input id="trim" type="range" min="-1" max="1" step="0.005"></label>
     <div class="flaps" role="group" aria-label="Flaps"><span>Flaps <output id="flap-value"></output></span><div id="flap-buttons"></div></div>
     <div class="fuel"><span>Fuel, gallons</span><span>L <output id="fuel-left"></output></span><span>R <output id="fuel-right"></output></span></div>
-    <div class="yoke"><span>Yoke and rudder</span><svg viewBox="-54 -54 108 126" aria-hidden="true"><rect x="-50" y="-50" width="100" height="100" /><path d="M0-50V50M-50 0H50M-50 62H50" /><circle id="yoke-dot" r="6" /><circle id="rudder-dot" cy="62" r="5" /></svg><b id="brake-light">Brakes</b></div>
+    <div class="timer"><span>Timer <output id="timer">00:00</output></span><button id="timer-start" type="button">Start</button><button id="timer-reset" type="button">Reset</button></div>
+    <div id="yoke"><span>Yoke and rudder</span><svg viewBox="-54 -54 108 126" aria-hidden="true"><path d="M0-50V50M-50 0H50M-50 62H50" /><rect id="yoke-pad" x="-50" y="-50" width="100" height="100" /><rect id="rudder-left" x="-50" y="53" width="50" height="18" /><rect id="rudder-right" x="0" y="53" width="50" height="18" /><circle id="yoke-dot" r="6" /><circle id="rudder-dot" cy="62" r="5" /></svg><button id="brake-light" type="button" aria-pressed="false">Brakes</button></div>
   </aside>
   </div>
   <div id="map" hidden></div>
@@ -76,7 +79,7 @@
   <h2>Keys</h2>
   <p>Select an action, then press the new key. If the key was in use, the two actions swap.</p>
   <ul id="key-list"></ul>
-  <p>Mixture, and every other lever and knob, can be moved with the mouse. Turn a knob with the wheel, by dragging it up or down, or by clicking its left or right side. Moving the trim disconnects the autopilot.</p>
+  <p>Mixture, and every other lever and knob, can be moved with the mouse. Turn a knob with the wheel, by dragging it up or down, or by clicking its left or right side. Moving the trim disconnects the autopilot. In the 3D cockpit, drag anything else to look around, and turn the wheel there to zoom.</p>
   <div class="row"><button id="keys-default" type="button">Restore defaults</button><button id="keys-close" type="button">Close</button></div>
 </dialog>
 <script type="module" src="./src/app/main.ts"></script>

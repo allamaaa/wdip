@@ -1,5 +1,6 @@
 /** What the pilot sees through the windshield. It only draws: nothing here changes the flight. */
-import { Matrix4, PerspectiveCamera, Scene, SRGBColorSpace, Vector3, WebGLRenderer } from "three";
+import { Euler, Matrix4, PerspectiveCamera, Quaternion, Scene, SRGBColorSpace, Vector3, WebGLRenderer } from "three";
+import type { Camera } from "../cockpit/head.ts";
 import type { ReadFile } from "../files.ts";
 import type { LatLon } from "../geo/geodesy.ts";
 import type { AirportFile } from "../navdata/index.ts";
@@ -7,6 +8,8 @@ import { buildAirport } from "../scenery/airport.ts";
 import type { Scenery } from "../scenery/index.ts";
 import { PILOT_EYE_M } from "../sim/aircraft.ts";
 import { DEG } from "../units/angles.ts";
+import { CockpitView } from "./cockpit/cockpitView.ts";
+import { MIDDLE_X } from "./cockpit/cabin.ts";
 import { lightPoints, pavementMesh, type LightUniforms } from "./airportMesh.ts";
 import { EXTINCTION, haze, inHaze, sky } from "./atmosphere.ts";
 import { SceneFrame, type Pose } from "./frame.ts";
@@ -33,16 +36,18 @@ export class WorldView {
   readonly #lights: LightUniforms = {
     time: { value: 0 }, extinction: { value: EXTINCTION }, threshold: { value: DAYLIGHT_THRESHOLD_LUX }, pixelsPerRadian: { value: 1 }, pixelRatio: { value: 1 },
   };
-  readonly #basis = new Matrix4();
   #size = "";
 
   /** Throws when the browser has no WebGL. */
   constructor(canvas: HTMLCanvasElement, { file, ground }: Scenery, airports: Iterable<AirportFile>, readImage: ReadFile, { largestPhotographPixels = Infinity } = {}) {
     this.#renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
     this.#renderer.outputColorSpace = SRGBColorSpace;
+    this.#renderer.info.autoReset = false;
     this.#frame = new SceneFrame(ground.position((ground.shape.rows - 1) / 2, (ground.shape.columns - 1) / 2));
     this.#terrain = new Terrain(file.tiles, file.cellsPerTile, ground, this.#frame, readImage, largestPhotographPixels);
     canvas.addEventListener("webglcontextlost", () => this.#terrain.forget());
+    // The light in the cabin was drawn by the graphics card itself, and is lost with the rest. A new cockpit has all of it again.
+    canvas.addEventListener("webglcontextrestored", () => { this.#cockpit = null; });
     this.#scene.fog = haze();
     this.#scene.add(this.#sky.mesh, this.#terrain.group);
     for (const airport of airports) {
@@ -53,18 +58,41 @@ export class WorldView {
     }
   }
 
-  /** @param timeSec time of the flight, for the flashing lights: they stand still in a pause. */
-  draw(pose: Pose, timeSec: number): void {
-    this.#resize();
-    const camera = this.#camera, { forward, right, up } = this.#frame.attitude(pose), at = this.#frame.point(pose.position, pose.heightM);
-    camera.position.set(...[0, 1, 2].map((i) => at[i]! + forward[i]! * PILOT_EYE_M.forward + up[i]! * PILOT_EYE_M.up) as [number, number, number]);
-    camera.quaternion.setFromRotationMatrix(this.#basis.makeBasis(new Vector3(...right), new Vector3(...up), new Vector3(...forward).negate()));
-    camera.updateMatrixWorld();
+  /** The 3D cockpit. It is built when it is first needed. */
+  get cockpit(): CockpitView {
+    return (this.#cockpit ??= new CockpitView(this.#renderer));
+  }
+  #cockpit: CockpitView | null = null;
+
+  /** Size of the picture in CSS pixels, and device pixels for each of them. */
+  get viewport(): { readonly width: number; readonly height: number; readonly pixelRatio: number } {
+    const { clientWidth: width, clientHeight: height } = this.#renderer.domElement;
+    return { width, height, pixelRatio: Math.min(2, devicePixelRatio) };
+  }
+
+  /**
+   * @param timeSec time of the flight, for the flashing lights: they stand still in a pause.
+   * @param head the pilot's head in the 3D cockpit, which is then drawn too. Null for a window without a cockpit.
+   */
+  draw(pose: Pose, timeSec: number, head: Camera | null = null): void {
+    const { width, height } = this.viewport;
+    if (width === 0 || height === 0) return;
+    this.#resize(head?.highDeg ?? fieldOfView(width / height).high);
+    const camera = this.#camera;
+    placeEye(camera, this.#frame, pose, head);
     this.#sky.mesh.position.copy(camera.position);
     this.#sky.up.set(...this.#frame.axes(pose.position, 0).up);
     this.#lights.time.value = timeSec;
     this.#terrain.update(camera.position);
-    this.#renderer.render(this.#scene, camera);
+    const renderer = this.#renderer;
+    renderer.info.reset();
+    renderer.autoClear = true;
+    renderer.render(this.#scene, camera);
+    if (!head) return;
+    // The cockpit is drawn over the view outside, with its own scale of depth: millimeters instead of miles.
+    renderer.autoClear = false;
+    renderer.clearDepth();
+    renderer.render(this.cockpit.scene, this.cockpit.camera);
   }
 
   /** Numbers for the performance check. */
@@ -73,19 +101,30 @@ export class WorldView {
     return { triangles: render.triangles, calls: render.calls, textures: memory.textures, settled: this.#terrain.settled };
   }
 
-  #resize(): void {
-    const { clientWidth: width, clientHeight: height } = this.#renderer.domElement, ratio = Math.min(2, devicePixelRatio), size = `${width} ${height} ${ratio}`;
-    if (size === this.#size || width === 0 || height === 0) return;
-    this.#size = size;
-    this.#renderer.setPixelRatio(ratio);
-    this.#renderer.setSize(width, height, false);
-    const { high } = fieldOfView(width / height);
-    this.#camera.fov = high;
+  #resize(highDeg: number): void {
+    const { width, height, pixelRatio } = this.viewport, size = `${width} ${height} ${pixelRatio}`;
+    if (size !== this.#size) {
+      this.#size = size;
+      this.#renderer.setPixelRatio(pixelRatio);
+      this.#renderer.setSize(width, height, false);
+    }
+    this.#camera.fov = highDeg;
     this.#camera.aspect = width / height;
     this.#camera.updateProjectionMatrix();
-    this.#lights.pixelsPerRadian.value = height / 2 / Math.tan(high / 2 * DEG);
-    this.#lights.pixelRatio.value = ratio;
+    this.#lights.pixelsPerRadian.value = height / 2 / Math.tan(highDeg / 2 * DEG);
+    this.#lights.pixelRatio.value = pixelRatio;
   }
+}
+
+/** Puts the camera for the view outside where the pilot's eye is, and turns it with the aircraft and the head. */
+export function placeEye(camera: PerspectiveCamera, frame: SceneFrame, pose: Pose, head: Camera | null): void {
+  const { forward, right, up } = frame.attitude(pose), at = frame.point(pose.position, pose.heightM);
+  // The eye in meters from the center of gravity. In the cockpit the pilot sits on the left, and can lean.
+  const eye = head ? { right: (head.at[0] - MIDDLE_X) / 1000, up: PILOT_EYE_M.up + head.at[1] / 1000, forward: PILOT_EYE_M.forward - head.at[2] / 1000 } : { ...PILOT_EYE_M, right: 0 };
+  camera.position.set(...[0, 1, 2].map((i) => at[i]! + forward[i]! * eye.forward + up[i]! * eye.up + right[i]! * eye.right) as [number, number, number]);
+  camera.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(new Vector3(...right), new Vector3(...up), new Vector3(...forward).negate()));
+  if (head) camera.quaternion.multiply(new Quaternion().setFromEuler(new Euler(head.pitchDeg * DEG, -head.yawDeg * DEG, 0, "YXZ")));
+  camera.updateMatrixWorld();
 }
 
 /** Angles of view in degrees, for a window of this width divided by height. */

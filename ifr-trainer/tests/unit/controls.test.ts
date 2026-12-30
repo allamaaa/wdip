@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { ACTIONS, assignKey, DEFAULT_KEYS, keyLabel, parseKeyMap } from "../../src/app/keys.ts";
-import { scale } from "../../src/app/gauges/gauge.ts";
+import { scale } from "../../src/gauges/gauge.ts";
 import type { Controls } from "../../src/sim/flightModel.ts";
 import { PilotControls, type Action } from "../../src/sim/pilotControls.ts";
 
@@ -70,6 +70,7 @@ describe("key map", () => {
       "noseDown W", "noseUp S", "rollLeft A", "rollRight D", "rudderLeft Q", "rudderRight E", "throttleUp R", "throttleDown F",
       "flapsUp [", "flapsDown ]", "trimNoseDown T", "trimNoseUp G", "brakes Space", "autopilotDisconnect Z",
       "controlWheelSteering X" /* not in SPEC.md */, "pause P", "map M",
+      "view V", "lookLeft Left", "lookRight Right", "lookUp Up", "lookDown Down",
     ]);
   });
   test("a key in use swaps, so every action keeps exactly one key", () => {

@@ -8,7 +8,7 @@
 | 4. Autopilot and flight director | Complete and approved |
 | 5. Terrain, imagery and runways | Complete and approved |
 | 5b. Instructor map, added by the owner | Complete and approved. The fields for latitude and longitude were removed on the owner's request |
-| 6. 3D cockpit | In progress |
+| 6. 3D cockpit | Complete, waits for approval |
 | 7-8 | Not started |
 
 # Milestone 6: 3D cockpit
@@ -36,18 +36,50 @@ Sizes are in CSS pixels, at 1920 x 1080 with the browser's own bars (page 1920 x
 
 | Criterion | Tolerance | Why this much | Result |
 | --- | --- | --- | --- |
-| Panel view: diameter of a gauge; numerals on the dials; radio digits; smallest label of a control | 200; 14; 26; 10 px | "Readable at 1080p". The 2D panel has 230, 17, 22 and 13 px | |
-| Pilot view: numerals on the dials; radio digits | 11; 18 px | To be read in passing, with the runway in sight | |
-| Pilot view shows the whole panel, and the horizon in level flight | exact | A fixed view must do for flying | |
-| No instrument or control overlaps another | exact | Clicks must be unambiguous | |
-| A click in the middle of each control reaches this control, in every view that shows it, also with a turned head | exact | | |
-| Every control works by mouse: click, drag and wheel. A finger works too | exact | Specification | |
-| Each action does the same in both panels | same function | | |
-| The outside view keeps the direction of the aircraft: a point at the horizon straight ahead is at the same place for both passes | 0.5 px | A needle and the runway must agree | |
-| Flight keys do nothing while a frequency is typed. Invalid entries are refused | exact | Specification | |
-| Without WebGL, or switched off, the 2D panel works as before | exact | | |
-| Load: triangles and draw calls that the cockpit adds; gauges redrawn while nothing moves | 60,000 and 80; none | 60 images per second on a mid-range laptop, which cannot be measured here | |
-| Test flights of Milestones 2 to 5 | unchanged | Only the panel is new | |
+| Panel view: diameter of a gauge; numerals on the dials; radio digits; smallest label of a control | 200; 14; 26; 10 px | "Readable at 1080p". The 2D panel has 230, 17, 22 and 13 px | 220; 16.5; 32; 11.3 px |
+| Pilot view: numerals on the dials; radio digits | 11; 18 px | To be read in passing, with the runway in sight | 11.6; 20.8 px |
+| Pilot view shows the whole panel, and the horizon in level flight | exact | A fixed view must do for flying | Met, in windows from 1338 x 704 px of picture. Smaller pictures show all round instruments and the horizon |
+| No instrument or control overlaps another | exact | Clicks must be unambiguous | Met |
+| A click in the middle of each control reaches this control, in every view that shows it, also with a turned head | exact | | Met, for 8 sizes of the picture from 340 x 420 to 2532 x 1296 |
+| Every control works by mouse: click, drag and wheel. A finger works too | exact | Specification | Met |
+| Each action does the same in both panels | same function | | Met: `src/cockpit/controls.ts` |
+| The outside view keeps the direction of the aircraft: a point at the horizon straight ahead is at the same place for both passes | 0.5 px | A needle and the runway must agree | At most 0.0007 px |
+| Flight keys do nothing while a frequency is typed. Invalid entries are refused | exact | Specification | Met |
+| Without WebGL, or switched off, the 2D panel works as before | exact | | Met |
+| Load: triangles and draw calls that the cockpit adds; gauges redrawn while nothing moves | 60,000 and 80; none | 60 images per second on a mid-range laptop, which cannot be measured here | 30,992 triangles, 42 draw calls; none |
+| Test flights of Milestones 2 to 5 | unchanged | Only the panel is new | All 35 rows of the result tables are the same as before |
+
+## Verified
+
+- **Automated:** 576 tests, type check and production build. New: `tests/unit/cockpit.test.ts` (places, views, clicks, readability, agreement of both pictures) and
+  `tests/sim/panel.test.ts` (every knob, button, lever and entry, in a running flight).
+- **Test flights:** `npm run flight:report` gives the same results as before.
+- **In Chromium, with the production build, 104 checks:** every kind of control by click, drag and wheel in both views; knobs, buttons, readouts and the zoom with fingers on an
+  emulated phone; typing, Escape and invalid entries; looking around with mouse and arrow keys; the switch between the panels and its memory; map, pause and reset.
+- **Also in Chromium:** 7 window sizes from 360 x 640 to 1920 x 1080 in both panels, a browser without WebGL, a lost graphics context, the checks of the instructor map without its
+  fields for latitude and longitude, and the checks of the autopilot, one of them a coupled ILS 35L
+  flown in real time to 200 ft with at most 0.3 dots of deflection.
+- **Not verified:** the number of pictures per second on a real graphics card, a real phone, Firefox, Safari.
+
+## Findings
+
+- **After a lost graphics context the cockpit came back too dark.** Phones drop the context of a page in the background. The light in the cabin is a picture drawn by the graphics
+  card, which nobody drew again. The cockpit is now built anew.
+- **In low, narrow windows the 3D picture was only 152 px high,** because a rule for the 2D panel was stronger. Found by the check of the window sizes.
+- **The clock was cut off on phones,** because the new button took its room. The header has smaller text there now.
+- **Under the open map the 2D gauges stood still.** They cannot be seen there, but their descriptions for screen readers were old. They are updated again, as before.
+- **A check of mine measured nothing.** The first check of the lost context looked beside the picture and passed. The corrected one failed, and showed the dark cockpit.
+
+## Assumptions and limits
+
+- **The layout and the cabin are fictional.** Sizes are typical for a light aircraft: instruments of 86 mm, the eye 58 cm from the panel. They are my choice, not from a source.
+- **The propeller is not drawn,** and there are no shadows of the sun, no seats and no moving pedals.
+- **The view looks 8 degrees to the right** in wide windows, so that the levers are in sight. The view outside is turned in the same way, so the runway is left of the middle on final.
+- **Phones:** in the pilot view the numerals of the gauges are only 5 to 6 px high. The views "Gauges", "Radios" and "Levers" are for reading, and two fingers zoom further.
+- **The compass is an instrument on the panel,** as in the 2D panel, not a separate one on the windshield.
+- **Joysticks and gamepads do not work yet.** The specification asks for them, but names no milestone for them.
+- **Added without being asked:** key V and the arrow keys; a timer with start and reset also in the 2D panel, because the specification lists one; and yoke, rudder and brakes with the
+  mouse, because the specification wants every control of the cockpit to work with the mouse.
 
 # Milestone 5b: instructor map
 

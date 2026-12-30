@@ -1,5 +1,5 @@
-import type { NavReading } from "../../nav/radios.ts";
-import type { DegMag } from "../../units/angles.ts";
+import type { NavReading } from "../nav/radios.ts";
+import type { DegMag } from "../units/angles.ts";
 import { arc, ORANGE, polygon, RED, rotated, text, tick, WHITE, type Context, type Dial } from "./gauge.ts";
 
 export interface NavIndicator { readonly reading: NavReading; readonly obs: DegMag }
@@ -29,6 +29,7 @@ function flag(ctx: Context, x: number, y: number, name: string): void {
 
 /** Course indicator with a card that turns under the index. NAV 1 also has a glideslope needle. */
 export const navDial = (name: string, hasGlideslope: boolean): Dial<NavIndicator> => ({
+  shows: ({ reading: r, obs }) => [r.lateral * 250, r.vertical * 250, r.toFrom, String(r.navFlag), String(r.glideslopeFlag), obs * 10],
   face(ctx) {
     for (const i of DOTS) {
       dot(ctx, i * 10, 0);

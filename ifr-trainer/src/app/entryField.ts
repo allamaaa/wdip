@@ -1,12 +1,13 @@
 /** A readout that can be typed into. Enter accepts a valid entry, Escape drops it, and an invalid one is marked and never used. */
+import type { Entry } from "../cockpit/controls.ts";
 import { create } from "./elements.ts";
 
 export class EntryField {
   readonly element: HTMLInputElement;
   readonly #shown: () => string | null;
 
-  /** @param shown the present value, or null without a flight. @param enter uses the typed text, and returns false if it is not valid. */
-  constructor(className: string, label: string, maxLength: number, shown: () => string | null, enter: (text: string) => boolean) {
+  /** @param entered called when the field is left, after the entry. */
+  constructor(className: string, { label, maxLength, shown, enter }: Entry, entered?: () => void) {
     this.#shown = shown;
     const e = (this.element = create("input", className, "", `${label}: type it and press Enter`));
     e.type = "text";
@@ -33,7 +34,7 @@ export class EntryField {
       if (event.key === "Escape") { restore(); e.blur(); }
     });
     // A phone's number pad has no Enter key, so leaving the field enters the value too. A wrong one is dropped.
-    e.addEventListener("blur", () => { if (typed) accept(); restore(); });
+    e.addEventListener("blur", () => { if (typed) accept(); restore(); entered?.(); });
   }
 
   draw(): void {

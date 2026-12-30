@@ -7,6 +7,7 @@ export const DEFAULT_KEYS: KeyMap = {
   noseDown: "KeyW", noseUp: "KeyS", rollLeft: "KeyA", rollRight: "KeyD", rudderLeft: "KeyQ", rudderRight: "KeyE",
   throttleUp: "KeyR", throttleDown: "KeyF", flapsUp: "BracketLeft", flapsDown: "BracketRight",
   trimNoseDown: "KeyT", trimNoseUp: "KeyG", brakes: "Space", autopilotDisconnect: "KeyZ", controlWheelSteering: "KeyX", pause: "KeyP", map: "KeyM",
+  view: "KeyV", lookLeft: "ArrowLeft", lookRight: "ArrowRight", lookUp: "ArrowUp", lookDown: "ArrowDown",
 };
 
 export const ACTION_NAMES: Readonly<Record<Action, string>> = {
@@ -14,6 +15,7 @@ export const ACTION_NAMES: Readonly<Record<Action, string>> = {
   rudderLeft: "Rudder left", rudderRight: "Rudder right", throttleUp: "Throttle up", throttleDown: "Throttle down",
   flapsUp: "Flaps up", flapsDown: "Flaps down", trimNoseDown: "Trim nose down", trimNoseUp: "Trim nose up",
   brakes: "Brakes", autopilotDisconnect: "Autopilot disconnect", controlWheelSteering: "Control wheel steering (hold)", pause: "Pause", map: "Instructor map",
+  view: "3D cockpit: next view", lookLeft: "3D cockpit: look left", lookRight: "3D cockpit: look right", lookUp: "3D cockpit: look up", lookDown: "3D cockpit: look down",
 };
 export const ACTIONS = Object.keys(DEFAULT_KEYS) as Action[];
 
@@ -28,6 +30,9 @@ export function assignKey(map: KeyMap, action: Action, code: string): KeyMap {
   const other = ACTIONS.find((a) => map[a] === code);
   return { ...map, ...(other ? { [other]: map[action] } : {}), [action]: code };
 }
+
+/** These only move the view in the 3D cockpit. In the 2D panel their keys are free, because arrow keys move its sliders. */
+export const COCKPIT_ACTIONS: ReadonlySet<Action> = new Set(["view", "lookLeft", "lookRight", "lookUp", "lookDown"]);
 
 /** Any of these can serve an action whose default key is taken. */
 const SPARE_KEYS = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((letter) => `Key${letter}`);
@@ -73,11 +78,12 @@ export class Keyboard {
     this.#onPress = onPress;
   }
 
-  attach(target: Window, active: () => boolean): void {
+  /** @param active whether an action can be used now. The keys of the others are left to the page. */
+  attach(target: Window, active: (action: Action) => boolean): void {
     target.addEventListener("keydown", (event) => {
-      if (!active() || isTextEntry(event.target) || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (isTextEntry(event.target) || event.ctrlKey || event.metaKey || event.altKey) return;
       const action = ACTIONS.find((a) => this.map[a] === event.code);
-      if (!action) return;
+      if (!action || !active(action)) return;
       event.preventDefault(); // Space would otherwise press the last button used.
       if ((HELD_ACTIONS as readonly string[]).includes(action)) this.held.add(action);
       if ((PRESSED_ACTIONS as readonly string[]).includes(action) && !event.repeat) this.#onPress(action);

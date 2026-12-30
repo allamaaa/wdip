@@ -4,54 +4,38 @@ import { fetchFrom } from "../files.ts";
 import { geodesicDirect, geodesicInverse } from "../geo/geodesy.ts";
 import { loadNavData, PRACTICE_NOTICE, requireValue, type NavData } from "../navdata/index.ts";
 import { loadScenery, type Scenery } from "../scenery/index.ts";
-import { FLAP_DETENTS_DEG, FUEL_LB_PER_GALLON, fetchAircraft, type AircraftSource } from "../sim/aircraft.ts";
-import { headingText } from "../autopilot/selectors.ts";
+import { fetchAircraft, type AircraftSource } from "../sim/aircraft.ts";
 import type { NavName, RadioSettings } from "../nav/radios.ts";
 import { approachStart, startRadios } from "../nav/start.ts";
 import type { Turbulence, Weather } from "../sim/flightModel.ts";
-import type { Action } from "../sim/pilotControls.ts";
+import type { Action, Stick } from "../sim/pilotControls.ts";
 import { Session, type FlightStart, type World } from "../sim/session.ts";
 import { buildWorld } from "../sim/world.ts";
 import { degTrue } from "../units/angles.ts";
 import { feetMsl, meters, METERS_PER_FOOT } from "../units/quantity.ts";
-import {
-  airspeedDial, ALTIMETER_KNOB_STEP, altimeterDial, attitudeDial, headingDial, tachometerDial, turnCoordinatorDial, verticalSpeedDial,
-} from "./gauges/dials.ts";
-import { Gauge } from "./gauges/gauge.ts";
-import { navDial } from "./gauges/navDials.ts";
+import { Annunciator } from "../cockpit/annunciator.ts";
+import { panelControls } from "../cockpit/controls.ts";
+import { gaugeValues, stackReading } from "../cockpit/reading.ts";
 import { soundDisconnectAlert } from "./audio.ts";
-import { AutopilotPanel } from "./autopilotPanel.ts";
+import { CockpitPanel } from "./cockpitPanel.ts";
+import { button, create, element, input, select, show } from "./elements.ts";
+import { FlatPanel } from "./flatPanel.ts";
 import { IdentAudio } from "./identAudio.ts";
-import { ACTION_NAMES, ACTIONS, assignKey, DEFAULT_KEYS, isTextEntry, Keyboard, keyLabel, parseKeyMap, type KeyMap } from "./keys.ts";
-import { makeKnob } from "./knob.ts";
-import { RadioPanel } from "./radioPanel.ts";
+import { ACTION_NAMES, ACTIONS, assignKey, COCKPIT_ACTIONS, DEFAULT_KEYS, isTextEntry, Keyboard, keyLabel, parseKeyMap, type KeyMap } from "./keys.ts";
 import { makeHoldButton, makeStick, watchForTouch } from "./touch.ts";
 import type { WorldView } from "../view/worldView.ts";
 import { InstructorClient } from "../instructor/client.ts";
 import { buildChart } from "../instructor/chart.ts";
 import { InstructorHost } from "../instructor/host.ts";
 import { CHANNEL, requestSchema } from "../instructor/messages.ts";
-import { create } from "./elements.ts";
 import { InstructorMap } from "./instructorMap.ts";
 import { mapFooter } from "./mapFooter.ts";
 
 const AIR_START_ALTITUDE = feetMsl(3000);
 const AIR_START_KT = 100;
 const SCENERY = "./scenery/v1/";
-const KEYS_STORAGE = "ifr-trainer.keys.v1";
+const KEYS_STORAGE = "ifr-trainer.keys.v1", PANEL_STORAGE = "ifr-trainer.panel.v1";
 
-function element<T extends HTMLElement>(id: string, type: new () => T): T {
-  const found = document.getElementById(id);
-  if (!(found instanceof type)) throw new Error(`the page has no ${type.name} "${id}"`);
-  return found;
-}
-const button = (id: string): HTMLButtonElement => element(id, HTMLButtonElement);
-const input = (id: string): HTMLInputElement => element(id, HTMLInputElement);
-const select = (id: string): HTMLSelectElement => element(id, HTMLSelectElement);
-const show = (id: string, value: string): void => {
-  const target = document.getElementById(id);
-  if (target && target.textContent !== value) target.textContent = value;
-};
 const message = (value: string): void => show("message", value);
 
 // --- Data ------------------------------------------------------------------------------------------------------------
@@ -132,12 +116,46 @@ async function openWindow({ nav, scenery }: Loaded): Promise<void> {
   } catch (error) {
     console.error(error);
     element("view-message", HTMLParagraphElement).hidden = false;
-    show("view-message", "This browser cannot show the view outside: it needs WebGL 2. The instruments work without it.");
+    show("view-message", "This browser cannot show the view outside or the 3D cockpit: they need WebGL 2. The instruments work without it.");
   }
+  button("cockpit-button").disabled = view === null;
+  show3d(view !== null && chosenPanel() === "3d");
 }
 button("outside").addEventListener("click", () => {
   const open = element("app", HTMLDivElement).classList.toggle("outside");
   button("outside").setAttribute("aria-pressed", String(open));
+});
+
+// --- 2D panel or 3D cockpit ------------------------------------------------------------------------------------------
+
+const app = element("app", HTMLDivElement);
+const is3d = (): boolean => app.classList.contains("cockpit");
+/** The last choice of the user. Without one: 3D on computers, 2D on phones, where the parts of a 3D panel are small for a finger. */
+function chosenPanel(): string {
+  try {
+    const saved = localStorage.getItem(PANEL_STORAGE);
+    if (saved) return saved;
+  } catch { /* nothing can be saved here */ }
+  return matchMedia("(pointer: coarse)").matches ? "2d" : "3d";
+}
+function show3d(on: boolean): void {
+  try {
+    if (on) void view?.cockpit; // It is built now, and not in the middle of the flight.
+  } catch (error) {
+    console.error(error);
+    message("The 3D cockpit does not work in this browser. The 2D panel does.");
+    on = false;
+  }
+  app.classList.toggle("cockpit", on);
+  button("cockpit-button").setAttribute("aria-pressed", String(on));
+  element("view", HTMLCanvasElement).setAttribute("aria-label", on ? "3D cockpit with the view outside. The 2D panel has the same instruments and controls for keyboards and screen readers." : "View through the windshield");
+  // The yoke indicator is needed with either panel.
+  (on ? element("window", HTMLDivElement) : app.querySelector("aside")!).append(element("yoke", HTMLDivElement));
+  if (!on) cockpitPanel.release();
+}
+button("cockpit-button").addEventListener("click", () => {
+  show3d(!is3d());
+  try { localStorage.setItem(PANEL_STORAGE, is3d() ? "3d" : "2d"); } catch { /* the choice holds until the page is closed */ }
 });
 
 // --- Instructor's map ------------------------------------------------------------------------------------------------
@@ -185,9 +203,10 @@ async function startFlight(radios: RadioSettings | null): Promise<void> {
     const next = await begin(radios);
     session?.end();
     session = next;
-    autopilotPanel.reset();
+    annunciator.reset();
+    cockpitPanel.release();
     keyboard.held.clear();
-    element("app", HTMLDivElement).hidden = false;
+    app.hidden = false;
     element("start-dialog", HTMLDialogElement).close();
     message("");
     button("pause").textContent = "Pause";
@@ -207,6 +226,7 @@ function pressed(action: Action): void {
   if (!session) return;
   if (action === "map") showMap(!mapShown());
   if (action === "pause") setPaused(session.status === "running");
+  if (action === "view") cockpitPanel.nextView();
   if (session.status !== "running") return;
   if (action === "flapsUp") session.controls.moveFlaps(-1);
   if (action === "flapsDown") session.controls.moveFlaps(1);
@@ -215,52 +235,19 @@ function pressed(action: Action): void {
 
 const savedKeys = (): string | null => { try { return localStorage.getItem(KEYS_STORAGE); } catch { return null; } };
 const keyboard = new Keyboard(parseKeyMap(savedKeys()), pressed);
-keyboard.attach(window, () => session !== null && document.querySelector("dialog[open]") === null);
+keyboard.attach(window, (action) => session !== null && document.querySelector("dialog[open]") === null && (is3d() || !COCKPIT_ACTIONS.has(action)));
 
 // --- Panel -----------------------------------------------------------------------------------------------------------
 
-const canvas = (id: string): HTMLCanvasElement => element(id, HTMLCanvasElement);
-const sixPack = [
-  new Gauge(canvas("airspeed"), airspeedDial), new Gauge(canvas("altimeter"), altimeterDial),
-  new Gauge(canvas("turn"), turnCoordinatorDial), new Gauge(canvas("vertical"), verticalSpeedDial),
-];
-const attitude = new Gauge(canvas("attitude"), attitudeDial), heading = new Gauge(canvas("heading"), headingDial);
-const tachometer = new Gauge(canvas("tachometer"), tachometerDial);
-const navIndicators = {
-  nav1: new Gauge(canvas("nav1-indicator"), navDial("NAV 1", true)), nav2: new Gauge(canvas("nav2-indicator"), navDial("NAV 2", false)),
-};
-const radioPanel = new RadioPanel(() => session?.radios ?? null);
-const autopilotPanel = new AutopilotPanel(() => session?.autopilot ?? null, keyboard.held);
-element("gauges", HTMLDivElement).append(...radioPanel.elements, autopilotPanel.element);
+const listening = new Set<NavName>();
+const controls = panelControls(() => session, keyboard.held, listening), annunciator = new Annunciator(soundDisconnectAlert);
+const flatPanel = new FlatPanel(controls, keyboard.held);
+const cockpitPanel = new CockpitPanel(element("view", HTMLCanvasElement), element("views", HTMLDivElement), controls, keyboard.held, () => (is3d() && view ? view.cockpit : null));
 const identAudio = new IdentAudio();
 const SILENT: ReadonlySet<NavName> = new Set();
-
-makeKnob(button("setting-knob"), (detents) => {
-  if (session) session.sixPack.setAltimeter(session.sixPack.read().altimeterSettingInHg + detents * ALTIMETER_KNOB_STEP);
-});
-makeKnob(button("obs1-knob"), (detents) => session?.radios.nav1.turnObs(detents));
-makeKnob(button("obs2-knob"), (detents) => session?.radios.nav2.turnObs(detents));
-makeKnob(button("heading-knob"), (detents) => session?.sixPack.turnHeadingCard(detents));
-makeKnob(button("bug-knob"), (detents) => session?.autopilot.setHeadingBug(session.autopilot.headingBug + detents));
-button("touch-disconnect").addEventListener("click", () => pressed("autopilotDisconnect"));
-
-for (const [id, lever] of [["throttle", "throttle"], ["touch-throttle", "throttle"], ["mixture", "mixture"], ["trim", "pitchTrim"]] as const) {
-  input(id).addEventListener("input", () => {
-    // Trimming by hand disconnects the autopilot, with this wheel as with the switch.
-    if (lever === "pitchTrim" && !keyboard.held.has("controlWheelSteering")) session?.autopilot.disconnect();
-    session?.controls.set({ [lever]: input(id).valueAsNumber });
-  });
-}
-const flapButtons = FLAP_DETENTS_DEG.map((deg) => {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.textContent = String(deg);
-  b.addEventListener("click", () => session?.controls.set({ flapsDeg: deg }));
-  return b;
-});
-element("flap-buttons", HTMLDivElement).append(...flapButtons);
+button("touch-disconnect").addEventListener("click", controls.buttons.disconnect.press);
 // Keys must keep flying the aircraft after a click on the panel.
-element("app", HTMLDivElement).addEventListener("pointerup", () => {
+app.addEventListener("pointerup", () => {
   setTimeout(() => {
     const focused = document.activeElement;
     if (focused instanceof HTMLElement && !isTextEntry(focused)) focused.blur();
@@ -268,7 +255,14 @@ element("app", HTMLDivElement).addEventListener("pointerup", () => {
 });
 
 watchForTouch(() => document.documentElement.classList.add("touch"));
-makeStick(element("stick", HTMLDivElement), (stick) => { if (session) session.controls.stick = stick; });
+const moveYoke = (stick: Stick | null): void => { if (session) session.controls.stick = stick; };
+const part = (id: string): SVGElement => { const e = document.getElementById(id); if (!(e instanceof SVGElement)) throw new Error(`the page has no drawing "${id}"`); return e; };
+makeStick(element("stick", HTMLDivElement), moveYoke);
+// The yoke indicator also flies the aircraft: with the mouse, every control of the cockpit can be used.
+makeStick(part("yoke-pad"), moveYoke, 0.5);
+makeHoldButton(part("rudder-left"), keyboard.held, "rudderLeft");
+makeHoldButton(part("rudder-right"), keyboard.held, "rudderRight");
+makeHoldButton(button("brake-light"), keyboard.held, "brakes");
 for (const [id, action] of [
   ["touch-rudder-left", "rudderLeft"], ["touch-rudder-right", "rudderRight"], ["touch-brakes", "brakes"],
   ["touch-trim-down", "trimNoseDown"], ["touch-trim-up", "trimNoseUp"],
@@ -276,67 +270,27 @@ for (const [id, action] of [
 element("touch", HTMLDivElement).addEventListener("contextmenu", (event) => event.preventDefault());
 
 const twoDigits = (n: number): string => String(Math.floor(n)).padStart(2, "0");
-let describedAt = 0;
-
-function draw(now: number, s: Session): void {
-  const r = s.instruments(), { sensors, timeSec } = s.state, c = s.controls.current;
-  for (const gauge of sixPack) gauge.draw(r);
-  attitude.draw({ ...r, bars: s.autopilot.annunciations.bars });
-  heading.draw({ ...r, headingBug: s.autopilot.headingBug });
-  tachometer.draw(sensors.engineRpm);
-  for (const name of ["nav1", "nav2"] as const) {
-    const { reading, settings } = s.radios[name];
-    navIndicators[name].draw({ reading, obs: settings.obs });
-  }
-  radioPanel.draw();
-  autopilotPanel.draw(now, soundDisconnectAlert);
-  show("compass", r.compass === null ? "---" : String(Math.round(r.compass) || 360).padStart(3, "0"));
+/** Draws whichever panel is chosen, and the view outside. */
+function draw(now: number, dtSec: number, s: Session): void {
+  const { timeSec } = s.state, lights = annunciator.update(s.autopilot, now), three = is3d();
   show("clock", `${twoDigits(timeSec / 3600)}:${twoDigits((timeSec / 60) % 60)}:${twoDigits(timeSec % 60)}`);
-  for (const [id, value] of [["throttle", c.throttle], ["touch-throttle", c.throttle], ["mixture", c.mixture], ["trim", c.pitchTrim]] as const) {
-    if (document.activeElement !== input(id) || keyboard.held.size) input(id).valueAsNumber = value;
-  }
-  show("throttle-value", `${Math.round(c.throttle * 100)}%`);
-  show("mixture-value", `${Math.round(c.mixture * 100)}%`);
-  const trim = Math.round(c.pitchTrim * 100);
-  show("trim-value", trim === 0 ? "0" : `${Math.abs(trim)} ${trim > 0 ? "nose up" : "nose down"}`);
-  show("flap-value", `${Math.round(sensors.flapsDeg)}°`);
-  flapButtons.forEach((b, i) => b.setAttribute("aria-pressed", String(FLAP_DETENTS_DEG[i] === c.flapsDeg)));
-  show("fuel-left", (sensors.fuelLeftLb / FUEL_LB_PER_GALLON).toFixed(0));
-  show("fuel-right", (sensors.fuelRightLb / FUEL_LB_PER_GALLON).toFixed(0));
-  // The dot shows the yoke as the pilot sees it: pulling moves it down, toward the pilot.
-  document.getElementById("yoke-dot")?.setAttribute("transform", `translate(${c.yokeRoll * 50} ${c.yokePitch * 50})`);
-  document.getElementById("rudder-dot")?.setAttribute("transform", `translate(${c.rudder * 50} 0)`);
-  document.getElementById("brake-light")?.classList.toggle("on", c.brakes > 0.5);
-  if (now - describedAt > 500) {
-    describedAt = now;
-    const say = (id: string, value: string): void => canvas(id).setAttribute("aria-label", value);
-    say("airspeed", `Airspeed ${r.airspeedKt.toFixed(0)} knots`);
-    say("attitude", `Attitude pitch ${Math.round(r.pitchDeg) + 0}, bank ${Math.round(r.rollDeg) + 0} degrees`);
-    say("altimeter", `Altitude ${r.altitudeFt.toFixed(0)} feet, setting ${r.altimeterSettingInHg.toFixed(2)}`);
-    say("turn", `Turn rate ${r.turnRateDegSec.toFixed(1)} degrees per second, ball ${r.ballDeg.toFixed(0)}`);
-    say("heading", `Heading ${r.headingIndicated.toFixed(0)} degrees, bug ${headingText(s.autopilot.headingBug)}`);
-    say("vertical", `Vertical speed ${r.verticalSpeedFpm.toFixed(0)} feet per minute`);
-    for (const name of ["nav1", "nav2"] as const) {
-      const { reading: n, settings } = s.radios[name], dots = (v: number, plus: string, minus: string): string => `${Math.abs(v * 5).toFixed(1)} dots ${v < 0 ? minus : plus}`;
-      say(`${name}-indicator`, `${name === "nav1" ? "NAV 1" : "NAV 2"} course ${settings.obs.toFixed(0)}, `
-        + (n.navFlag ? "NAV flag" : `needle ${dots(n.lateral, "right", "left")}${n.toFrom ? `, ${n.toFrom}` : ""}`)
-        + (name === "nav2" ? "" : n.glideslopeFlag ? ", glideslope flag" : `, glideslope ${dots(n.vertical, "up", "down")}`));
-    }
-    say("tachometer", `Engine ${sensors.engineRpm.toFixed(0)} RPM`);
-  }
+  flatPanel.drawAlways(s);
+  const gauges = gaugeValues(s), stack = stackReading(s, lights, listening, cockpitPanel.pressed);
+  if (!three) flatPanel.draw(now, s, gauges, stack, lights);
+  if (!view || mapShown() || !(three || app.classList.contains("outside"))) return;
+  const drawn = s.drawn(), { position, altitude, headingTrue, pitchDeg, rollDeg } = drawn;
+  const head = three ? cockpitPanel.update({ gauges, stack, controls: s.controls.current, flapsDeg: s.state.sensors.flapsDeg }, dtSec, view.viewport) : null;
+  view.draw({ position, heightM: altitude * METERS_PER_FOOT, headingTrueDeg: headingTrue, pitchDeg, rollDeg }, drawn.timeSec, head);
 }
 
 let previous: number | null = null;
 function frame(now: number): void {
   if (session) {
+    const elapsedSec = previous === null ? 0 : (now - previous) / 1000;
     try {
-      session.advance(previous === null ? 0 : (now - previous) / 1000, keyboard.held);
-      draw(now, session);
-      if (view && !mapShown() && element("app", HTMLDivElement).classList.contains("outside")) {
-        const { position, altitude, headingTrue, pitchDeg, rollDeg, timeSec } = session.drawn();
-        view.draw({ position, heightM: altitude * METERS_PER_FOOT, headingTrueDeg: headingTrue, pitchDeg, rollDeg }, timeSec);
-      }
-      identAudio.update(session.radios, session.status === "running" ? radioPanel.listening : SILENT);
+      session.advance(elapsedSec, keyboard.held);
+      draw(now, elapsedSec, session);
+      identAudio.update(session.radios, session.status === "running" ? listening : SILENT);
       if (session.status === "crashed") message("The aircraft struck the ground. Reset the flight or start a new one.");
     } catch (error) {
       session = null;

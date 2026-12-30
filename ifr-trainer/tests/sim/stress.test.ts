@@ -2,7 +2,7 @@
 import { describe, expect, test } from "vitest";
 import type { AutopilotButton } from "../../src/autopilot/autopilot.ts";
 import type { LatLon } from "../../src/geo/geodesy.ts";
-import { modeText } from "../../src/app/autopilotPanel.ts";
+import { modeText } from "../../src/cockpit/annunciator.ts";
 import { COM_BAND, NAV_BAND, turnKilohertz, turnMegahertz } from "../../src/nav/tuning.ts";
 import { Radios, type NavReading } from "../../src/nav/radios.ts";
 import { startRadios } from "../../src/nav/start.ts";

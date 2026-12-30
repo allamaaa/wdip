@@ -6,8 +6,10 @@ import type { Controls } from "./flightModel.ts";
 export const HELD_ACTIONS = [
   "noseDown", "noseUp", "rollLeft", "rollRight", "rudderLeft", "rudderRight", "throttleUp", "throttleDown",
   "trimNoseDown", "trimNoseUp", "brakes", "controlWheelSteering",
+  // These move the pilot's head, not the aircraft.
+  "lookLeft", "lookRight", "lookUp", "lookDown",
 ] as const;
-export const PRESSED_ACTIONS = ["flapsUp", "flapsDown", "autopilotDisconnect", "pause", "map"] as const;
+export const PRESSED_ACTIONS = ["flapsUp", "flapsDown", "autopilotDisconnect", "pause", "map", "view"] as const;
 export type HeldAction = (typeof HELD_ACTIONS)[number];
 export type PressedAction = (typeof PRESSED_ACTIONS)[number];
 export type Action = HeldAction | PressedAction;
