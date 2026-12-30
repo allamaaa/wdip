@@ -13,23 +13,27 @@ export class EntryField {
     e.inputMode = "decimal";
     e.autocomplete = "off";
     e.maxLength = maxLength;
+    // Only typed text counts: the shown value can change while the field has the focus, and the new one can take a moment to appear.
+    let typed = false;
     const accept = (): boolean => {
+      typed = false;
       const good = enter(e.value);
       if (!good) e.setAttribute("aria-invalid", "true");
       return good;
     };
     const restore = (): void => {
+      typed = false;
       e.removeAttribute("aria-invalid");
       e.value = shown() ?? "";
     };
     e.addEventListener("focus", () => e.select());
-    e.addEventListener("input", () => e.removeAttribute("aria-invalid"));
+    e.addEventListener("input", () => { typed = true; e.removeAttribute("aria-invalid"); });
     e.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") { if (accept()) e.blur(); else e.select(); }
+      if (event.key === "Enter") { if (!typed || accept()) e.blur(); else e.select(); }
       if (event.key === "Escape") { restore(); e.blur(); }
     });
     // A phone's number pad has no Enter key, so leaving the field enters the value too. A wrong one is dropped.
-    e.addEventListener("blur", () => { if (e.value !== shown()) accept(); restore(); });
+    e.addEventListener("blur", () => { if (typed) accept(); restore(); });
   }
 
   draw(): void {

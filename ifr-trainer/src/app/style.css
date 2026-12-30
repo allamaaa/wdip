@@ -121,6 +121,41 @@ button.disconnect:hover { background: #c92d22; }
   html:not(.touch) .outside .radio { grid-column: span 2; }
 }
 
+/* The instructor's map, over the panel or in its own window. */
+#app { position: relative; }
+#map { position: absolute; inset: 0; grid-area: 2 / 1 / -1 / -1; z-index: 2; }
+.instructor { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) 262px; background: #3a3f43; }
+body > .instructor { padding: 8px; }
+.chart-view { position: relative; border-radius: 6px; overflow: hidden; background: #14171a; }
+.chart { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; touch-action: none; }
+.zoom { position: absolute; left: 10px; top: 10px; display: grid; grid-template-columns: 40px 40px; gap: 6px; }
+.zoom button { min-height: 40px; padding: 0; font-size: 20px; }
+.zoom button:nth-child(n+3) { grid-column: 1 / -1; font-size: 14px; }
+.side { display: flex; flex-direction: column; gap: 14px; padding: 0 2px 0 14px; overflow-y: auto; font-size: 14px; }
+.side p { margin: 0; }
+.controls { display: grid; gap: 14px; }
+#map .controls > button { display: none; } /* The simulator's own button is just above. */
+.messages { position: absolute; inset: auto 12px 38px; display: grid; gap: 8px; justify-items: center; pointer-events: none; }
+.messages p { max-width: 520px; margin: 0; padding: 9px 13px; border-radius: 4px; background: #23272a; border: 1px solid #6b7277; }
+.messages .refused { background: #7a1c14; border-color: #dc3a2f; }
+.setting { display: grid; gap: 6px; }
+.setting label { display: grid; grid-template-columns: minmax(0, 1fr) 74px 50px; gap: 6px; align-items: center; }
+.setting small { font-size: 13px; color: #cfd4d7; }
+.setting input:not([type=range]) { width: 100%; height: 34px; text-align: right; background: #0d0e0f; border: 1px solid #6b7277; border-radius: 4px; padding: 0 7px; font-variant-numeric: tabular-nums; }
+.setting input[aria-invalid=true] { border-color: #dc3a2f; background: #4a1512; }
+.setting input[type=range]:disabled { opacity: 0.4; }
+.position label { grid-template-columns: minmax(0, 1fr) 100px 40px; }
+.dial { position: relative; justify-self: center; width: 112px; height: 112px; border-radius: 50%; border: 2px solid #6b7277; cursor: pointer; touch-action: none;
+  background: radial-gradient(#0d0e0f 0 62%, transparent 62.5%), repeating-conic-gradient(from -1.5deg, #cfd4d7 0 3deg, #0d0e0f 3deg 30deg); }
+.dial i { position: absolute; left: 50%; top: 9%; width: 16px; height: 82%; margin-left: -8px; background: #ff9a2e; transform: rotate(var(--heading, 0deg));
+  clip-path: polygon(50% 0, 100% 24%, 62% 24%, 62% 100%, 38% 100%, 38% 24%, 0 24%); }
+.layers { display: grid; gap: 7px; }
+.layers label { display: flex; align-items: center; gap: 9px; min-height: 26px; }
+.layers input { width: 18px; height: 18px; margin: 0; accent-color: #ff9a2e; }
+.source { font-size: 13px; color: #cfd4d7; }
+.source:empty { display: none; }
+.loading { padding: 24px; }
+
 aside { display: flex; flex-direction: column; gap: 9px; overflow-y: auto; }
 .tach { width: 172px; margin: 0 auto; }
 aside label, .flaps, .fuel, .compass, .yoke { display: block; font-size: 14px; }
@@ -203,10 +238,11 @@ dialog h2 { margin: 0 0 8px; }
 #stick { flex: none; position: relative; width: 160px; height: 160px; border-radius: 50%; background: #23272a; border: 2px solid #6b7277; touch-action: none; }
 #stick i { position: absolute; inset: 29%; border-radius: 50%; background: #ff9a2e; }
 @media (orientation: portrait) {
-  .touch header { flex-wrap: wrap; gap: 4px 6px; }
+  .touch header { flex-wrap: wrap; gap: 4px; }
   .touch header button span, .touch #message:empty { display: none; }
   .touch #message { flex: 1 0 100%; order: 1; }
-  .touch #clock { flex: 1; }
+  .touch #clock { flex: 1; margin: 0; font-size: 14px; }
+  .touch header button { padding: 4px 6px; }
 }
 @media (orientation: landscape) {
   .touch #app { grid-template: auto minmax(0, 1fr) / 168px minmax(0, 1fr) 150px; }
@@ -226,4 +262,13 @@ dialog h2 { margin: 0 0 8px; }
   .touch .gauge.nav { order: 0; }
   /* Distance and marker lights stay in view above the joystick. */
   .touch .radio.dme { position: fixed; top: 40px; right: max(6px, env(safe-area-inset-right)); width: 150px; height: 112px; margin: 0; }
+}
+
+/* The map on phones: the controls below it, or beside it in landscape. */
+.touch .side { padding: 10px max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) 10px; }
+.touch .setting input:not([type=range]) { height: 40px; font-size: 16px; }
+.touch .own-window { display: none; }
+@media (orientation: portrait) {
+  .touch .instructor { grid-template: minmax(0, 1fr) minmax(0, 0.72fr) / minmax(0, 1fr); }
+  .touch .heading { grid-template-columns: minmax(0, 1fr) 118px; align-items: center; }
 }

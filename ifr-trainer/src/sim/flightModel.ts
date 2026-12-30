@@ -52,6 +52,12 @@ export type Start = {
   | { readonly kind: "ground" }
   | { readonly kind: "air"; readonly altitude: FeetMsl; readonly calibratedKt: number; readonly flapsDeg?: number }
 );
+/** Like a start in the air, with the true instead of the calibrated airspeed. */
+type TrueAirspeedStart = Omit<Extract<Start, { kind: "air" }>, "calibratedKt"> & { readonly trueKt: number };
+
+/** Steady level flight that `findSteady` has found, relative to the air. */
+export interface SteadyFlight { readonly calm: Motion; readonly controls: Controls }
+class CannotFlySteadily extends Error {}
 
 /** Physical quantities at the present step. Instruments may use only `sensors`; the rest is the truth, for tests and review. */
 export interface FlightState {
@@ -130,23 +136,49 @@ export interface Runtime {
   readonly module: JSBSimModuleFactory | URL;
 }
 
+/** Where the aircraft is and how it moves over the ground. Angles in radians, rates about the body axes in radians per second. */
+interface Motion {
+  readonly latDeg: number; readonly lonDeg: number; readonly altitudeFt: number; readonly groundFt: number;
+  readonly roll: number; readonly pitch: number; readonly heading: number;
+  readonly northFps: number; readonly eastFps: number; readonly downFps: number;
+  readonly rollRate: number; readonly pitchRate: number; readonly yawRate: number;
+}
+
+/** Motion of the air over the ground. */
+interface WindVector { readonly northFps: number; readonly eastFps: number }
+const windVector = ({ windKt, windFromTrue }: Weather): WindVector =>
+  ({ northFps: -windKt * FPS_PER_KT * Math.cos(windFromTrue * DEG), eastFps: -windKt * FPS_PER_KT * Math.sin(windFromTrue * DEG) });
+
+interface Options {
+  readonly seed?: number;
+  readonly extraPayloadLb?: number;
+  /** Left and right tank. Full without it. */
+  readonly fuelLb?: readonly [number, number];
+}
+/** Everything needed to make another aircraft like this one. */
+interface Origin { readonly runtime: Runtime; readonly aircraft: AircraftSource; readonly weather: Weather; readonly options: Options }
+
 const clamp = (v: number, low: number, high: number): number => Math.min(high, Math.max(low, v));
 
 export class FlightModel {
   readonly #sim: JSBSimSdk;
   readonly #known: ReadonlySet<string>;
   readonly #messages: string[];
+  #steadyWind: WindVector = { northFps: 0, eastFps: 0 };
 
-  private constructor(sim: JSBSimSdk, messages: string[]) {
+  #origin: Origin;
+
+  private constructor(sim: JSBSimSdk, messages: string[], origin: Origin) {
     this.#sim = sim;
+    this.#origin = origin;
     this.#messages = messages;
     this.#known = new Set(sim.getPropertyCatalog().map((line) => line.trim().replace(/ \([RW]+\)$/, "")));
   }
 
   /** Loads the aircraft and places it. A new flight always gets a new instance, so nothing is left over from the last one. */
   static async create(
-    runtime: Runtime, aircraft: AircraftSource, start: Start, weather: Weather, controls: Controls,
-    options: { readonly seed?: number; readonly extraPayloadLb?: number } = {},
+    runtime: Runtime, aircraft: AircraftSource, start: Start | TrueAirspeedStart, weather: Weather, controls: Controls,
+    options: Options = {},
   ): Promise<FlightModel> {
     const messages: string[] = [];
     const sim = await JSBSimSdk.create({
@@ -161,8 +193,13 @@ export class FlightModel {
     sim.configurePaths({ aircraftPath: "aircraft", enginePath: "engine", systemsPath: "systems" });
     if (!sim.loadModel("kestrel170")) throw new Error(`JSBSim could not load the aircraft: ${messages.slice(-5).join(" | ")}`);
     sim.setDt(STEP_SEC);
-    const model = new FlightModel(sim, messages);
-    model.#begin(start, weather, controls, options.seed ?? 1, options.extraPayloadLb ?? 0);
+    const model = new FlightModel(sim, messages, { runtime, aircraft, weather, options });
+    try {
+      model.#begin(start, weather, controls, options);
+    } catch (error) {
+      sim.destroy();
+      throw error;
+    }
     return model;
   }
 
@@ -178,10 +215,14 @@ export class FlightModel {
     this.#sim.setPropertyValue(property, value);
   }
 
-  #begin(start: Start, weather: Weather, controls: Controls, seed: number, extraPayloadLb: number): void {
+  #begin(start: Start | TrueAirspeedStart, weather: Weather, controls: Controls, { seed = 1, extraPayloadLb = 0, fuelLb }: Options): void {
     // Passengers in the rear seats, for flights at a higher weight.
     this.#set("inertia/pointmass-weight-lbs[2]", extraPayloadLb / 2);
     this.#set("inertia/pointmass-weight-lbs[3]", extraPayloadLb / 2);
+    if (fuelLb) {
+      this.#set("propulsion/tank/contents-lbs", fuelLb[0]);
+      this.#set("propulsion/tank[1]/contents-lbs", fuelLb[1]);
+    }
     // With a standard temperature profile, the altimeter setting is the sea level pressure.
     this.#set("atmosphere/P-sl-psf", weather.altimeterSettingInHg * PSF_PER_INHG);
     this.#set("ic/lat-geod-deg", start.position.latDeg);
@@ -198,14 +239,17 @@ export class FlightModel {
       this.#set("ic/h-sl-ft", start.altitude);
       this.#set("fcs/flap-pos-deg", start.flapsDeg ?? 0);
     }
-    if (start.kind === "air") this.#set("ic/vc-kts", start.calibratedKt);
+    if (start.kind === "air") {
+      if ("trueKt" in start) this.#set("ic/vt-kts", start.trueKt);
+      else this.#set("ic/vc-kts", start.calibratedKt);
+    }
     this.#applyInitialConditions();
     this.#set("propulsion/set-running", -1);
     if (start.kind === "air") {
       try {
         this.#sim.doTrim(TrimMode.tFull);
       } catch {
-        throw new Error("the aircraft cannot fly steadily at this speed and altitude");
+        throw new CannotFlySteadily("the aircraft cannot fly steadily at this speed and altitude");
       }
       // The trim moved these: read them back with `trimmedControls`.
       this.#enterWind(weather);
@@ -230,24 +274,109 @@ export class FlightModel {
    * FGFDMExec::Initialize passes it on as the vector that is subtracted (FGAuxiliary.cpp, vAeroUVW). The flight uses the second.
    */
   #enterWind(weather: Weather): void {
-    const fps = weather.windKt * FPS_PER_KT, from = weather.windFromTrue * DEG;
-    const attitude = (["phi", "theta", "psi"] as const).map((angle) => this.get(`attitude/${angle}-rad`));
-    const north = this.get("velocities/v-north-fps") - fps * Math.cos(from);
-    const east = this.get("velocities/v-east-fps") - fps * Math.sin(from);
-    const down = this.get("velocities/v-down-fps");
+    this.#steadyWind = windVector(weather);
+    const calm = this.#motion();
+    this.#put({ ...calm, northFps: calm.northFps + this.#steadyWind.northFps, eastFps: calm.eastFps + this.#steadyWind.eastFps });
+  }
+
+  #motion(): Motion {
+    const get = (p: string): number => this.get(p);
+    return {
+      latDeg: get("position/lat-geod-deg"), lonDeg: get("position/long-gc-deg"), altitudeFt: get("position/h-sl-ft"), groundFt: get("position/terrain-elevation-asl-ft"),
+      roll: get("attitude/phi-rad"), pitch: get("attitude/theta-rad"), heading: get("attitude/psi-rad"),
+      northFps: get("velocities/v-north-fps"), eastFps: get("velocities/v-east-fps"), downFps: get("velocities/v-down-fps"),
+      rollRate: get("velocities/p-rad_sec"), pitchRate: get("velocities/q-rad_sec"), yawRate: get("velocities/r-rad_sec"),
+    };
+  }
+
+  /** Puts the aircraft somewhere else, or into another motion, in the steady wind. Engine, fuel, controls and time go on. */
+  #put(m: Motion): void {
+    this.#set("ic/lat-geod-deg", m.latDeg);
+    this.#set("ic/long-gc-deg", m.lonDeg);
+    this.#set("ic/terrain-elevation-ft", m.groundFt);
+    this.#set("ic/h-sl-ft", m.altitudeFt);
     const velocity = (): void => {
-      this.#set("ic/vn-fps", north);
-      this.#set("ic/ve-fps", east);
-      this.#set("ic/vd-fps", down);
+      this.#set("ic/vn-fps", m.northFps);
+      this.#set("ic/ve-fps", m.eastFps);
+      this.#set("ic/vd-fps", m.downFps);
     };
     velocity();
-    this.#set("ic/phi-rad", attitude[0]!);
-    this.#set("ic/theta-rad", attitude[1]!);
-    this.#set("ic/psi-true-rad", attitude[2]!);
+    this.#set("ic/phi-rad", m.roll);
+    this.#set("ic/theta-rad", m.pitch);
+    this.#set("ic/psi-true-rad", m.heading);
     velocity(); // Again: setting the attitude can turn the velocity with it.
-    this.#set("ic/vw-mag-fps", fps);
-    this.#set("ic/vw-dir-deg", (weather.windFromTrue + 180) % 360); // The direction it blows to, see above.
+    this.#set("ic/p-rad_sec", m.rollRate);
+    this.#set("ic/q-rad_sec", m.pitchRate);
+    this.#set("ic/r-rad_sec", m.yawRate);
+    const { northFps, eastFps } = this.#steadyWind;
+    this.#set("ic/vw-mag-fps", Math.hypot(northFps, eastFps));
+    this.#set("ic/vw-dir-deg", degTrue(Math.atan2(eastFps, northFps) / DEG)); // The direction it blows to, see `#enterWind`.
     this.#applyInitialConditions();
+  }
+
+  /** Elsewhere, in the same motion. An aircraft on its wheels stands on the ground there. */
+  moveTo({ latDeg, lonDeg }: LatLon, ground: FeetMsl): void {
+    const m = this.#motion(), onWheels = this.read().truth.wheelsOnGround;
+    this.#put({ ...m, latDeg, lonDeg, groundFt: ground, altitudeFt: onWheels ? ground + this.get("position/h-agl-ft") : m.altitudeFt });
+  }
+
+  /** Turns the aircraft together with its motion through the air. The wind stays, so the ground speed changes. */
+  turnTo(headingTrue: DegTrue): void {
+    const m = this.#motion(), wind = this.#steadyWind, turn = headingTrue * DEG - m.heading;
+    const north = m.northFps - wind.northFps, east = m.eastFps - wind.eastFps, c = Math.cos(turn), s = Math.sin(turn);
+    this.#put({ ...m, heading: headingTrue * DEG, northFps: wind.northFps + north * c - east * s, eastFps: wind.eastFps + north * s + east * c });
+  }
+
+  /** To another altitude with the same dynamic pressure, so that the lift stays the same: thinner air needs a higher true airspeed. */
+  climbTo(altitude: FeetMsl): void {
+    const m = this.#motion(), wind = this.#steadyWind, density = this.get("atmosphere/rho-slugs_ft3");
+    this.#put({ ...m, altitudeFt: altitude });
+    const faster = Math.sqrt(density / this.get("atmosphere/rho-slugs_ft3"));
+    this.#put({
+      ...m, altitudeFt: altitude, downFps: m.downFps * faster,
+      northFps: wind.northFps + (m.northFps - wind.northFps) * faster, eastFps: wind.eastFps + (m.eastFps - wind.eastFps) * faster,
+    });
+  }
+
+  /**
+   * Finds steady level flight on the present heading: attitude, throttle and trim. A second aircraft like this one tries it, so this
+   * flight is not touched. Null if the aircraft cannot fly like that.
+   */
+  async findSteady(altitude: FeetMsl, speed: { readonly calibratedKt: number } | { readonly groundSpeedKt: number }, controls: Controls): Promise<SteadyFlight | null> {
+    const { runtime, aircraft, weather, options } = this.#origin, here = this.#motion(), wind = this.#steadyWind;
+    let airspeed: { calibratedKt: number } | { trueKt: number };
+    if ("calibratedKt" in speed) airspeed = speed;
+    else {
+      // The nose points where the aircraft moves through the air. Its motion there and the wind together give the ground speed.
+      const ahead = wind.northFps * Math.cos(here.heading) + wind.eastFps * Math.sin(here.heading);
+      const root = ahead ** 2 - (wind.northFps ** 2 + wind.eastFps ** 2) + (speed.groundSpeedKt * FPS_PER_KT) ** 2;
+      const trueKt = (Math.sqrt(root) - ahead) / FPS_PER_KT;
+      if (!(trueKt > 0)) return null; // Also when there is no root: the wind across is stronger than that.
+      airspeed = { trueKt };
+    }
+    const common = {
+      kind: "air", position: { latDeg: here.latDeg, lonDeg: here.lonDeg }, headingTrue: degTrue(here.heading / DEG), groundElevation: feetMsl(here.groundFt), altitude,
+      flapsDeg: controls.flapsDeg,
+    } as const;
+    const neutral = { ...controls, yokePitch: 0, yokeRoll: 0, rudder: 0, brakes: 0 };
+    let trial: FlightModel;
+    try {
+      trial = await FlightModel.create(runtime, aircraft, { ...common, ...airspeed }, { ...weather, windKt: 0, turbulence: "none" }, neutral, {
+        ...options, fuelLb: [this.get("propulsion/tank/contents-lbs"), this.get("propulsion/tank[1]/contents-lbs")],
+      });
+    } catch (error) {
+      if (error instanceof CannotFlySteadily) return null;
+      throw error;
+    }
+    const found = { calm: trial.#motion(), controls: trial.trimmedControls(neutral) };
+    trial.destroy();
+    return found;
+  }
+
+  /** Continues here in the steady flight that was found, in the present wind. The controls must be set to match. */
+  enterSteady({ calm }: SteadyFlight): void {
+    const { latDeg, lonDeg, groundFt } = this.#motion(), wind = this.#steadyWind;
+    this.#put({ ...calm, latDeg, lonDeg, groundFt, northFps: calm.northFps + wind.northFps, eastFps: calm.eastFps + wind.eastFps });
   }
 
   /** Lets the aircraft sink onto its landing gear, with the engine idling and the brakes on. */
@@ -258,9 +387,9 @@ export class FlightModel {
   }
 
   #wind(weather: Weather): void {
-    const fps = weather.windKt * FPS_PER_KT;
-    this.#set("atmosphere/wind-north-fps", -fps * Math.cos(weather.windFromTrue * DEG));
-    this.#set("atmosphere/wind-east-fps", -fps * Math.sin(weather.windFromTrue * DEG));
+    this.#steadyWind = windVector(weather);
+    this.#set("atmosphere/wind-north-fps", this.#steadyWind.northFps);
+    this.#set("atmosphere/wind-east-fps", this.#steadyWind.eastFps);
     this.#set("atmosphere/wind-down-fps", 0);
   }
 
@@ -281,6 +410,7 @@ export class FlightModel {
   }
 
   setWeather(weather: Weather): void {
+    this.#origin = { ...this.#origin, weather };
     this.#wind(weather);
     this.#turbulence(weather.turbulence);
     this.#set("atmosphere/P-sl-psf", weather.altimeterSettingInHg * PSF_PER_INHG);

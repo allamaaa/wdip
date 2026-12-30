@@ -9,7 +9,7 @@ import { aircraft, CALM, inAir, runtime } from "../../tools/flight/flight.ts";
 import { stations } from "../navData.ts";
 
 const begin = (start: Start = inAir(3000, 100)): Promise<Session> => Session.begin(runtime, aircraft, start, { ...CALM, turbulence: "light" },
-  { variationAt: () => variationEast(2.8), stations, groundAt: () => feetMsl(0) }, startRadios(stations, start.position, "IGFK"), 5);
+  { variationAt: () => variationEast(2.8), stations, groundAt: () => feetMsl(0), covers: () => true }, startRadios(stations, start.position, "IGFK"), 5);
 const keys = (...actions: Action[]): ReadonlySet<Action> => new Set(actions);
 
 test("the flight does not depend on the frame rate", async () => {

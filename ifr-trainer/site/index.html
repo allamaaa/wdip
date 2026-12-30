@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>IFR Trainer progress</title>
-<meta name="claude:search" content="Progress page for IFR Trainer, a browser instrument flight simulator. It shows the eight milestones as fixes on an approach profile, the tasks being worked on now, checked figures, open decisions and an update log. Chart blue and magenta, like an aeronautical chart. Also called a build status page or project tracker.">
+<meta name="claude:search" content="Progress page for IFR Trainer, a browser instrument flight simulator. It shows the eight milestones as fixes on an approach profile, the tasks being worked on now, checked figures, open decisions and an update log. It opens the simulator and its instructor map. Chart blue and magenta, like an aeronautical chart. Also called a build status page or project tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap">
 <style>
@@ -44,7 +44,6 @@ footer{font-size:14px;color:var(--soft)}
 #sim div{display:flex;justify-content:space-between;align-items:center;padding:4px 12px;color:#dfe6ec;font-size:14px}
 #sim button{margin:0;min-height:44px;font-size:14px;padding:6px 14px}
 #sim iframe{width:100%;height:100%;border:0}
-@media (pointer:coarse){.mouse{display:none}}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}#figs{grid-template-columns:minmax(0,1fr)}#miles{grid-template-columns:repeat(2,minmax(0,1fr))}#profile{height:210px}}
 </style>
 </head>
@@ -53,7 +52,8 @@ footer{font-size:14px;color:var(--soft)}
   <h1 id="headline">IFR Trainer progress</h1>
   <p id="summary">Loading the latest status.</p>
   <p class="meta" id="updated"></p>
-  <button id="fly" type="button" hidden>Fly the current build</button>
+  <div id="open" hidden><button id="fly" type="button">Fly the current build</button> <button id="map" type="button">Instructor map</button>
+  <p class="meta">The map is also inside the simulator (key M). To see both at once, open this page in a second window and select Instructor map there.</p></div>
   <svg id="profile" role="img" aria-label="Milestones drawn as fixes on an approach profile"></svg>
 </div></header>
 <main>
@@ -66,7 +66,7 @@ footer{font-size:14px;color:var(--soft)}
 <section class="band" style="padding-top:0"><div class="in"><h2>All milestones</h2><ol id="miles"></ol></div></section>
 </main>
 <footer class="band" style="padding-top:0"><div class="in"><p>For simulator practice only. Never use it for real-world navigation. Built on FAA public data and JSBSim (LGPL 2.1).</p></div></footer>
-<div id="sim" hidden><div><span>IFR Trainer<span class="mouse">: click the panel, then use the keyboard</span></span><button id="back" type="button">Back to progress</button></div></div>
+<div id="sim" hidden><div><span id="sim-name"></span><button id="back" type="button">Back to progress</button></div></div>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -103,10 +103,12 @@ const show=d=>{
   $('owner').replaceChildren(...d.owner.map(o=>{const s=el('div');s.append(el('h3',o.title),el('p',o.detail));s.style.marginBottom='18px';return s}));
   $('figs').replaceChildren(...d.figures.map(f=>{const s=el('div');s.append(el('strong',f.value),el('span',f.label),el('small',f.note));return s}));
   $('miles').replaceChildren(...d.milestones.map((m,i)=>{const li=el('li',null,i+1<d.current?'done':i+1===d.current?'now':'');li.append(el('strong',`${i+1}. ${m.name}`),el('small',m.detail));return li}));
-  $('fly').hidden=!d.build;draw();
+  $('open').hidden=!d.build;draw();
 };
-const close=()=>{$('sim').hidden=true;$('sim').querySelector('iframe')?.remove();$('fly').focus()};
-$('fly').addEventListener('click',()=>{const f=document.createElement('iframe');f.src=data.build;f.title='IFR Trainer simulator';$('sim').append(f);$('sim').hidden=false;f.addEventListener('load',()=>f.focus())});
+let opener=null;
+const close=()=>{$('sim').hidden=true;$('sim').querySelector('iframe')?.remove();opener?.focus()};
+const open=(button,file,title)=>button.addEventListener('click',()=>{opener=button;const f=document.createElement('iframe');f.src=data.build+file;f.title=title;$('sim-name').textContent=title;$('sim').append(f);$('sim').hidden=false;f.addEventListener('load',()=>f.focus())});
+open($('fly'),'index.html','IFR Trainer simulator');open($('map'),'instructor.html','IFR Trainer instructor map');
 $('back').addEventListener('click',close);
 const ro=new ResizeObserver(draw);ro.observe($('profile'));
 fetch('progress.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(show).catch(e=>{$('summary').textContent='The status file could not be loaded ('+e.message+'). Reload the page to try again.'});

@@ -3,8 +3,8 @@
 A browser-based instrument flight simulator for KGFK (Grand Forks) and KFAR (Fargo).
 **For simulator practice only. Never use it for real-world navigation.**
 
-State: Milestone 5. The aircraft can be flown on 2D instruments, by hand or with the autopilot, with working radios and ILS approaches, over
-real terrain with aerial photographs and lit runways. See `PROGRESS.md` for what is implemented, tested and unverified, `SPEC.md` for the complete specification, and `AGENTS.md` for the engineering rules.
+State: Milestone 5b. The aircraft can be flown on 2D instruments, by hand or with the autopilot, with working radios and ILS approaches, over
+real terrain with aerial photographs and lit runways, and an instructor can move it on a map. See `PROGRESS.md` for what is implemented, tested and unverified, `SPEC.md` for the complete specification, and `AGENTS.md` for the engineering rules.
 
 ## Install
 
@@ -35,6 +35,7 @@ Or the production build: `npm run build`, then `npm run preview`. It needs a web
 | Z | Autopilot disconnect |
 | X | Control wheel steering: hold it, fly by hand, release it |
 | P | Pause |
+| M | Instructor map |
 
 Every key can be changed under "Keys". Levers move with the mouse. Knobs turn with the mouse wheel, by dragging, or by clicking their
 left or right side.
@@ -48,6 +49,11 @@ selected receiver, BC the back course (leave the front course set). ALT holds th
 altitude, press VS, press UP. The display shows active modes above and armed modes below. It has no control of the power: keep the airspeed yourself.
 
 **View outside.** It looks straight ahead, and "Window" hides or shows it. It needs WebGL 2, which every current browser has.
+
+**Instructor map.** "Map" or M opens it over the panel while the flight goes on, and "Open in its own window" beside it. Drag the orange aircraft to move it. Heading, altitude, ground
+speed and position can also be typed, or set with the dial and the sliders. A new ground speed also sets throttle and trim for level flight. What the aircraft cannot do is refused with the reason.
+The magenta line is the flown track. Wheel, two fingers or the buttons zoom. The window of the simulator must stay in sight: browsers stop pages that cannot be seen. The map can also be opened as
+`instructor.html`, in the same browser.
 
 **Phones and tablets.** The joystick moves the yoke: pull it down to raise the nose. Tap a rudder button for a small push, or hold it for more.
 Throttle, trim and brakes are beside it. Scroll the panel for the radios, flaps and mixture.
@@ -154,6 +160,7 @@ src/instruments/      six-pack and compass
 src/nav/              radio signals, receivers, tuning, Morse, approach start
 src/autopilot/        autopilot and flight director
 src/scenery/          ground, tiles, runway markings and lights, as data without graphics
+src/instructor/       instructor map without its page: projection, contents, track, messages between the windows
 src/view/             the view outside, drawn with Three.js
 src/app/              the page: gauges, radio and autopilot panels, keys, knobs, touch controls, sound
 site/                 progress website

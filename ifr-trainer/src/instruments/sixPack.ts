@@ -98,6 +98,13 @@ export class SixPack {
     this.#verticalSpeed = follow(this.#verticalSpeed, climbFpm, dtSec, VERTICAL_SPEED_LAG_SEC);
   }
 
+  /** An instructor has moved the aircraft. That is no climb and no flight along the meridians, so neither the needle nor the gyro notices it. */
+  jump(sensors: Sensors, position: LatLon): void {
+    this.#sensors = sensors;
+    this.#previousAltitudeFt = altitudeFromPressureFt(sensors.staticPressurePsf, 29.92);
+    this.#previousLonDeg = position.lonDeg;
+  }
+
   setAltimeter(inHg: number): void {
     const [low, high] = ALTIMETER_SETTING_RANGE_INHG;
     this.#altimeterSettingInHg = Math.round(Math.min(high, Math.max(low, inHg)) * 100) / 100;

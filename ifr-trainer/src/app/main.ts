@@ -27,6 +27,13 @@ import { makeKnob } from "./knob.ts";
 import { RadioPanel } from "./radioPanel.ts";
 import { makeHoldButton, makeStick, watchForTouch } from "./touch.ts";
 import type { WorldView } from "../view/worldView.ts";
+import { InstructorClient } from "../instructor/client.ts";
+import { buildChart } from "../instructor/chart.ts";
+import { InstructorHost } from "../instructor/host.ts";
+import { CHANNEL, requestSchema } from "../instructor/messages.ts";
+import { create } from "./elements.ts";
+import { InstructorMap } from "./instructorMap.ts";
+import { mapFooter } from "./mapFooter.ts";
 
 const AIR_START_ALTITUDE = feetMsl(3000);
 const AIR_START_KT = 100;
@@ -133,6 +140,42 @@ button("outside").addEventListener("click", () => {
   button("outside").setAttribute("aria-pressed", String(open));
 });
 
+// --- Instructor's map ------------------------------------------------------------------------------------------------
+
+const host = new InstructorHost(crypto.randomUUID(), {
+  session: () => session, setPaused, variationAt: (at) => loaded!.world.variationAt(at), hidden: () => document.visibilityState === "hidden",
+});
+const channel = new BroadcastChannel(CHANNEL);
+host.connect((report) => channel.postMessage(report));
+channel.addEventListener("message", ({ data }) => {
+  const request = requestSchema.safeParse(data);
+  if (request.success) host.receive(request.data, performance.now());
+});
+const mapClient = new InstructorClient((request) => host.receive(request, performance.now()));
+host.connect((report) => mapClient.receive(report, performance.now()));
+
+/** The map in this page. The flight goes on below it. */
+let map: InstructorMap | null = null;
+function showMap(open: boolean): void {
+  if (!loaded) return;
+  const place = element("map", HTMLDivElement);
+  if (open && !map) {
+    const own = create("button", "own-window", "Open in its own window"), hint = create("p", "source");
+    own.addEventListener("click", () => {
+      if (window.open("./instructor.html", "ifr-trainer-instructor", "popup,width=1200,height=800")) showMap(false);
+      else hint.textContent = "The browser has blocked the window. Allow it for this page, or open instructor.html yourself.";
+    });
+    // Pages inside another page may usually not open windows.
+    if (window !== window.top) { own.hidden = true; hint.textContent = "For a second window, open the progress page once more and choose \u201CInstructor map\u201D there."; }
+    map = new InstructorMap(buildChart(loaded.nav, loaded.world.stations), loaded.scenery.file, fetchFrom(SCENERY), mapClient, [own, hint, ...mapFooter(loaded.nav, loaded.scenery.file)]);
+    place.append(map.element);
+  }
+  place.hidden = !open;
+  button("map-button").setAttribute("aria-pressed", String(open));
+}
+const mapShown = (): boolean => !element("map", HTMLDivElement).hidden;
+button("map-button").addEventListener("click", () => showMap(!mapShown()));
+
 // --- Flight ----------------------------------------------------------------------------------------------------------
 
 /** @param radios settings to keep, or null for those that belong to the start. */
@@ -162,6 +205,7 @@ function setPaused(paused: boolean): void {
 
 function pressed(action: Action): void {
   if (!session) return;
+  if (action === "map") showMap(!mapShown());
   if (action === "pause") setPaused(session.status === "running");
   if (session.status !== "running") return;
   if (action === "flapsUp") session.controls.moveFlaps(-1);
@@ -288,7 +332,7 @@ function frame(now: number): void {
     try {
       session.advance(previous === null ? 0 : (now - previous) / 1000, keyboard.held);
       draw(now, session);
-      if (view && element("app", HTMLDivElement).classList.contains("outside")) {
+      if (view && !mapShown() && element("app", HTMLDivElement).classList.contains("outside")) {
         const { position, altitude, headingTrue, pitchDeg, rollDeg, timeSec } = session.drawn();
         view.draw({ position, heightM: altitude * METERS_PER_FOOT, headingTrueDeg: headingTrue, pitchDeg, rollDeg }, timeSec);
       }
@@ -300,6 +344,8 @@ function frame(now: number): void {
     }
   }
   previous = now;
+  host.update(now);
+  if (map && mapShown()) map.draw(now);
   requestAnimationFrame(frame);
 }
 

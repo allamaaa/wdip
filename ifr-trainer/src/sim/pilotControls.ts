@@ -7,7 +7,7 @@ export const HELD_ACTIONS = [
   "noseDown", "noseUp", "rollLeft", "rollRight", "rudderLeft", "rudderRight", "throttleUp", "throttleDown",
   "trimNoseDown", "trimNoseUp", "brakes", "controlWheelSteering",
 ] as const;
-export const PRESSED_ACTIONS = ["flapsUp", "flapsDown", "autopilotDisconnect", "pause"] as const;
+export const PRESSED_ACTIONS = ["flapsUp", "flapsDown", "autopilotDisconnect", "pause", "map"] as const;
 export type HeldAction = (typeof HELD_ACTIONS)[number];
 export type PressedAction = (typeof PRESSED_ACTIONS)[number];
 export type Action = HeldAction | PressedAction;
@@ -83,6 +83,11 @@ export class PilotControls {
     const index = FLAP_DETENTS_DEG.findIndex((d) => d === this.#controls.flapsDeg);
     const next = FLAP_DETENTS_DEG[index + direction];
     if (next !== undefined) this.set({ flapsDeg: next });
+  }
+
+  /** Moves everything at once, when an instructor puts the aircraft into another flight. */
+  replace(controls: Controls): void {
+    this.#controls = controls;
   }
 
   /** For levers moved with the mouse. */

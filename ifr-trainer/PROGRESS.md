@@ -6,8 +6,81 @@
 | 2. Flight model, 2D six-pack, keyboard | Complete and approved |
 | 3. Radios, course indicators, glideslope, DME, markers. Added by the owner: touch controls | Complete and approved |
 | 4. Autopilot and flight director | Complete and approved |
-| 5. Terrain, imagery and runways | Complete, waiting for the owner's approval |
+| 5. Terrain, imagery and runways | Complete. The owner went on to 5b on 2026-12-30 |
+| 5b. Instructor map, added by the owner | Complete, waiting for approval |
 | 6-8 | Not started |
+
+# Milestone 5b: instructor map
+
+The owner asked on 2026-12-30 for a part of Milestone 7 first: a map window in which the aircraft can be dragged, with settings for heading, ground speed and
+altitude, the flown track as a trail, and all navaids and airports of the simulator. Failures and weather stay in Milestone 7.
+
+## Plan
+
+| Part | Task |
+| --- | --- |
+| `src/sim/flightModel.ts`, `session.ts` | Change one quantity of the running flight. Fuel, time, wind, radios and settings stay |
+| `src/instructor/` | Without a page, so that tests can check it: map projection, what is on the map, flown track, messages between the windows |
+| `src/app/instructorMap.ts` | Draws the map, and turns dragging and entries into requests |
+| `instructor.html` | The same map in its own browser window. It talks to the simulator with messages only, so that a second device can use the same messages later |
+
+What a change does, chosen because the specification does not say:
+
+| Change | What stays | Why |
+| --- | --- | --- |
+| Position | Everything else: altitude, heading, attitude, speeds | A dragged aircraft goes on as it was |
+| Heading | Airspeed, attitude, sideslip. The ground speed changes with the wind | The wings feel only the air |
+| Altitude | Calibrated airspeed and attitude | Same lift, so no jolt |
+| Ground speed | Heading and altitude. The aircraft is trimmed for steady level flight at this speed, which sets throttle and trim | At the old throttle and trim the speed would be lost again at once |
+
+## Acceptance criteria and tolerances
+
+| Criterion | Tolerance | Why this much | Result |
+| --- | --- | --- | --- |
+| A change to the present value changes nothing: position, attitude, speeds, fuel, time | 1e-6 of each value | Rounding only | Met: forces of the engine and the load factor are compared at 0.02, because the throttle is moving |
+| Position, heading and altitude after a change | 0.1 ft, 0.0000001 deg, 0.001 deg | Exact, apart from rounding | Met |
+| Ground speed after a change, in calm air and in 30 kt of wind | 0.5 kt | Smaller than a pilot can read | At most 0.01 kt |
+| Load factor in the 2 s after a change of position, heading or altitude in level flight | 0.9 to 1.1 g | No jolt | 0.999 to 1.008 g |
+| 20 s after a change of ground speed, throttle and trim untouched, wings held level | 50 ft, 3 kt | Really trimmed. With the yoke released, the torque of the engine rolls the aircraft at low speed, as in reality | At most 5.3 ft and 0.8 kt, at 70, 90 and 110 kt, in calm air and in 30 kt of wind |
+| From the ground into the air: altitude after 20 s | 100 ft | The engine first has to spin up from idle | 54 ft |
+| Impossible requests: into the ground, outside the terrain, too slow, too fast, after a crash | refused with the reason, and nothing changes | No silent correction | Met |
+| The vertical speed indicator does not take a change of altitude for a climb | 50 ft/min | The aircraft did not climb | 7 ft/min |
+| Autopilot after a move away from a coupled ILS | captures the localizer and the glideslope again, limits of Milestone 4 | The usual reason to move an aircraft | Localizer within 0.005, glideslope within 0.011 of full scale. Limits 1/30 and 1/20 |
+| Map projection: there and back; angles | 1 mm; 0.01 deg | Runways and courses must point the right way | 0.000002 mm; 0.0005 deg, compared with GeographicLib |
+| Every station that the receivers can hear, and both airports with all runways, is on the map once, at its place | exact | The owner's request | Met: 10 VOR and DME stations, 3 localizers, 2 markers, 7 runways |
+| The trail has no line where the aircraft was moved | exact | It did not fly there | Met, also in 3 random flights with 40 changes each |
+| Both windows show the same aircraft | same message | | Met |
+
+## Verified
+
+- **Automated:** 550 tests, type check and production build. New: `tests/sim/reposition.test.ts` (changes in the flight model),
+  `tests/unit/instructor.test.ts` (projection, contents, track, messages) and `tests/sim/instructor.test.ts` (random changes in turbulence, through the same
+  messages as between the windows). That last test was also run once with 81 other seeds, 3,240 changes: each was carried out exactly or refused.
+- **Test flights:** `npm run flight:report` gives the same tables as before, so the changes to the flight model did not affect normal flying.
+- **In Chromium, with the production build:** dragging with mouse and finger, zooming with wheel, buttons and two fingers, fields, dial, sliders, refusals,
+  track on, off and cleared, pause, two windows, a second map, a closed and a restarted simulator, and 7 window sizes from 360 x 640 to 1920 x 1080.
+- **Not verified:** a real phone, Firefox, Safari, two monitors.
+
+## Findings
+
+- **Leaving a field moved the aircraft.** The entry fields of the radio panel entered their text when they lost the focus and the shown value was another one. That
+  is right for a frequency, but altitude and position change all the time. Now only typed text is entered, on every panel.
+- **The flight model cannot search for steady flight inside the running flight:** RPM and turbulence would be disturbed, also when the request is then refused. The
+  search runs in a second, temporary flight model (about 26 ms), and only its result is used.
+- **A dive in the first random test was no fault.** The random pilot held the stick back, stalled and hit the ground. The test now uses short inputs.
+
+## Assumptions and limits
+
+- **Limits of a change:** 100 ft above the ground, 10,000 ft, and inside the area with terrain data (dashed line). On the ground only the position and the heading can be
+  changed; a new altitude lifts the aircraft into flight at 100 kt.
+- **Ground speed:** refused if the aircraft cannot fly level at that speed with its present flaps, mixture and wind. High up with full rich mixture, the engine lacks the power for
+  fast flight.
+- **Autopilot:** it stays on. In HDG, NAV, APR and BC it turns back to its bug or course after a change of heading, and the map says so. A coupled glideslope goes back to armed.
+- **Headings are magnetic,** with the present variation at the aircraft, so that they agree with its compass. North on the map is true north, and each compass rose
+  is turned by the declination of its station.
+- **The flight stands still while the simulator's window cannot be seen,** because browsers stop drawing it. The map says so.
+- **Not on the map:** the 4 NDBs of the FAA data, because the simulator has no receiver for them, and the fixes of the approaches, because they were not asked for.
+- **Added without being asked:** photographs below the map, pause in the map window, and the key M, which the specification gives to the map.
 
 # Milestone 5: terrain, imagery and runways
 

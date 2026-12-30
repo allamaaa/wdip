@@ -282,10 +282,16 @@ export class Autopilot {
     this.#vertical = "PIT";
   }
   #setLateral(mode: LateralMode): void {
-    if (this.#following === null) { this.#crabDeg = 0; this.#courseSec = 0; this.#overStationSec = 0; this.#establishedDeg = null; }
+    if (this.#following === null) this.#beginCourse();
     this.#lateral = mode;
     this.#lateralArmed = null;
     this.#seenBelow = false;
+  }
+  #beginCourse(): void {
+    this.#crabDeg = 0;
+    this.#courseSec = 0;
+    this.#overStationSec = 0;
+    this.#establishedDeg = null;
   }
   /** Roll hold keeps the present bank, or levels the wings if it is small. */
   #levelWings(): void {
@@ -362,6 +368,36 @@ export class Autopilot {
     if (this.#vertical === "ALT" || this.#vertical === "ALTS") this.#holdAltitude(altitudeFt);
     if (this.#vertical === "VS") this.#holdVerticalSpeed();
     this.#steadyPitch = pitchDeg;
+  }
+
+  /**
+   * An instructor has changed one thing about the flight, which is no movement that the filters should see. All modes continue: heading and course
+   * modes fly back if they must. Only a reference that the change itself has overtaken is taken anew, as after control wheel steering.
+   */
+  jump(inputs: AutopilotInputs, yoke: Pick<Controls, "yokePitch" | "yokeRoll">, changed: "position" | "heading" | "altitude" | "speed"): void {
+    const { instruments: s, nav } = inputs;
+    this.#inputs = inputs;
+    this.#needle.jump(nav.lateral);
+    this.#climb.jump(s.altitudeFt);
+    this.#pitchRate.jump(s.pitchDeg);
+    this.#rollRate.jump(s.rollDeg);
+    if (!this.#on) return;
+    if (changed === "position" || changed === "altitude") {
+      // The glideslope is somewhere else now. Capture it again from below, and hold the altitude until then.
+      this.#seenBelow = false;
+      if (this.#vertical === "GS" || (changed === "altitude" && (this.#vertical === "ALT" || this.#vertical === "ALTS"))) this.#holdAltitude(s.altitudeFt);
+    }
+    if (changed === "position" && this.#following) this.#beginCourse();
+    if (changed === "speed") {
+      // The new flight is level, with the pitch that belongs to its speed, and the yoke is centered.
+      this.#elevator = yoke.yokePitch;
+      this.#aileron = yoke.yokeRoll;
+      if (this.#lateral === "ROL") this.#levelWings();
+      if (this.#vertical === "PIT") this.#holdPitch();
+      this.#steadyPitch = s.pitchDeg;
+      this.#wantedFpm = 0;
+      this.#command = { pitch: s.pitchDeg, roll: s.rollDeg };
+    }
   }
 
   /** Changes from armed to active. */

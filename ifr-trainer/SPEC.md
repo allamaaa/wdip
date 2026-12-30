@@ -149,3 +149,4 @@ The text above is the original specification. These decisions came later.
 | 2026-12-29 | The engine calibrated in Milestone 2 is accepted. |
 | 2026-12-29 | The five charts transcribed by hand are confirmed for cycle 2613. |
 | 2026-12-29 | The simulator will not be sold. |
+| 2026-12-30 | The instructor's map comes first, before Milestone 6: a window where the aircraft can be dragged, and its heading, ground speed and altitude changed, with the flown track as a trail, and all navaids and airports of the simulator. |

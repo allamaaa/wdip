@@ -18,7 +18,24 @@ export interface World {
   readonly variationAt: (at: LatLon) => VariationEastDeg;
   readonly stations: Stations;
   readonly groundAt: (at: LatLon) => FeetMsl;
+  /** Whether the height of the ground is known there. */
+  readonly covers: (at: LatLon) => boolean;
 }
+
+/** A change that an instructor makes to the flight. Everything not named goes on as it was. */
+export type Reposition =
+  | { readonly position: LatLon }
+  | { readonly headingTrue: DegTrue }
+  | { readonly altitude: FeetMsl }
+  | { readonly groundSpeedKt: number };
+/** The aircraft cannot be put there. The message is for the instructor. */
+export class RepositionRefused extends Error {}
+
+/** Lowest height above the ground for an aircraft in the air, and the highest altitude. Chosen, not specified. */
+export const LEAST_HEIGHT_FT = 100;
+export const HIGHEST_FT = 10_000;
+/** Airspeed of an aircraft that is lifted from the ground into the air, as at a start in the air. */
+export const LIFTED_KT = 100;
 
 /** The world gives the height of the ground. */
 export type FlightStart = Start extends infer S ? S extends Start ? Omit<S, "groundElevation"> : never : never;
@@ -41,6 +58,7 @@ export class Session {
   #before: FlightState;
   #status: Status = "running";
   #pendingSec = 0;
+  #ended = false;
 
   private constructor(model: FlightModel, controls: Controls, world: World, radios: RadioSettings) {
     this.#model = model;
@@ -109,6 +127,57 @@ export class Session {
     if (truth.structureContact || hardLanding) this.#status = "crashed";
   }
 
+  /** Moves the aircraft, as an instructor does. Also while paused. @throws {RepositionRefused} and then nothing has changed. */
+  async reposition(change: Reposition): Promise<void> {
+    this.#refuseAfterCrash();
+    const { truth } = this.#state, onGround = truth.wheelsOnGround;
+    if ("position" in change) {
+      if (!this.#world.covers(change.position)) throw new RepositionRefused("There is no terrain data there. Stay inside the dashed line.");
+      const ground = this.#world.groundAt(change.position);
+      if (!onGround) this.#refuseLow(truth.altitude, ground);
+      this.#model.moveTo(change.position, ground);
+    } else if ("headingTrue" in change) {
+      this.#model.turnTo(change.headingTrue);
+    } else if ("altitude" in change) {
+      this.#refuseLow(change.altitude, this.#world.groundAt(truth.position));
+      if (change.altitude > HIGHEST_FT) throw new RepositionRefused(`The highest altitude here is ${HIGHEST_FT.toLocaleString("en-US")} ft.`);
+      if (onGround) await this.#flySteadily(change.altitude, { calibratedKt: LIFTED_KT });
+      else this.#model.climbTo(change.altitude);
+    } else {
+      if (onGround) throw new RepositionRefused("The aircraft is on the ground. Set an altitude first.");
+      await this.#flySteadily(truth.altitude, change);
+    }
+    this.#jumped("position" in change ? "position" : "headingTrue" in change ? "heading" : "altitude" in change && !onGround ? "altitude" : "speed");
+  }
+
+  async #flySteadily(altitude: FeetMsl, speed: { readonly calibratedKt: number } | { readonly groundSpeedKt: number }): Promise<void> {
+    const found = await this.#model.findSteady(altitude, speed, this.controls.current);
+    const kt = "calibratedKt" in speed ? `an airspeed of ${speed.calibratedKt} kt` : `a ground speed of ${Math.round(speed.groundSpeedKt)} kt`;
+    if (!found) throw new RepositionRefused(`The aircraft cannot fly level with ${kt} at ${Math.round(altitude).toLocaleString("en-US")} ft, with these flaps, this mixture and this wind.`);
+    this.#refuseAfterCrash(); // The flight went on during the search.
+    this.#model.enterSteady(found);
+    this.controls.replace(found.controls);
+    this.#model.setControls(found.controls);
+  }
+
+  #refuseAfterCrash(): void {
+    if (this.#status === "crashed" || this.#ended) throw new RepositionRefused("The flight has ended. Reset it or start a new one.");
+  }
+  #refuseLow(altitude: FeetMsl, ground: FeetMsl): void {
+    const feet = (n: number): string => n.toLocaleString("en-US");
+    if (altitude < ground + LEAST_HEIGHT_FT) throw new RepositionRefused(`The ground there is at ${feet(Math.round(ground))} ft. The aircraft needs at least ${feet(Math.ceil((ground + LEAST_HEIGHT_FT) / 10) * 10)} ft.`);
+  }
+
+  /** The instruments show the new place at once, also while paused. Needles and gyros do not take the jump for a movement. */
+  #jumped(changed: Parameters<Autopilot["jump"]>[2]): void {
+    this.#state = this.#before = this.#model.read();
+    const { sensors, truth } = this.#state;
+    this.sixPack.jump(sensors, truth.position);
+    this.#compass.update(sensors, this.sixPack.read().airspeedKt, this.#world.variationAt(truth.position), STEP_SEC);
+    this.radios.update(truth, 60);
+    this.autopilot.jump(this.#autopilotInputs(), this.controls.current, changed);
+  }
+
   /** For the outside view. Drawing whole steps only would make the ground jerk, since pictures and steps do not coincide. */
   drawn(): Drawn {
     const part = this.#status === "running" ? this.#pendingSec / STEP_SEC : 1, a = this.#before, b = this.#state;
@@ -132,6 +201,7 @@ export class Session {
   }
 
   end(): void {
+    this.#ended = true;
     this.#model.destroy();
   }
 }

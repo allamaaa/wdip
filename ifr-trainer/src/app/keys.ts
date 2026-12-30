@@ -6,14 +6,14 @@ export type KeyMap = Readonly<Record<Action, string>>;
 export const DEFAULT_KEYS: KeyMap = {
   noseDown: "KeyW", noseUp: "KeyS", rollLeft: "KeyA", rollRight: "KeyD", rudderLeft: "KeyQ", rudderRight: "KeyE",
   throttleUp: "KeyR", throttleDown: "KeyF", flapsUp: "BracketLeft", flapsDown: "BracketRight",
-  trimNoseDown: "KeyT", trimNoseUp: "KeyG", brakes: "Space", autopilotDisconnect: "KeyZ", controlWheelSteering: "KeyX", pause: "KeyP",
+  trimNoseDown: "KeyT", trimNoseUp: "KeyG", brakes: "Space", autopilotDisconnect: "KeyZ", controlWheelSteering: "KeyX", pause: "KeyP", map: "KeyM",
 };
 
 export const ACTION_NAMES: Readonly<Record<Action, string>> = {
   noseDown: "Nose down", noseUp: "Nose up", rollLeft: "Roll left", rollRight: "Roll right",
   rudderLeft: "Rudder left", rudderRight: "Rudder right", throttleUp: "Throttle up", throttleDown: "Throttle down",
   flapsUp: "Flaps up", flapsDown: "Flaps down", trimNoseDown: "Trim nose down", trimNoseUp: "Trim nose up",
-  brakes: "Brakes", autopilotDisconnect: "Autopilot disconnect", controlWheelSteering: "Control wheel steering (hold)", pause: "Pause",
+  brakes: "Brakes", autopilotDisconnect: "Autopilot disconnect", controlWheelSteering: "Control wheel steering (hold)", pause: "Pause", map: "Instructor map",
 };
 export const ACTIONS = Object.keys(DEFAULT_KEYS) as Action[];
 

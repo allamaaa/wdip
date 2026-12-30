@@ -69,7 +69,7 @@ describe("key map", () => {
     expect(ACTIONS.map((a) => `${a} ${keyLabel(DEFAULT_KEYS[a])}`)).toEqual([
       "noseDown W", "noseUp S", "rollLeft A", "rollRight D", "rudderLeft Q", "rudderRight E", "throttleUp R", "throttleDown F",
       "flapsUp [", "flapsDown ]", "trimNoseDown T", "trimNoseUp G", "brakes Space", "autopilotDisconnect Z",
-      "controlWheelSteering X" /* not in SPEC.md */, "pause P",
+      "controlWheelSteering X" /* not in SPEC.md */, "pause P", "map M",
     ]);
   });
   test("a key in use swaps, so every action keeps exactly one key", () => {

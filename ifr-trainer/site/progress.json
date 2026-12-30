@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-30T02:50Z",
-  "headline": "Milestone 5 is ready: fly ILS 35L and see the runway",
-  "summary": "There is now a view outside: real terrain, aerial photographs, and lit runways at Grand Forks and Fargo. The instruments below it are still 2D. The 3D cockpit comes next.",
+  "updated": "2026-12-30T03:38Z",
+  "headline": "The instructor map is ready: drag the airplane anywhere",
+  "summary": "Your extra milestone is built. The map shows every station and both airports, moves the airplane, sets its heading, altitude and ground speed, and draws its track. The 3D cockpit comes next.",
   "current": 5,
   "fraction": 1,
-  "build": "sim/index.html",
+  "build": "sim/",
   "milestones": [
     {
       "name": "FAA data",
@@ -41,29 +41,29 @@
   ],
   "tasks": [
     {
-      "name": "Terrain from the USGS",
+      "name": "Drag the airplane on a map",
       "state": "done",
-      "note": "It meets the FAA elevation at all 14 runway ends, and the wheels touch the same ground that you see"
+      "note": "With the mouse or a finger. Impossible places are refused, and the map says why"
     },
     {
-      "name": "Aerial photographs",
+      "name": "Set heading, altitude and ground speed",
       "state": "done",
-      "note": "444 photographs from the USGS and USDA, sharpest at the runways"
+      "note": "Type them, or use the dial and the sliders. The airplane flies on steadily at the new value"
     },
     {
-      "name": "All 7 runways with their markings",
+      "name": "Track of the airplane",
       "state": "done",
-      "note": "Drawn from the FAA data, and compared with the photographs"
+      "note": "One point for every second of flight, with a gap where it was moved"
     },
     {
-      "name": "Edge lights, approach lights, flashing lights and PAPI",
+      "name": "All stations and both airports",
       "state": "done",
-      "note": "The PAPI shows two red and two white on the path"
+      "note": "10 VOR and DME stations, 3 localizers, 2 marker beacons, 7 runways, all from the FAA data"
     },
     {
-      "name": "Window on computers and phones",
+      "name": "Map inside the simulator or in its own window",
       "state": "done",
-      "note": "The Window button hides it. Phones load smaller photographs to save memory."
+      "note": "Key M or the Map button. The two windows find each other"
     },
     {
       "name": "Milestone 6: 3D cockpit",
@@ -73,29 +73,29 @@
   ],
   "figures": [
     {
-      "value": "501",
+      "value": "550",
       "label": "automated tests passing",
-      "note": "100 of them new in Milestone 5"
+      "note": "49 of them new for the instructor map"
     },
     {
-      "value": "14",
-      "label": "runway ends where the ground meets the FAA elevation",
-      "note": "The USGS ground was 2 to 7 ft lower there, and was fitted"
+      "value": "3,240",
+      "label": "random changes in 81 test flights",
+      "note": "Each one was carried out exactly or refused with a reason"
     },
     {
-      "value": "2 ft",
-      "label": "between the calculated PAPI of 35L and its glideslope antenna",
-      "note": "The chart also treats them as one place"
+      "value": "0.01 kt",
+      "label": "largest error of the ground speed after a change",
+      "note": "Also in 30 kt of wind"
     },
     {
-      "value": "444",
-      "label": "aerial photographs",
-      "note": "1.1 m per pixel at the runways, 9 m within 12 km, 35 m elsewhere"
+      "value": "5 ft",
+      "label": "altitude change in 20 s after a new ground speed",
+      "note": "Nobody touches throttle or trim, wings held level"
     },
     {
       "value": "3 ft",
       "label": "farthest from the centerline at 200 ft on autopilot",
-      "note": "Calm air and 15 kt crosswind, 9 approaches, the same as in Milestone 4"
+      "note": "Calm air and 15 kt crosswind, 9 approaches, unchanged since Milestone 4"
     },
     {
       "value": "2613",
@@ -105,8 +105,8 @@
   ],
   "owner": [
     {
-      "title": "Look outside and approve Milestone 5",
-      "detail": "Start on the localizer, press AP, ALT and APR, and set the throttle to about 55% when it starts down. The runway comes into view ahead. Press Z at 200 ft and land."
+      "title": "Try the map, and approve it",
+      "detail": "Start a flight and press M, or the Map button. Drag the orange airplane, set a new altitude, and close the map to fly on."
     },
     {
       "title": "Is runway 17R/35L at Grand Forks asphalt or concrete?",
@@ -122,6 +122,14 @@
     }
   ],
   "log": [
+    {
+      "time": "2026-12-30T03:38Z",
+      "text": "The instructor map is complete. It is in the simulator on this page."
+    },
+    {
+      "time": "2026-12-30T03:00Z",
+      "text": "You asked for an instructor map before the 3D cockpit. Milestone 5 is closed."
+    },
     {
       "time": "2026-12-30T02:50Z",
       "text": "Milestone 5 is complete. The simulator on this page now shows terrain, photographs and lit runways."

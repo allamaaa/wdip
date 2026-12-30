@@ -5,6 +5,9 @@ import type { Grid } from "./schema.ts";
 
 export type GridShape = Pick<Grid, "south" | "west" | "stepsPerDegreeLat" | "stepsPerDegreeLon" | "rows" | "columns">;
 
+export const gridPosition = ({ south, west, stepsPerDegreeLat, stepsPerDegreeLon }: GridShape, row: number, column: number): LatLon =>
+  ({ latDeg: south + row / stepsPerDegreeLat, lonDeg: west + column / stepsPerDegreeLon });
+
 export class Ground {
   readonly shape: GridShape;
   readonly #heights: ArrayLike<number>;
@@ -26,10 +29,7 @@ export class Ground {
     return this.#heights[row * this.shape.columns + column]!;
   }
 
-  position(row: number, column: number): LatLon {
-    const { south, west, stepsPerDegreeLat, stepsPerDegreeLon } = this.shape;
-    return { latDeg: south + row / stepsPerDegreeLat, lonDeg: west + column / stepsPerDegreeLon };
-  }
+  position(row: number, column: number): LatLon { return gridPosition(this.shape, row, column); }
 
   /**
    * Meters above mean sea level. Each grid cell is two triangles that meet on the line from its south-west to its north-east corner.
@@ -57,6 +57,11 @@ export class Ground {
     // The edges of the triangles lie where one of these is a whole number.
     for (const measure of [y, x, (p: LatLon) => y(p) - x(p)]) parts = parts.flatMap((part) => slice(part, measure));
     return parts;
+  }
+
+  covers({ latDeg, lonDeg }: LatLon): boolean {
+    const { rows, columns } = this.shape, southWest = this.position(0, 0), northEast = this.position(rows - 1, columns - 1);
+    return latDeg >= southWest.latDeg && latDeg <= northEast.latDeg && lonDeg >= southWest.lonDeg && lonDeg <= northEast.lonDeg;
   }
 
   elevation(at: LatLon): FeetMsl {
