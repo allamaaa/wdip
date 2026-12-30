@@ -1,10 +1,11 @@
 /**
- * The file with the cabin: `cabin.json` lists the meshes, and `cabin.bin` holds their numbers one after the other. `tools/cockpit/build.ts` writes both.
+ * The file with the cabin, `cabin.json`: a list of the meshes, and their numbers one after the other as base64 text. `tools/cockpit/build.ts` writes it.
+ * It is text because some web servers, the one of the progress website among them, do not hand out binary files of an unknown type.
  */
 import { z } from "zod";
 
 export const MODEL_VERSION = 1;
-export const MODEL_FOLDER = "cockpit/v1/", MODEL_FILES = ["cabin.json", "cabin.bin"] as const;
+export const MODEL_FOLDER = "cockpit/v1/", MODEL_FILE = "cabin.json";
 export const GROUPS = ["cabin", "yoke", "propeller"] as const;
 export const MATERIALS = ["trim", "fabric", "carpet", "plastic", "panel", "metal", "paint", "lamp"] as const;
 /** The two axes that the texture of a surface follows. */
@@ -29,6 +30,7 @@ export const headerSchema = z.strictObject({
   })).min(1),
 });
 export type ModelHeader = z.infer<typeof headerSchema>;
+export const fileSchema = headerSchema.extend({ data: z.base64() });
 
 export interface ModelMesh {
   readonly group: GroupName;
@@ -68,7 +70,7 @@ export function encodeModel(model: Model, madeFrom: string): { readonly header: 
 
 export function decodeModel(json: unknown, data: ArrayBuffer): Model {
   const header = headerSchema.parse(json);
-  if (data.byteLength !== header.bytes) throw new Error(`cabin.bin has ${data.byteLength} bytes, but ${header.bytes} belong to it`);
+  if (data.byteLength !== header.bytes) throw new Error(`the cabin has ${data.byteLength} bytes, but ${header.bytes} belong to it`);
   return {
     panelLight: header.panelLight,
     meshes: header.meshes.map(({ group, material, vertices, triangles, from, size, offset }) => {
@@ -83,6 +85,6 @@ export function decodeModel(json: unknown, data: ArrayBuffer): Model {
 }
 
 export async function loadModel(read: (name: string) => Promise<ArrayBuffer>): Promise<Model> {
-  const [json, data] = await Promise.all(MODEL_FILES.map(read));
-  return decodeModel(JSON.parse(new TextDecoder().decode(json)), data!);
+  const { data, ...header } = fileSchema.parse(JSON.parse(new TextDecoder().decode(await read(MODEL_FILE))));
+  return decodeModel(header, Uint8Array.from(atob(data), (c) => c.charCodeAt(0)).buffer);
 }

@@ -50,10 +50,15 @@ export class WorldView {
     time: { value: 0 }, extinction: { value: EXTINCTION }, threshold: { value: DAYLIGHT_THRESHOLD_LUX }, pixelsPerRadian: { value: 1 }, pixelRatio: { value: 1 },
   };
   #size = "";
+  readonly hasCockpit: boolean;
 
-  /** Throws when the browser has no WebGL. */
-  constructor(canvas: HTMLCanvasElement, { file, ground }: Scenery, airports: Iterable<AirportFile>, readImage: ReadFile, cabin: Model, { largestPhotographPixels = Infinity, sunlit = true } = {}) {
-    this.#newCockpit = () => new CockpitView(this.#renderer, cabin, sunlit);
+  /** @param cabin null if it could not be loaded: there is no 3D cockpit then. Throws when the browser has no WebGL. */
+  constructor(canvas: HTMLCanvasElement, { file, ground }: Scenery, airports: Iterable<AirportFile>, readImage: ReadFile, cabin: Model | null, { largestPhotographPixels = Infinity, sunlit = true } = {}) {
+    this.hasCockpit = cabin !== null;
+    this.#newCockpit = () => {
+      if (!cabin) throw new Error("the cabin is not loaded");
+      return new CockpitView(this.#renderer, cabin, sunlit);
+    };
     this.#renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
     this.#renderer.outputColorSpace = SRGBColorSpace;
     this.#renderer.info.autoReset = false;

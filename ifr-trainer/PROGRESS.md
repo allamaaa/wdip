@@ -40,7 +40,7 @@ Sizes are in CSS pixels, at 1920 x 1080 with the browser's own bars (page 1920 x
 | Pilot view: numerals on the dials; radio digits | 11; 18 px | As in Milestone 6 | 11.6; 19.5 px |
 | No instrument, control, screw, label or part of the cabin covers another control or gauge in the views made for it. The yoke may, and can be put away | exact | Clicks and readings must be unambiguous | Met, tested |
 | Same code, same bytes of the cabin file; a test fails if the file is out of date | exact | Reproducible build | Met: built twice, identical |
-| Size of the cabin | 2.5 MB; 130,000 triangles | Loads in a moment; within reach of phones | 2.07 MB; 120,158 |
+| Size of the cabin | 2.5 MB; 130,000 triangles | Loads in a moment; within reach of phones | 2.07 MB (2.76 MB as text); 120,158 |
 | Draw calls that the cockpit adds; gauges redrawn while nothing moves | 80; none | As in Milestone 6 | 52; none |
 | Test flights of Milestones 2 to 5 | unchanged | Only the cockpit is new | All 35 rows are the same as before |
 
@@ -71,6 +71,8 @@ Time for one picture without a graphics card, on the same machine. This only com
 - **A click on the COM knob moved the yoke,** because the yoke's column runs behind the panel there. Only what is in front of the panel counts now.
 - **The red button and the trim switch on the yoke did nothing** but put the yoke away, although they look like controls. They work now: the button disconnects the autopilot, and the
   switch trims while it is held. Microphone and fuel shutoff now say that they are not simulated.
+- **The progress website did not hand out the first form of the cabin file,** a binary file of an unknown type. The page then had neither the 3D cockpit nor the view outside, and wrongly
+  named WebGL as the reason. The cabin is now stored as text, and if it is missing, only the 3D cockpit is.
 - **The new "Yoke" button pushed the header into two lines** at a width of 1024, and the yoke indicator covered the oil gauge. Both have a smaller form in narrow windows now.
 - **The fuel flow** is compared more loosely in the test of moving the aircraft to its own place: like the power, it follows the moving throttle.
 - **Three older browser checks were wrong, not the simulator:** one compared pictures before all photographs of the ground were loaded, two still used the heading selector.

@@ -109,7 +109,8 @@ let view: WorldView | null = null;
 async function openWindow({ nav, scenery }: Loaded): Promise<void> {
   try {
     const [{ WorldView }, { loadModel, MODEL_FOLDER }] = await Promise.all([import("../view/worldView.ts"), import("../view/cockpit/modelFile.ts")]);
-    const cabin = await loadModel(fetchFrom(`./${MODEL_FOLDER}`));
+    // Without the cabin there is no 3D cockpit, but the 2D panel and the view outside do not need it.
+    const cabin = await loadModel(fetchFrom(`./${MODEL_FOLDER}`)).catch((error: unknown) => { console.error(error); return null; });
     view = new WorldView(element("view", HTMLCanvasElement), scenery, nav.airports.values(), fetchFrom(SCENERY), cabin, {
       // Phones have little memory, and close pages that use too much. Their graphics are too slow for the shadows of the sun.
       ...(matchMedia("(pointer: coarse)").matches && { largestPhotographPixels: 512, sunlit: false }),
@@ -119,8 +120,10 @@ async function openWindow({ nav, scenery }: Loaded): Promise<void> {
     element("view-message", HTMLParagraphElement).hidden = false;
     show("view-message", "This browser cannot show the view outside or the 3D cockpit: they need WebGL 2. The instruments work without it.");
   }
-  button("cockpit-button").disabled = view === null;
-  show3d(view !== null && chosenPanel() === "3d");
+  const possible = view?.hasCockpit ?? false;
+  button("cockpit-button").disabled = !possible;
+  if (view && !possible) button("cockpit-button").title = "The 3D cockpit could not be loaded. Load the page again to try once more.";
+  show3d(possible && chosenPanel() === "3d");
 }
 button("outside").addEventListener("click", () => {
   const open = element("app", HTMLDivElement).classList.toggle("outside");

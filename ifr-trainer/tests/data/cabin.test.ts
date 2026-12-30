@@ -3,11 +3,11 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { GAUGES, INERT, leverPlace, PLACES, REST, YOKE_SWITCHES, yokePartAt } from "../../src/cockpit/layout.ts";
 import { EYE_AT, Head, onPanel, viewsFor, type Point, type Viewport } from "../../src/cockpit/head.ts";
 import { DEG } from "../../src/units/angles.ts";
-import { decodeModel, encodeModel, loadModel, MODEL_FOLDER, type Model, type ModelHeader } from "../../src/view/cockpit/modelFile.ts";
+import { decodeModel, encodeModel, fileSchema, loadModel, MODEL_FILE, MODEL_FOLDER, type Model } from "../../src/view/cockpit/modelFile.ts";
 import { sourceHash } from "../../tools/cockpit/model.ts";
 
 const file = (name: string): Uint8Array<ArrayBuffer> => new Uint8Array(readFileSync(new URL(`../../public/${MODEL_FOLDER}${name}`, import.meta.url)));
-const header = JSON.parse(new TextDecoder().decode(file("cabin.json"))) as ModelHeader;
+const { data: text, ...header } = fileSchema.parse(JSON.parse(new TextDecoder().decode(file(MODEL_FILE))));
 let model: Model;
 /** Corners of the triangles of the cabin, in cockpit axes: nine numbers for each. */
 let corners: Float64Array;
@@ -50,7 +50,7 @@ describe("cabin file", () => {
     expect(header.meshes.length).toBeLessThanOrEqual(20);
   });
   it("comes back unchanged, and a damaged file is refused", () => {
-    const again = encodeModel(model, header.madeFrom), data = file("cabin.bin");
+    const again = encodeModel(model, header.madeFrom), data = new Uint8Array(Buffer.from(text, "base64"));
     expect(again.header).toEqual(header);
     expect(Buffer.compare(again.data, data)).toBe(0);
     expect(() => decodeModel(header, data.buffer.slice(0, -4))).toThrow(/bytes/);

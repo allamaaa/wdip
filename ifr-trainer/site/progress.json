@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T10:20Z",
+  "updated": "2026-12-30T10:26Z",
   "headline": "The cockpit now follows your C172 model",
   "summary": "The cabin is rebuilt after the X-Plane model you sent, with working yokes, sunlight and shadows. The compass readout and the HDG select knob are gone. Weather and failures come next.",
   "current": 6,
@@ -83,7 +83,7 @@
       "note": "Mouse, wheel, keyboard, and fingers on an emulated phone"
     },
     {
-      "value": "2.1 MB",
+      "value": "2.8 MB",
       "label": "size of the new cabin",
       "note": "Loaded once, at the start"
     },
@@ -119,7 +119,7 @@
   ],
   "log": [
     {
-      "time": "2026-12-30T10:20Z",
+      "time": "2026-12-30T10:26Z",
       "text": "The new cockpit is complete. It is in the simulator on this page."
     },
     {

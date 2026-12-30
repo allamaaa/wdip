@@ -6,6 +6,7 @@ body { margin: 0; background: #3a3f43; color: #eceeef; font: 15px/1.4 "B612", "D
 button, input, select { font: inherit; color: inherit; }
 button { min-height: 34px; padding: 4px 12px; background: #23272a; border: 1px solid #6b7277; border-radius: 4px; cursor: pointer; }
 button:hover { background: #2e3337; }
+header button:disabled { opacity: 0.45; cursor: not-allowed; }
 :focus-visible { outline: 3px solid #ff9a2e; outline-offset: 2px; }
 
 #app { height: 100%; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 250px; gap: 8px 14px; padding: 8px 14px 14px; }
