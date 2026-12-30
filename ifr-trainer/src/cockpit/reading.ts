@@ -1,7 +1,8 @@
 /** What the instruments of the panel show now, for both panels. */
-import { altitudeText, headingText } from "../autopilot/selectors.ts";
+import { altitudeText } from "../autopilot/selectors.ts";
 import {
-  airspeedDial, altimeterDial, attitudeDial, compassDial, fuelDial, headingDial, tachometerDial, timerDial, turnCoordinatorDial, verticalSpeedDial, type FuelReading,
+  airspeedDial, altimeterDial, attitudeDial, exhaustDial, fuelDial, headingDial, oilDial, tachometerDial, timerDial, turnCoordinatorDial, verticalSpeedDial, type ExhaustReading, type FuelReading,
+  type OilReading,
 } from "../gauges/dials.ts";
 import type { Dial } from "../gauges/gauge.ts";
 import { navDial, type NavIndicator } from "../gauges/navDials.ts";
@@ -27,13 +28,14 @@ export interface GaugeValues {
   readonly timer: number;
   readonly tachometer: number;
   readonly fuel: FuelReading;
-  readonly compass: number | null;
+  readonly exhaust: ExhaustReading;
+  readonly oil: OilReading;
 }
 
 export const DIALS: { readonly [K in keyof GaugeValues]: Dial<GaugeValues[K]> } = {
   airspeed: airspeedDial, attitude: attitudeDial, altimeter: altimeterDial, nav1: navDial("NAV 1", true),
   turn: turnCoordinatorDial, heading: headingDial, vertical: verticalSpeedDial, nav2: navDial("NAV 2", false),
-  timer: timerDial, tachometer: tachometerDial, fuel: fuelDial, compass: compassDial,
+  timer: timerDial, tachometer: tachometerDial, fuel: fuelDial, exhaust: exhaustDial, oil: oilDial,
 };
 
 export function gaugeValues(s: Session): GaugeValues {
@@ -42,7 +44,7 @@ export function gaugeValues(s: Session): GaugeValues {
   return {
     airspeed: r, attitude: { ...r, bars: s.autopilot.annunciations.bars }, altimeter: r, nav1: nav("nav1"),
     turn: r, heading: { ...r, headingBug: s.autopilot.headingBug }, vertical: r, nav2: nav("nav2"),
-    timer: s.timer.elapsedSec, tachometer: sensors.engineRpm, compass: r.compass,
+    timer: s.timer.elapsedSec, tachometer: sensors.engineRpm, exhaust: sensors, oil: sensors,
     fuel: { leftGallons: sensors.fuelLeftLb / FUEL_LB_PER_GALLON, rightGallons: sensors.fuelRightLb / FUEL_LB_PER_GALLON },
   };
 }
@@ -57,6 +59,6 @@ export function stackReading({ radios, autopilot }: Session, lights: AutopilotLi
   return {
     radios: { nav1: tuned("nav1"), nav2: tuned("nav2"), com: tuned("com") }, dme: dmeText(radios.dmeNmi), source: radios.source, marker: radios.markerLight,
     listening: [...listening].sort(), autopilot: { ...lights, lit: [...lights.lit].sort() },
-    heading: headingText(autopilot.headingBug), altitude: altitudeText(autopilot.selectedAltitude), pressed,
+    altitude: altitudeText(autopilot.selectedAltitude), pressed,
   };
 }

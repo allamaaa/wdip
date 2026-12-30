@@ -3,7 +3,7 @@
  * a knob does the same in either.
  */
 import type { AutopilotButton } from "../autopilot/autopilot.ts";
-import { altitudeText, headingText, parseAltitude, parseHeading } from "../autopilot/selectors.ts";
+import { altitudeText, parseAltitude } from "../autopilot/selectors.ts";
 import type { NavName, Tuned } from "../nav/radios.ts";
 import { COM_BAND, frequencyText, NAV_BAND, parseFrequency, turnKilohertz, turnMegahertz, type Band } from "../nav/tuning.ts";
 import { FLAP_DETENTS_DEG } from "../sim/aircraft.ts";
@@ -12,22 +12,29 @@ import type { Session } from "../sim/session.ts";
 
 export type RadioName = NavName | "com";
 export type KnobId =
-  | "altimeterSetting" | "headingCard" | "headingBug" | "headingOuter" | "headingInner" | "altitudeOuter" | "altitudeInner"
+  | "altimeterSetting" | "headingCard" | "headingBug" | "altitudeOuter" | "altitudeInner"
   | `${NavName}.obs` | `${RadioName}.outer` | `${RadioName}.inner`;
 export type ButtonId = `${RadioName}.swap` | `${NavName}.ident` | `source.${NavName}` | `autopilot.${AutopilotButton}` | "disconnect" | "timerStart" | "timerReset";
 /** Buttons that work only while they are held. */
 export type HoldId = "steering";
 export type LeverId = "throttle" | "mixture" | "trim" | "flaps";
-export type EntryId = `${RadioName}.standby` | "heading" | "altitude";
+export type EntryId = `${RadioName}.standby` | "altitude";
 export type ControlId = KnobId | ButtonId | HoldId | LeverId | EntryId;
 
-export interface Knob { readonly label: string; turn(detents: number): void }
+export interface Knob {
+  readonly label: string;
+  /** Moves by whole degrees. Turned quickly, it takes larger steps, so that half a circle is one movement of the hand. */
+  readonly quick: boolean;
+  turn(detents: number): void;
+}
 export interface Button { readonly label: string; press(): void }
 export interface Hold { readonly label: string; readonly action: Action }
 export interface Lever {
   readonly label: string;
-  /** From 0 at the bottom of its slot to 1 at the top. */
+  /** From 0 to 1: idle to full, lean to rich, flaps down to up, nose up to nose down. */
   position(): number;
+  /** The position in words. */
+  shown(): string;
   moveTo(position: number): void;
   /** One notch of the mouse wheel. */
   step(notches: number): void;
@@ -50,6 +57,8 @@ export interface PanelControls {
 
 export const RADIO_NAMES: Readonly<Record<RadioName, string>> = { nav1: "NAV 1", nav2: "NAV 2", com: "COM" };
 export const BANDS: Readonly<Record<RadioName, Band>> = { nav1: NAV_BAND, nav2: NAV_BAND, com: COM_BAND };
+const percent = (part: number): string => `${Math.round(part * 100)}%`;
+export const trimText = (trim: number): string => { const v = Math.round(trim * 100); return v === 0 ? "0" : `${Math.abs(v)} ${v > 0 ? "nose up" : "nose down"}`; };
 /** One detent of the altimeter's setting knob, in inches of mercury. */
 const ALTIMETER_KNOB_STEP = 0.01;
 const AUTOPILOT_BUTTONS: Readonly<Record<AutopilotButton, string>> = {
@@ -63,7 +72,7 @@ const AUTOPILOT_BUTTONS: Readonly<Record<AutopilotButton, string>> = {
  * @param listening the receivers whose Morse identifiers the pilot listens to.
  */
 export function panelControls(session: () => Session | null, held: ReadonlySet<Action>, listening: Set<NavName>): PanelControls {
-  const knob = (label: string, turn: (s: Session, detents: number) => void): Knob => ({ label, turn: (n) => { const s = session(); if (s) turn(s, n); } });
+  const knob = (label: string, turn: (s: Session, detents: number) => void, quick = false): Knob => ({ label, quick, turn: (n) => { const s = session(); if (s) turn(s, n); } });
   const button = (label: string, press: (s: Session) => void): Button => ({ label, press: () => { const s = session(); if (s) press(s); } });
   const settings = (s: Session, radio: RadioName): Tuned => (radio === "com" ? s.radios.com : s.radios[radio].settings);
   const tune = (s: Session, radio: RadioName, change: (t: Tuned) => Partial<Tuned>): void => {
@@ -90,12 +99,12 @@ export function panelControls(session: () => Session | null, held: ReadonlySet<A
   };
   const ident = (name: NavName): Button => button(`${RADIO_NAMES[name]}: listen to the Morse identifier`, () => { if (!listening.delete(name)) listening.add(name); });
   const autopilot = (name: AutopilotButton): Button => button(AUTOPILOT_BUTTONS[name], (s) => s.autopilot.press(name));
-  const bug = (step: number) => (s: Session, n: number): void => s.autopilot.setHeadingBug(s.autopilot.headingBug + n * step);
   const altitude = (step: number) => (s: Session, n: number): void => s.autopilot.selectAltitude(s.autopilot.selectedAltitude + n * step);
   const nav1 = radio("nav1"), nav2 = radio("nav2"), com = radio("com");
 
-  const lever = (label: string, position: (s: Session) => number, moveTo: (s: Session, p: number) => void, step: number): Lever => ({
+  const lever = (label: string, position: (s: Session) => number, moveTo: (s: Session, p: number) => void, step: number, shown: (s: Session) => string): Lever => ({
     label,
+    shown: () => { const s = session(); return s ? shown(s) : ""; },
     position: () => { const s = session(); return s ? position(s) : 0; },
     moveTo: (p) => { const s = session(); if (s) moveTo(s, Math.min(1, Math.max(0, p))); },
     step: (n) => { const s = session(); if (s) moveTo(s, Math.min(1, Math.max(0, position(s) + n * step))); },
@@ -105,11 +114,10 @@ export function panelControls(session: () => Session | null, held: ReadonlySet<A
   return {
     knobs: {
       altimeterSetting: knob("Altimeter setting knob", (s, n) => s.sixPack.setAltimeter(s.sixPack.read().altimeterSettingInHg + n * ALTIMETER_KNOB_STEP)),
-      headingCard: knob("Heading indicator realign knob", (s, n) => s.sixPack.turnHeadingCard(n)),
-      headingBug: knob("Heading bug knob", bug(1)),
-      headingOuter: knob("Heading bug knob, steps of 10 degrees", bug(10)), headingInner: knob("Heading bug knob, steps of 1 degree", bug(1)),
+      headingCard: knob("Heading indicator realign knob", (s, n) => s.sixPack.turnHeadingCard(n), true),
+      headingBug: knob("Heading bug knob", (s, n) => s.autopilot.setHeadingBug(s.autopilot.headingBug + n), true),
       altitudeOuter: knob("Altitude knob, steps of 1,000 feet", altitude(1000)), altitudeInner: knob("Altitude knob, steps of 100 feet", altitude(100)),
-      "nav1.obs": knob("NAV 1 course knob", (s, n) => s.radios.nav1.turnObs(n)), "nav2.obs": knob("NAV 2 course knob", (s, n) => s.radios.nav2.turnObs(n)),
+      "nav1.obs": knob("NAV 1 course knob", (s, n) => s.radios.nav1.turnObs(n), true), "nav2.obs": knob("NAV 2 course knob", (s, n) => s.radios.nav2.turnObs(n), true),
       "nav1.outer": nav1.outer, "nav1.inner": nav1.inner, "nav2.outer": nav2.outer, "nav2.inner": nav2.inner, "com.outer": com.outer, "com.inner": com.inner,
     },
     buttons: {
@@ -123,22 +131,18 @@ export function panelControls(session: () => Session | null, held: ReadonlySet<A
     },
     holds: { steering: { label: "Control wheel steering: hold it and fly by hand", action: "controlWheelSteering" } },
     levers: {
-      throttle: lever("Throttle", (s) => s.controls.current.throttle, (s, throttle) => s.controls.set({ throttle }), 0.02),
-      mixture: lever("Mixture", (s) => s.controls.current.mixture, (s, mixture) => s.controls.set({ mixture }), 0.02),
+      throttle: lever("Throttle", (s) => s.controls.current.throttle, (s, throttle) => s.controls.set({ throttle }), 0.02, (s) => percent(s.controls.current.throttle)),
+      mixture: lever("Mixture", (s) => s.controls.current.mixture, (s, mixture) => s.controls.set({ mixture }), 0.02, (s) => percent(s.controls.current.mixture)),
       // The wheel rolls forward, which is up, for nose down. Trimming by hand disconnects the autopilot, with this wheel as with the switch.
       trim: lever("Elevator trim", (s) => (1 - s.controls.current.pitchTrim) / 2, (s, p) => {
         if (!held.has("controlWheelSteering")) s.autopilot.disconnect();
         s.controls.set({ pitchTrim: 1 - 2 * p });
-      }, 0.0025),
+      }, 0.0025, (s) => trimText(s.controls.current.pitchTrim)),
       flaps: lever("Flaps", (s) => 1 - FLAP_DETENTS_DEG.findIndex((d) => d === s.controls.current.flapsDeg) / last,
-        (s, p) => s.controls.set({ flapsDeg: FLAP_DETENTS_DEG[Math.round((1 - p) * last)]! }), 1 / last),
+        (s, p) => s.controls.set({ flapsDeg: FLAP_DETENTS_DEG[Math.round((1 - p) * last)]! }), 1 / last, (s) => `${s.controls.current.flapsDeg}\u00B0`),
     },
     entries: {
       "nav1.standby": nav1.standby, "nav2.standby": nav2.standby, "com.standby": com.standby,
-      heading: {
-        label: "Selected heading", maxLength: 3, shown: () => { const s = session(); return s && headingText(s.autopilot.headingBug); },
-        enter: (text) => { const value = parseHeading(text); if (value !== null) session()?.autopilot.setHeadingBug(value); return value !== null; },
-      },
       altitude: {
         label: "Selected altitude", maxLength: 6, shown: () => { const s = session(); return s && altitudeText(s.autopilot.selectedAltitude); },
         enter: (text) => { const value = parseAltitude(text); if (value !== null) session()?.autopilot.selectAltitude(value); return value !== null; },

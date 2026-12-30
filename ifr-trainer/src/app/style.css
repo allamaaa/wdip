@@ -59,7 +59,7 @@ canvas { display: block; width: 100%; aspect-ratio: 1; }
 .lights .middle-marker.on { background: #ffab1f; color: #16181a; }
 .lights .inner-marker.on { background: #fff; color: #16181a; }
 
-.autopilot { grid-column: 1 / -1; height: 88px; margin-top: 0; grid-template: minmax(0, 1fr) / minmax(280px, 2.4fr) minmax(236px, 2.2fr) auto auto 62px; gap: 10px; align-items: center; }
+.autopilot { grid-column: 1 / -1; height: 88px; margin-top: 0; grid-template: minmax(0, 1fr) / minmax(280px, 2.4fr) minmax(236px, 2.2fr) auto 62px; gap: 10px; align-items: center; }
 /* Active modes on the upper line, armed modes on the lower. */
 .modes { height: 100%; display: grid; grid-template: 1.3fr 1fr / 4.6em minmax(0, 1fr) minmax(0, 1.35fr); gap: 0 8px; align-items: center; background: #0d0e0f; border-radius: 4px; padding: 3px 10px; white-space: pre; overflow: hidden; font-size: 14px; }
 .modes b { color: #ff9a2e; font-size: 16px; }
@@ -83,7 +83,7 @@ button.disconnect:hover { background: #c92d22; }
 .autopilot button.on { background: #ff9a2e; color: #16181a; }
 
 @container (max-width: 1000px) {
-  .autopilot { grid-template-columns: minmax(180px, 2fr) minmax(190px, 1.9fr) auto auto 48px; gap: 7px; padding: 6px; }
+  .autopilot { grid-template-columns: minmax(180px, 2fr) minmax(190px, 1.9fr) auto 48px; gap: 7px; padding: 6px; }
   .autopilot .knobs { width: 46px; height: 46px; }
   .modes { grid-template-columns: 4.2em minmax(0, 1fr) minmax(0, 1.3fr); font-size: 12px; padding: 3px 6px; gap: 0 5px; }
   .modes b, .modes .system { font-size: 13px; }
@@ -105,7 +105,7 @@ button.disconnect:hover { background: #c92d22; }
   .autopilot { height: 152px; grid-template: minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr) 48px; }
   .modes { grid-column: 1; }
   .mode-buttons { grid-column: 2 / -1; }
-  .wheel-buttons { grid-area: 2 / 3; }
+  .wheel-buttons { grid-area: 2 / 2 / auto / -1; }
   .selector { justify-content: center; }
   .radio { grid-column: span 2; grid-template-columns: minmax(0, 1fr) 28px 66px; }
   .knobs { width: 66px; height: 66px; }
@@ -126,9 +126,18 @@ button.disconnect:hover { background: #c92d22; }
 #app.cockpit #panel, #app.cockpit #outside { display: none; }
 .cockpit #window { display: block; position: relative; grid-column: 1; border-radius: 6px; overflow: hidden; background: #14171a; }
 .cockpit #view { touch-action: none; }
-.cockpit #yoke { position: absolute; right: 10px; bottom: 10px; grid-template-columns: 84px; justify-items: center; padding: 6px; background: rgb(20 23 26 / 0.72); border-radius: 6px; }
+.cockpit #yoke { position: absolute; left: 10px; bottom: 10px; grid-template-columns: 84px; justify-items: center; padding: 6px; background: rgb(20 23 26 / 0.72); border-radius: 6px; }
 .cockpit #yoke > * { grid-area: auto; justify-self: center; }
 .cockpit #yoke span { display: none; }
+/* Narrow windows on computers: the header in one row, and the yoke indicator beside the oil gauge, not over it. */
+@media (max-width: 1180px) {
+  html:not(.touch) header { gap: 5px; }
+  html:not(.touch) header button { padding: 4px 7px; font-size: 14px; white-space: nowrap; }
+  html:not(.touch) .cockpit #yoke { left: 6px; bottom: 6px; grid-template-columns: 58px; padding: 4px; }
+  html:not(.touch) .cockpit #yoke svg { width: 58px; }
+  html:not(.touch) .cockpit #yoke button { min-height: 22px; padding: 0 5px; font-size: 12px; }
+}
+@media (max-width: 960px) { html:not(.touch) header { flex-wrap: wrap; } }
 #views { display: none; }
 .cockpit #views { display: flex; gap: 4px; margin-right: 8px; }
 #views [aria-pressed=true] { background: #ff9a2e; color: #16181a; border-color: #ff9a2e; }
@@ -224,15 +233,15 @@ dialog h2 { margin: 0 0 8px; }
 .touch #gauges { --size: calc((100vw - 16px) / 3); height: auto; grid-template-columns: repeat(6, calc(var(--size) / 2)); gap: 0; }
 .touch .gauge { grid-column: span 2; }
 .touch .gauge.nav { order: 1; }
-.touch .autopilot { order: 3; grid-column: 1 / -1; height: auto; margin: 4px 0 0; padding: 7px 9px; grid-template: 58px 94px 84px 44px / 1fr 1fr; gap: 7px 10px; }
-.touch .modes, .touch .mode-buttons, .touch .wheel-buttons { grid-column: 1 / -1; }
+.touch .autopilot { order: 3; grid-column: 1 / -1; height: auto; margin: 4px 0 0; padding: 7px 9px; grid-template: 58px 94px 84px / 1fr 1fr; gap: 7px 10px; }
+.touch .modes, .touch .mode-buttons { grid-column: 1 / -1; }
 .touch .modes { grid-template-columns: 4.6em minmax(0, 1fr) minmax(0, 1.3fr); font-size: 13px; }
 .touch .modes b { font-size: 15px; }
 .touch .selector { justify-content: space-between; }
 .touch .selector .knobs { width: 84px; height: 84px; }
 .touch .selected { flex: 1; max-width: 90px; }
 .touch .selected input { height: 40px; font-size: 18px; }
-.touch .wheel-buttons { grid-template-columns: 1fr 1fr; }
+.touch .wheel-buttons { grid-area: auto; }
 .touch .radio { order: 4; grid-column: 1 / -1; height: 96px; margin: 4px 0 0; grid-template: 1fr 1fr / 62px minmax(0, 1fr) 48px 84px; gap: 4px 12px; }
 .touch .radio .ident { grid-area: 2 / 1; justify-self: start; min-height: 34px; }
 .touch .readouts { grid-area: 1 / 2 / -1; font-size: 20px; }
@@ -302,3 +311,5 @@ dialog h2 { margin: 0 0 8px; }
   .touch .heading { grid-template-columns: minmax(0, 1fr) 118px; align-items: center; }
 }
 @media (orientation: portrait) and (max-width: 380px) { .touch header button, .touch #clock { font-size: 12px; } }
+/* The name of a control in the 3D cockpit, beside the mouse or the finger. */
+.part-name { position: absolute; z-index: 2; pointer-events: none; padding: 2px 8px; border-radius: 4px; background: rgb(13 14 15 / 0.9); color: #eceeef; font-size: 13px; white-space: nowrap; }

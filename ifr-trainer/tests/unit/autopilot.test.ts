@@ -1,7 +1,7 @@
 /** The computer alone, fed with invented readings: it can know nothing else. */
 import { describe, expect, test } from "vitest";
 import { Autopilot, type AutopilotInputs } from "../../src/autopilot/autopilot.ts";
-import { altitudeText, headingText, parseAltitude, parseHeading } from "../../src/autopilot/selectors.ts";
+import { altitudeText, headingText, parseAltitude } from "../../src/autopilot/selectors.ts";
 import type { NavReading } from "../../src/nav/radios.ts";
 import { degMag } from "../../src/units/angles.ts";
 
@@ -219,9 +219,7 @@ test("the bars point the right way: needle right, bank right; needle up, climb",
   expect(back.ap.annunciations.bars!.rollDeg).toBeLessThan(-0.5); // reversed on the back course
 });
 
-test("typed headings and altitudes: only complete and valid entries count", () => {
-  expect(["0", "7", "090", " 354 ", "360"].map(parseHeading)).toEqual([0, 7, 90, 354, 360]);
-  for (const bad of ["", "361", "-5", "12.5", "north", "3 5", "1e2"]) expect(parseHeading(bad)).toBeNull();
+test("typed altitudes: only complete and valid entries count", () => {
   expect(["0", "2600", "3,000", "12,500", "20000"].map(parseAltitude)).toEqual([0, 2600, 3000, 12500, 20000]);
   for (const bad of ["", "2650", "20100", "2,60", "-100", "3k", "2600.5"]) expect(parseAltitude(bad)).toBeNull();
   expect([0, 7, 359.6, 90].map(headingText)).toEqual(["360", "007", "360", "090"]);

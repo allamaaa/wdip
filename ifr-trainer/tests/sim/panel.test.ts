@@ -46,13 +46,14 @@ describe("panel controls", () => {
     const heading = s.sixPack.read().headingIndicated;
     c.knobs.headingCard.turn(-4);
     expect(((s.sixPack.read().headingIndicated - heading + 540) % 360) - 180).toBeCloseTo(-4, 6);
-    for (const [entry, value, id, n, seen] of [
-      ["heading", "350", "headingBug", 15, "005"], ["heading", "005", "headingInner", -6, "359"], ["heading", "359", "headingOuter", 2, "019"],
-      ["altitude", "2900", "altitudeInner", 2, "3,100"], ["altitude", "3100", "altitudeOuter", -1, "2,100"],
-    ] as const) {
-      expect(c.entries[entry].enter(value)).toBe(true);
+    s.autopilot.setHeadingBug(350);
+    c.knobs.headingBug.turn(15);
+    expect(s.autopilot.headingBug).toBe(5);
+    expect(gaugeValues(s).heading.headingBug).toBe(5);
+    for (const [value, id, n, seen] of [["2900", "altitudeInner", 2, "3,100"], ["3100", "altitudeOuter", -1, "2,100"]] as const) {
+      expect(c.entries.altitude.enter(value)).toBe(true);
       turned(id, n);
-      expect(c.entries[entry].shown(), id).toBe(seen);
+      expect(c.entries.altitude.shown(), id).toBe(seen);
     }
     for (const name of ["nav1", "nav2"] as const) {
       const { obs } = s.radios[name].settings;
@@ -89,7 +90,7 @@ describe("panel controls", () => {
   it("refuse entries that are not valid, and change nothing", () => {
     for (const [id, texts] of [
       ["nav1.standby", ["", "107.95", "109.12", "118.00", "abc", "1091000"]], ["nav2.standby", ["108.975"]], ["com.standby", ["117.95", "137.000", "118.01"]],
-      ["heading", ["361", "-5", "3.5", ""]], ["altitude", ["2950", "30000", "high"]],
+      ["altitude", ["2950", "30000", "high"]],
     ] as [EntryId, string[]][]) {
       const before = c.entries[id].shown();
       for (const text of texts) { expect(c.entries[id].enter(text), `${id} ${text}`).toBe(false); expect(c.entries[id].shown()).toBe(before); }
@@ -137,6 +138,33 @@ describe("panel controls", () => {
     expect(s.controls.current.throttle).toBeCloseTo(0.56, 9);
   });
 
+  it("levers say where they are, because they have no numbers", () => {
+    c.levers.throttle.moveTo(0.554);
+    c.levers.mixture.moveTo(1);
+    c.levers.flaps.moveTo(0.35);
+    const said = (): readonly string[] => (["throttle", "mixture", "flaps", "trim"] as const).map((id) => c.levers[id].shown());
+    c.levers.trim.moveTo(0.4);
+    expect(said()).toEqual(["55%", "100%", "20\u00B0", "20 nose up"]);
+    c.levers.trim.moveTo(0.5);
+    expect(said()[3]).toBe("0");
+  });
+
+  it("the engine gauges show what the flight model calculates, inside their scales, and react to the mixture", () => {
+    c.levers.throttle.moveTo(0.7);
+    c.levers.mixture.moveTo(1);
+    fly(60);
+    const rich = { ...gaugeValues(s).exhaust };
+    expect(rich.exhaustF).toBeGreaterThan(1000); expect(rich.exhaustF).toBeLessThan(1600);
+    expect(rich.fuelFlowGph).toBeGreaterThan(5); expect(rich.fuelFlowGph).toBeLessThan(18);
+    const { oilF, oilPsi } = gaugeValues(s).oil;
+    expect(oilF).toBeGreaterThan(50); expect(oilF).toBeLessThan(250);
+    expect(oilPsi).toBeGreaterThan(20); expect(oilPsi).toBeLessThan(120);
+    c.levers.mixture.moveTo(0.75);
+    fly(30);
+    expect(gaugeValues(s).exhaust.exhaustF).toBeGreaterThan(rich.exhaustF + 10);
+    expect(gaugeValues(s).exhaust.fuelFlowGph).toBeLessThan(rich.fuelFlowGph - 0.5);
+  });
+
   it("the trim wheel disconnects the autopilot, except during control wheel steering", () => {
     c.buttons["autopilot.AP"].press();
     held.add(c.holds.steering.action);
@@ -170,7 +198,7 @@ describe("panel controls", () => {
     const none = panelControls(() => null, held, listening);
     for (const k of Object.values(none.knobs)) k.turn(1);
     for (const [id, b] of Object.entries(none.buttons)) if (id !== "nav1.ident") b.press();
-    for (const l of Object.values(none.levers)) { l.moveTo(1); l.step(1); expect(l.position()).toBe(0); }
+    for (const l of Object.values(none.levers)) { l.moveTo(1); l.step(1); expect(l.position()).toBe(0); expect(l.shown()).toBe(""); }
     for (const e of Object.values(none.entries)) expect(e.shown()).toBeNull();
     expect(listening.size).toBe(0);
   });

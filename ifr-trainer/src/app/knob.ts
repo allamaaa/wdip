@@ -1,3 +1,5 @@
+import type { Knob } from "../cockpit/controls.ts";
+
 /** Movement of the hand for one detent. */
 export const DRAG_PIXELS = 6;
 
@@ -12,15 +14,26 @@ export class WheelDetents {
   }
 }
 
+/** Makes the steps of a knob larger while the hand is quick. */
+export class HandSpeed {
+  #last = -Infinity;
+  /** @param now time in milliseconds. */
+  steps(detents: number, now: number): number {
+    const msPerDetent = (now - this.#last) / Math.abs(detents);
+    this.#last = now;
+    return detents * (msPerDetent < 18 ? 5 : msPerDetent < 45 ? 2 : 1);
+  }
+}
+
 /** A panel knob: turn it with the mouse wheel, by dragging up or down, by clicking its left or right half, or with arrow keys. */
-export function makeKnob(element: HTMLElement, turn: (detents: number) => void): void {
+export function makeKnob(element: HTMLElement, { turn, quick }: Pick<Knob, "turn" | "quick">): void {
   let dragFrom: number | null = null;
   let dragged = false;
-  const wheel = new WheelDetents();
+  const wheel = new WheelDetents(), speed = new HandSpeed(), move = (detents: number, now: number): void => turn(quick ? speed.steps(detents, now) : detents);
   element.addEventListener("wheel", (event) => {
     event.preventDefault();
     const detents = wheel.turn(event);
-    if (detents) turn(detents);
+    if (detents) move(detents, event.timeStamp);
   }, { passive: false });
   element.addEventListener("pointerdown", (event) => {
     element.setPointerCapture(event.pointerId);
@@ -33,7 +46,7 @@ export function makeKnob(element: HTMLElement, turn: (detents: number) => void):
     if (detents === 0) return;
     dragFrom -= detents * DRAG_PIXELS;
     dragged = true;
-    turn(detents);
+    move(detents, event.timeStamp);
   });
   element.addEventListener("pointerup", (event) => {
     if (dragFrom !== null && !dragged) {

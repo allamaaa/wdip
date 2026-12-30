@@ -1,5 +1,5 @@
 /** Small tools for building shapes from code. Lengths are millimeters. */
-import { BoxGeometry, BufferAttribute, Color, CylinderGeometry, ExtrudeGeometry, Matrix4, Path, Quaternion, Shape, Vector3, type BufferGeometry } from "three";
+import { BoxGeometry, BufferAttribute, Color, CylinderGeometry, ExtrudeGeometry, LatheGeometry, Path, Shape, Vector2, type BufferGeometry } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 export type Triple = readonly [x: number, y: number, z: number];
@@ -20,12 +20,9 @@ export function merged(parts: readonly BufferGeometry[]): BufferGeometry {
 
 export const block = (color: string, [x, y, z]: Triple, [w, h, d]: Triple): BufferGeometry => colored(new BoxGeometry(w, h, d).translate(x, y, z), color);
 
-/** A straight bar with a rectangular section. */
-export function beam(color: string, from: Triple, to: Triple, wide: number, thick: number): BufferGeometry {
-  const a = new Vector3(...from), b = new Vector3(...to), along = b.clone().sub(a);
-  const turn = new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), along.clone().normalize());
-  return colored(new BoxGeometry(wide, thick, along.length()).applyMatrix4(new Matrix4().compose(a.add(b).multiplyScalar(0.5), turn, new Vector3(1, 1, 1))), color);
-}
+/** A turned part with its axis along z. The profile is given as [radius, z]. */
+export const lathe = (color: string, [x, y, z]: Triple, profile: readonly (readonly [number, number])[], segments = 28): BufferGeometry =>
+  colored(new LatheGeometry(profile.map(([r, h]) => new Vector2(r, h)), segments).rotateX(Math.PI / 2).translate(x, y, z), color);
 
 /** A round bar along z. */
 export const rod = (color: string, [x, y, z]: Triple, radius: number, length: number, endRadius = radius, segments = 28): BufferGeometry =>

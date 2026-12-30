@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-30T05:09Z",
-  "headline": "The 3D cockpit is ready",
-  "summary": "You now sit in the airplane, and every knob, button and lever works. One button switches between the 3D cockpit and the 2D panel, also on phones. Weather and failures come next.",
+  "updated": "2026-12-30T10:20Z",
+  "headline": "The cockpit now follows your C172 model",
+  "summary": "The cabin is rebuilt after the X-Plane model you sent, with working yokes, sunlight and shadows. The compass readout and the HDG select knob are gone. Weather and failures come next.",
   "current": 6,
   "fraction": 1,
   "build": "sim/",
@@ -41,29 +41,29 @@
   ],
   "tasks": [
     {
-      "name": "3D panel",
+      "name": "New cabin and panel",
       "state": "done",
-      "note": "12 gauges, radios, autopilot and levers. The needles are the same as on the 2D panel"
+      "note": "Panel, seats, doors, windows, pedals, yokes, struts and propeller, shaped after your model"
     },
     {
-      "name": "Working controls",
+      "name": "Compass and HDG select knob removed",
       "state": "done",
-      "note": "Click, drag or turn the mouse wheel. Click a standby frequency to type a new one"
+      "note": "Set the heading bug with the right knob of the heading indicator"
     },
     {
-      "name": "Pilot view, closer views and looking around",
+      "name": "Working yoke",
       "state": "done",
-      "note": "Drag to look around, turn the wheel to zoom, key V for the next view"
+      "note": "Drag it to fly. The red button disconnects the autopilot, and the switch above trims"
     },
     {
-      "name": "Switch between 3D and 2D",
+      "name": "Names of the parts",
       "state": "done",
-      "note": "On every device. Computers start in 3D and phones in 2D, and your choice is remembered"
+      "note": "Point at anything on the panel. Switches without a function say \"not simulated\""
     },
     {
-      "name": "Latitude and longitude removed from the map",
+      "name": "New engine gauges",
       "state": "done",
-      "note": "The airplane is moved by dragging"
+      "note": "Exhaust temperature, fuel flow, oil temperature and oil pressure"
     },
     {
       "name": "Milestone 7: weather, failures, instructor screen",
@@ -73,24 +73,24 @@
   ],
   "figures": [
     {
-      "value": "576",
+      "value": "594",
       "label": "automated tests passing",
-      "note": "26 of them new for the cockpit"
+      "note": "18 more than before the new cockpit"
     },
     {
-      "value": "104",
-      "label": "checks of the cockpit in a real browser",
+      "value": "126",
+      "label": "checks of the new cockpit in a real browser",
       "note": "Mouse, wheel, keyboard, and fingers on an emulated phone"
     },
     {
-      "value": "220 px",
-      "label": "size of a gauge in the panel view",
-      "note": "On a 1920 x 1080 screen"
+      "value": "2.1 MB",
+      "label": "size of the new cabin",
+      "note": "Loaded once, at the start"
     },
     {
-      "value": "30,992",
-      "label": "triangles in the cockpit",
-      "note": "The limit I set was 60,000"
+      "value": "123,462",
+      "label": "triangles in the pilot's view of the cockpit",
+      "note": "30,992 before. That is why I need you to check that it still runs smoothly"
     },
     {
       "value": "3 ft",
@@ -105,23 +105,23 @@
   ],
   "owner": [
     {
-      "title": "Try the cockpit, and approve it",
-      "detail": "On a phone, press 3D at the top. Tell me if it does not run smoothly, or if a control is hard to use."
+      "title": "Try the new cockpit, and approve it",
+      "detail": "It draws about four times as much as before. Tell me if it no longer runs smoothly on your computer or phone."
     },
     {
-      "title": "When do you want joystick and gamepad support?",
-      "detail": "Your specification asks for it, but names no milestone. It does not work yet."
+      "title": "How should the heading indicator be realigned in 3D?",
+      "detail": "It drifts, and without a compass the 3D cockpit shows nothing to set it by. For now, switch to the 2D panel, which still has the readout."
     },
     {
-      "title": "Is runway 17R/35L at Grand Forks asphalt or concrete?",
-      "detail": "The FAA airport data says asphalt, but its airport diagram and the photograph say concrete. I draw asphalt for now. Only the color depends on it."
-    },
-    {
-      "title": "How do the joystick and rudder buttons on the phone feel?",
-      "detail": "I could only test an emulated phone. Too sensitive or too slow are both easy to change."
+      "title": "Should the instructor map show the approach fixes?",
+      "detail": "They would help to place the airplane for an approach, but add clutter."
     }
   ],
   "log": [
+    {
+      "time": "2026-12-30T10:20Z",
+      "text": "The new cockpit is complete. It is in the simulator on this page."
+    },
     {
       "time": "2026-12-30T05:09Z",
       "text": "Milestone 6 is complete. The simulator on this page now has the 3D cockpit."

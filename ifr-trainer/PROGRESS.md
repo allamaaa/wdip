@@ -8,8 +8,82 @@
 | 4. Autopilot and flight director | Complete and approved |
 | 5. Terrain, imagery and runways | Complete and approved |
 | 5b. Instructor map, added by the owner | Complete and approved. The fields for latitude and longitude were removed on the owner's request |
-| 6. 3D cockpit | Complete, waits for approval |
+| 6. 3D cockpit | Complete. The owner asked for 6b before going on |
+| 6b. Cockpit after the owner's C172 model, added by the owner | Complete, waits for approval |
 | 7-8 | Not started |
+
+# Milestone 6b: cockpit after the owner's C172 model
+
+The owner asked on 2026-12-30 to perfect the 3D cockpit before weather and failures: follow the X-Plane model of the C172 that they supplied, remove the digital compass and the HDG
+select knob below the autopilot, and leave out the logic of the electrical and fuel systems for now. The original files stay out of the public repository (`LICENSES.md`).
+
+## Plan
+
+| Part | Task |
+| --- | --- |
+| Measure the model | Places and sizes of instruments, controls, windows, posts, seats and pedals, and the colors, rounded. The eye is where the model has it: 56 cm from the panel |
+| `src/cockpit/layout.ts` | The new panel: small engine gauges left, six-pack, NAV indicators, radio stack in the middle, switches and levers below, trim wheel on the pedestal |
+| `tools/cockpit/` | Shapes of the cabin as code, and the daylight that reaches each corner, computed once at build time and stored in `public/cockpit/v1/` |
+| `src/view/cockpit/` | Draws the cabin, two yokes, the propeller, sunlight with shadows on computers, and patterns of leather, cloth, carpet and enamel |
+| `src/app/` | Names of the parts at the pointer, flying by dragging the yoke, push-pull knobs, larger steps for fast turns of heading and course knobs |
+
+## Acceptance criteria and tolerances
+
+Sizes are in CSS pixels, at 1920 x 1080 with the browser's own bars (page 1920 x 940).
+
+| Criterion | Tolerance | Why this much | Result |
+| --- | --- | --- | --- |
+| No compass on the 3D panel, no second heading selector in either panel | exact | Owner | Met, tested |
+| No original file, name, logo or part number of the example in the repository or the build | exact | Permission does not expressly cover handing the files on; no trade dress (specification) | Met |
+| Every switch, knob, button and lever on panel, pedestal and yoke works, or says "not simulated" when it is pointed at | exact | No placeholder that seems to work | Met, tested. Door handles and air vents are only trim, and say nothing |
+| Panel view: diameter of a gauge; numerals; radio digits; smallest label of a control | 200; 14; 26; 10 px | As in Milestone 6 | 214; 18.2 (small gauges 14.0); 30.6; 11.6 px |
+| Pilot view: numerals on the dials; radio digits | 11; 18 px | As in Milestone 6 | 11.6; 19.5 px |
+| No instrument, control, screw, label or part of the cabin covers another control or gauge in the views made for it. The yoke may, and can be put away | exact | Clicks and readings must be unambiguous | Met, tested |
+| Same code, same bytes of the cabin file; a test fails if the file is out of date | exact | Reproducible build | Met: built twice, identical |
+| Size of the cabin | 2.5 MB; 130,000 triangles | Loads in a moment; within reach of phones | 2.07 MB; 120,158 |
+| Draw calls that the cockpit adds; gauges redrawn while nothing moves | 80; none | As in Milestone 6 | 52; none |
+| Test flights of Milestones 2 to 5 | unchanged | Only the cockpit is new | All 35 rows are the same as before |
+
+**One limit of Milestone 6 is given up:** the cockpit may no longer have only 60,000 triangles. A detailed cabin needs more, and the owner reported that Milestone 6 runs smoothly. The
+pilot view now draws 123,462.
+
+## Verified
+
+- **Automated:** 594 tests, type check and production build. New: `tests/data/cabin.test.ts` (file up to date, size, damaged files refused, closed floor, open windows, hides no gauge or
+  control), the depth of the two pictures, the engine gauges, the texts of the levers and the fast turns of knobs.
+- **Test flights:** `npm run flight:report` gives the same results as before.
+- **In Chromium, with the production build:** 126 checks of the new cockpit (knobs, buttons, levers, the yoke and its switches, names, looking around, zoom, switching, fingers on an emulated phone), and the older
+  checks of the map, the autopilot, the window sizes, a browser without WebGL and a lost graphics context. A coupled ILS 35L was flown there in real time to 200 ft, with at most 0.1 dots of deflection.
+- **By eye:** pictures from the pilot's seat, to both sides, down, and in every view, compared with the example.
+- **Not verified:** the number of pictures per second on a real graphics card, a real phone, Firefox, Safari.
+
+Time for one picture without a graphics card, on the same machine. This only compares the two versions and says nothing about a real computer:
+
+| | Milestone 6 | First version of 6b | Now |
+| --- | --- | --- | --- |
+| Computer, 1280 x 760 | 154 ms | 328 ms | 226 ms |
+| Phone, 390 x 844 | 123 ms | 208 ms | 146 ms |
+
+## Findings
+
+- **The first version took twice the time of Milestone 6 for a picture.** Half of it went into the fine patterns of leather and cloth, which looked four times into a picture for every
+  point. Their slopes are now computed beforehand. The cockpit is also drawn first, so that no time goes into ground behind the panel, and the rear of the cabin only when it is in sight.
+- **A click on the COM knob moved the yoke,** because the yoke's column runs behind the panel there. Only what is in front of the panel counts now.
+- **The red button and the trim switch on the yoke did nothing** but put the yoke away, although they look like controls. They work now: the button disconnects the autopilot, and the
+  switch trims while it is held. Microphone and fuel shutoff now say that they are not simulated.
+- **The new "Yoke" button pushed the header into two lines** at a width of 1024, and the yoke indicator covered the oil gauge. Both have a smaller form in narrow windows now.
+- **The fuel flow** is compared more loosely in the test of moving the aircraft to its own place: like the power, it follows the moving throttle.
+- **Three older browser checks were wrong, not the simulator:** one compared pictures before all photographs of the ground were loaded, two still used the heading selector.
+
+## Assumptions and limits
+
+- **The heading indicator cannot be realigned in the 3D cockpit,** because nothing there shows the true compass heading. The 2D panel still has the readout.
+- **Not simulated:** switches, breakers, ignition, alternate static air, heating, cabin lights, microphone, fuel selector and fuel shutoff. Fuel is used from both tanks. Engine and fuel gauges show the values of JSBSim.
+- **The yoke covers a part of the tachometer** in the pilot view, as in the airplane. A click on it or "Yoke" puts it away.
+- **Throttle and mixture are at the lower edge of the pilot view.** "Levers", looking down, or the keys R and F reach them.
+- **The sun always stands in the south-west,** 40 degrees high, until the weather and the time of day come with Milestone 7. Phones have no moving shadows, to save time.
+- **The radios stay fictional,** as the specification asks, and are not those of the example.
+- **Small dials on phones:** use "Gauges" to read them.
 
 # Milestone 6: 3D cockpit
 
@@ -76,7 +150,7 @@ Sizes are in CSS pixels, at 1920 x 1080 with the browser's own bars (page 1920 x
 - **The propeller is not drawn,** and there are no shadows of the sun, no seats and no moving pedals.
 - **The view looks 8 degrees to the right** in wide windows, so that the levers are in sight. The view outside is turned in the same way, so the runway is left of the middle on final.
 - **Phones:** in the pilot view the numerals of the gauges are only 5 to 6 px high. The views "Gauges", "Radios" and "Levers" are for reading, and two fingers zoom further.
-- **The compass is an instrument on the panel,** as in the 2D panel, not a separate one on the windshield.
+- **The compass is an instrument on the panel,** as in the 2D panel, not a separate one on the windshield. (Removed from the 3D cockpit in Milestone 6b.)
 - **Joysticks and gamepads do not work yet.** The specification asks for them, but names no milestone for them.
 - **Added without being asked:** key V and the arrow keys; a timer with start and reset also in the 2D panel, because the specification lists one; and yoke, rudder and brakes with the
   mouse, because the specification wants every control of the cockpit to work with the mouse.

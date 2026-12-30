@@ -3,7 +3,7 @@
 A browser-based instrument flight simulator for KGFK (Grand Forks) and KFAR (Fargo).
 **For simulator practice only. Never use it for real-world navigation.**
 
-State: Milestone 6. The aircraft can be flown from a 3D cockpit or a 2D panel, by hand or with the autopilot, with working radios and ILS approaches, over
+State: Milestone 6b. The aircraft can be flown from a 3D cockpit or a 2D panel, by hand or with the autopilot, with working radios and ILS approaches, over
 real terrain with aerial photographs and lit runways, and an instructor can move it on a map. See `PROGRESS.md` for what is implemented, tested and unverified, `SPEC.md` for the complete specification, and `AGENTS.md` for the engineering rules.
 
 ## Install
@@ -43,18 +43,21 @@ Every key can be changed under "Keys". Levers move with the mouse. Knobs turn wi
 left or right side.
 
 **3D cockpit.** The "3D cockpit" button switches between the cockpit and the 2D panel at any time, also on phones, and the choice is remembered. At first computers show the
-cockpit and phones the panel. Everything on the panel works: turn the wheel over a knob or a lever, drag it, or click the left or right side of a knob; press buttons; click a
-standby frequency, the heading or the altitude to type a new one. The buttons "Pilot" and "Panel" choose the view, and a small picture has "Gauges", "Radios" and "Levers" instead of
-"Panel". Drag anywhere else to look around, and turn the wheel there, or use two fingers, to zoom. A click on the view button looks straight ahead again. The small
-square at the lower right shows yoke and rudder, and can be dragged with the mouse.
+cockpit and phones the panel. Point at a part to see its name. Turn the wheel over a knob or a lever, drag it, or click the left or right side of a knob; a fast turn of a heading
+or course knob takes larger steps. Press buttons, and click a standby frequency or the altitude to type a new one. Throttle and mixture are push-pull knobs: push in for more.
+"Pilot", "Panel" and "Levers" choose the view, and a small picture has "Gauges" and "Radios" instead of "Panel". Drag anywhere else to look around, and turn the wheel there, or use
+two fingers, to zoom. A click on the view button looks straight ahead again. Drag the yoke to fly with the mouse. Its red button disconnects the autopilot, and the switch above trims while it is held. A click elsewhere on the yoke, or the "Yoke" button, puts it away, because it
+covers a part of the panel. The small square at the lower left shows yoke and rudder. Switches, breakers, heating and the fuel selector are for looks and say "not simulated".
 
 **Radios.** The upper frequency is active, the lower one is standby, and the arrows swap them. The outer ring of the knob changes the MHz of the
 standby frequency and the center the kHz. Or select the standby frequency, type a new one and press Enter. "Ident" plays the Morse
 identifier. NAV 1 / NAV 2 below "DME" selects the receiver for the distance. The knob on a course indicator sets its course.
 
-**Autopilot.** AP switches it on and FD shows only the flight director bars. HDG follows the magenta bug, NAV and APR the course on the indicator of the
+**Autopilot.** AP switches it on and FD shows only the flight director bars. HDG follows the magenta bug, which the right knob of the heading indicator sets. NAV and APR the course on the indicator of the
 selected receiver, BC the back course (leave the front course set). ALT holds the altitude and VS a vertical speed, which UP and DN change. To climb: select the
 altitude, press VS, press UP. The display shows active modes above and armed modes below. It has no control of the power: keep the airspeed yourself.
+
+**Heading indicator.** It drifts, as in the airplane. The 3D cockpit has no compass: to realign it, switch to the 2D panel, fly straight and level, and set it to the compass readout there.
 
 **View outside.** Beside the 2D panel it looks straight ahead, and "Window" hides or shows it. The view and the 3D cockpit need WebGL 2, which every current browser has.
 
@@ -115,6 +118,14 @@ run it again: it goes on where it was. Photographs already in `public/scenery` a
 
 `config/scenery.json` sets the area, the distance from a runway within which the ground is sharper, and the size of the photographs.
 
+## Rebuild the cabin
+
+```sh
+npm run cockpit:build   # tools/cockpit -> public/cockpit/v1, about 40 seconds. "-- --quick" is faster and coarser, for trying out
+```
+
+The same code gives the same bytes. It is needed after a change to the panel layout too, and the tests say so.
+
 ## Move to a new FAA cycle (every 28 days)
 
 ```sh
@@ -158,6 +169,7 @@ data/overrides/       procedures transcribed from charts by hand
 data/reports/         build report and comparison with the charts (generated)
 public/navdata/v1/    the navigation files that the simulator loads (generated)
 public/scenery/v1/    heights and photographs that the simulator loads (generated)
+public/cockpit/v1/    the cabin that the simulator loads (generated)
 data/scenery.lock.json   address, SHA-256 and size of every USGS file
 src/units/            unit types and angle conventions
 src/geo/              WGS 84 geodesics and local coordinates
@@ -176,6 +188,7 @@ src/app/              the page: 2D panel, mouse and fingers in the 3D cockpit, k
 site/                 progress website
 tools/pipeline/       fetch, extract, build, verify
 tools/scenery/        USGS download, fit of the ground, scenery build
+tools/cockpit/        shapes of the cabin, and the daylight on them
 tools/flight/         test pilots, coupled flights, performance and approach report
 tools/reference/      records the native JSBSim reference
 tests/unit, tests/data, tests/sim   tests of the parts, of the complete data, and of the flight

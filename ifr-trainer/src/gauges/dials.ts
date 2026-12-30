@@ -1,11 +1,8 @@
 import { BALL_LIMIT_DEG, STANDARD_RATE_DEG_SEC, type SixPackReading } from "../instruments/sixPack.ts";
 import type { Annunciations } from "../autopilot/autopilot.ts";
-import { headingText } from "../autopilot/selectors.ts";
 import { timerText } from "../instruments/timer.ts";
 import { AIRSPEED_LIMITS_KT, MAX_RPM } from "../sim/aircraft.ts";
-import {
-  arc, BLACK, disc, GREEN, MAGENTA, needle, ORANGE, point, polygon, RED, rotated, scale, text, tick, WHITE, YELLOW, type Dial,
-} from "./gauge.ts";
+import { arc, BLACK, disc, GREEN, MAGENTA, needle, NUMERALS, ORANGE, point, polygon, RED, rotated, scale, SMALL_NUMERALS, text, tick, WHITE, YELLOW, type Dial } from "./gauge.ts";
 
 const clamp = (v: number, limit: number): number => Math.min(limit, Math.max(-limit, v));
 
@@ -19,7 +16,7 @@ export const airspeedDial: Dial<SixPackReading> = {
     arc(ctx, airspeedAngle(v.normalOperating), airspeedAngle(v.neverExceed), 88, 7, YELLOW);
     for (let kt = 40; kt <= 200; kt += 5) tick(ctx, airspeedAngle(kt), 92, kt % 10 ? 84 : 78, kt % 10 ? 1.4 : 2.4);
     tick(ctx, airspeedAngle(v.neverExceed), 93, 74, 4, RED);
-    for (let kt = 40; kt <= 200; kt += 20) text(ctx, String(kt), ...point(airspeedAngle(kt), 62), 15);
+    for (let kt = 40; kt <= 200; kt += 20) text(ctx, String(kt), ...point(airspeedAngle(kt), 61), NUMERALS);
     text(ctx, "AIRSPEED", 0, -26, 8.5);
     text(ctx, "KNOTS", 0, 30, 8.5);
   },
@@ -53,7 +50,7 @@ export const attitudeDial: Dial<Pick<SixPackReading, "pitchDeg" | "rollDeg"> & {
         const half = deg % 10 ? 9 : 19, at = y - deg * PITCH_UNITS_PER_DEG;
         if (Math.abs(at) > 58) continue;
         ctx.fillRect(-half, at - 0.7, half * 2, 1.4);
-        if (deg % 10 === 0) for (const side of [-1, 1]) text(ctx, String(Math.abs(deg)), side * 28, at, 9);
+        if (deg % 10 === 0) for (const side of [-1, 1]) text(ctx, String(Math.abs(deg)), side * 29, at, 11);
       }
       // Bank scale, fixed to the horizon.
       arc(ctx, -90, 90, 76, 1.2, WHITE);
@@ -163,7 +160,7 @@ export const headingDial: Dial<Pick<SixPackReading, "headingIndicated"> & { read
       for (let deg = 0; deg < 360; deg += 5) tick(ctx, deg, 88, deg % 10 ? 81 : 75, deg % 10 ? 1.4 : 2.2);
       for (let deg = 0; deg < 360; deg += 30) {
         const label = { 0: "N", 90: "E", 180: "S", 270: "W" }[deg] ?? String(deg / 10);
-        rotated(ctx, deg, () => text(ctx, label, 0, -61, deg % 90 ? 15 : 19));
+        rotated(ctx, deg, () => text(ctx, label, 0, -61, deg % 90 ? NUMERALS : 20));
       }
       // The bug sits on the edge of the card and turns with it.
       rotated(ctx, r.headingBug, () => polygon(ctx, [[-9, -93], [9, -93], [9, -82], [4.5, -82], [0, -87], [-4.5, -82], [-9, -82]], MAGENTA));
@@ -189,7 +186,7 @@ export const verticalSpeedDial: Dial<SixPackReading> = {
       tick(ctx, verticalSpeedAngle(fpm) - 90, 92, major ? 77 : 84, major ? 2.6 : 1.4);
     }
     for (const fpm of [0, 500, 1000, 1500, 2000]) {
-      for (const side of fpm ? [-1, 1] : [1]) text(ctx, String(fpm / 100), ...point(verticalSpeedAngle(side * fpm) - 90, 63), 15);
+      for (const side of fpm ? [-1, 1] : [1]) text(ctx, String(fpm / 100), ...point(verticalSpeedAngle(side * fpm) - 90, 62), NUMERALS);
     }
     text(ctx, "VERTICAL SPEED", 12, -26, 7.5);
     text(ctx, "100 FT PER MIN", 12, 28, 7);
@@ -207,7 +204,7 @@ export const tachometerDial: Dial<number> = {
   shows: (rpm) => [rpm],
   face(ctx) {
     for (let rpm = 0; rpm <= 3500; rpm += 100) tick(ctx, rpmAngle(rpm), 92, rpm % 500 ? 85 : 77, rpm % 500 ? 1.4 : 2.6);
-    for (let rpm = 0; rpm <= 3500; rpm += 500) text(ctx, String(rpm / 100), ...point(rpmAngle(rpm), 62), 17);
+    for (let rpm = 0; rpm <= 3500; rpm += 500) text(ctx, String(rpm / 100), ...point(rpmAngle(rpm), 62), NUMERALS);
     tick(ctx, rpmAngle(MAX_RPM), 93, 74, 5, RED);
     text(ctx, "RPM x 100", 0, 38, 10);
   },
@@ -217,65 +214,65 @@ export const tachometerDial: Dial<number> = {
   },
 };
 
-/** Both tanks. The scale is linear, and ends just above a full tank. */
+/** Two instruments in one case, each on its own half, so that their needles never cross. Made for the small cases: with large letters. */
+interface Half<T> { readonly name: string; readonly from: number; readonly to: number; readonly tick: number; readonly numbers: readonly (readonly [value: number, text: string])[]; readonly read: (value: T) => number; readonly low?: string }
+function twinDial<T>(title: string, unit: string, left: Half<T>, right: Half<T>): Dial<T> {
+  const halves = [[-1, left], [1, right]] as const, angle = (h: Half<T>): ((v: number) => number) => scale([[h.from, 142], [h.to, 24]]);
+  return {
+    shows: (value) => halves.map(([, h]) => angle(h)(h.read(value)) * 2),
+    face(ctx) {
+      for (const [side, h] of halves) {
+        const at = angle(h), count = Math.round((h.to - h.from) / h.tick);
+        for (let i = 0; i <= count; i++) {
+          const v = h.from + i * h.tick, major = h.numbers.some(([n]) => n === v);
+          tick(ctx, side * at(v), 94, major ? 76 : 84, major ? 4 : 2.4, i === 0 && h.low ? h.low : WHITE);
+        }
+        for (const [v, name] of h.numbers) text(ctx, name, ...point(side * at(v), 58), SMALL_NUMERALS);
+        text(ctx, h.name, side * (h.name.length > 1 ? 16 : 13), -78, h.name.length > 1 ? 13 : 15, WHITE, 700);
+      }
+      text(ctx, title, 0, 62, 16, WHITE, 700);
+      text(ctx, unit, 0, 80, 12);
+    },
+    hands(ctx, value) {
+      for (const [side, h] of halves) needle(ctx, side * angle(h)(h.read(value)), 74, 8);
+      disc(ctx, 14, "#2c2f32");
+    },
+  };
+}
+const numbered = (...values: readonly number[]): Half<unknown>["numbers"] => values.map((v) => [v, String(v)]);
+
+/** Both tanks. The scale ends just above a full tank. */
 export interface FuelReading { readonly leftGallons: number; readonly rightGallons: number }
-const FUEL_SCALE_GALLONS = 32;
-const fuelAngle = scale([[0, 140], [FUEL_SCALE_GALLONS, 20]]);
-export const fuelDial: Dial<FuelReading> = {
-  shows: (r) => [r.leftGallons * 20, r.rightGallons * 20],
-  face(ctx) {
-    for (const side of [-1, 1]) {
-      for (let gallons = 0; gallons <= 30; gallons += 5) tick(ctx, side * fuelAngle(gallons), 92, gallons % 10 ? 84 : 77, gallons % 10 ? 1.6 : 2.6, gallons ? WHITE : RED);
-      for (const gallons of [0, 10, 20, 30]) text(ctx, String(gallons), ...point(side * fuelAngle(gallons), 63), 15);
-      text(ctx, side < 0 ? "L" : "R", side * 9, -70, 13, WHITE, 700);
-    }
-    text(ctx, "FUEL", 0, 62, 9);
-    text(ctx, "US GALLONS", 0, 74, 8);
-  },
-  hands(ctx, r) {
-    // Each needle stays on its own half, so they never cross.
-    for (const [side, gallons] of [[-1, r.leftGallons], [1, r.rightGallons]] as const) needle(ctx, side * fuelAngle(gallons), 74, 6);
-    disc(ctx, 13, "#2c2f32");
-  },
-};
+const tank = (name: string, read: (r: FuelReading) => number): Half<FuelReading> => ({ name, from: 0, to: 30, tick: 5, numbers: numbered(0, 10, 20, 30), low: RED, read });
+export const fuelDial = twinDial<FuelReading>("FUEL", "US GAL", tank("L", (r) => r.leftGallons), tank("R", (r) => r.rightGallons));
+/** Exhaust gas temperature and fuel flow, to set the mixture. */
+export interface ExhaustReading { readonly exhaustF: number; readonly fuelFlowGph: number }
+export const exhaustDial = twinDial<ExhaustReading>("ENGINE", "\u00B0F x 100    GPH",
+  { name: "EGT", from: 1000, to: 1600, tick: 50, numbers: [[1000, "10"], [1200, "12"], [1400, "14"], [1600, "16"]], read: (r) => r.exhaustF },
+  { name: "FF", from: 0, to: 18, tick: 3, numbers: numbered(0, 6, 12, 18), read: (r) => r.fuelFlowGph });
+export interface OilReading { readonly oilF: number; readonly oilPsi: number }
+export const oilDial = twinDial<OilReading>("OIL", "\u00B0F          PSI",
+  { name: "T", from: 50, to: 250, tick: 25, numbers: numbered(50, 150, 250), read: (r) => r.oilF },
+  { name: "P", from: 0, to: 120, tick: 20, numbers: numbered(0, 40, 80, 120), read: (r) => r.oilPsi });
 
 /** Elapsed time. Long hand: seconds. Short hand: minutes. */
 export const timerDial: Dial<number> = {
   shows: (sec) => [timerText(sec)],
   face(ctx) {
-    for (let i = 0; i < 60; i++) tick(ctx, i * 6, 92, i % 5 ? 85 : 77, i % 5 ? 1.3 : 2.6);
-    for (let i = 10; i <= 60; i += 10) text(ctx, String(i), ...point(i * 6, 64), 16);
-    text(ctx, "TIMER", 0, -28, 8.5);
+    for (let i = 0; i < 60; i++) tick(ctx, i * 6, 94, i % 5 ? 87 : 77, i % 5 ? 2 : 4);
+    for (let i = 15; i <= 60; i += 15) if (i !== 30) text(ctx, String(i), ...point(i * 6, 60), 20);
+    text(ctx, "TIMER", 0, -34, 15, WHITE, 700);
   },
   hands(ctx, sec) {
-    ctx.fillStyle = "#1d2022";
-    ctx.fillRect(-25, 21, 50, 18);
-    ctx.strokeStyle = "#8b9094";
-    ctx.lineWidth = 0.8;
-    ctx.strokeRect(-25, 21, 50, 18);
-    text(ctx, timerText(sec), 0, 30.6, 14);
     const whole = Math.floor(sec + 1e-6);
-    needle(ctx, (whole / 3600) * 360, 48, 8);
-    needle(ctx, (whole % 60) * 6, 82, 3.5);
-    disc(ctx, 7, "#2c2f32");
-  },
-};
-
-/** A magnetic compass with a card that turns behind the lubber line. The card is hidden while a real compass would swing. */
-export const compassDial: Dial<number | null> = {
-  shows: (heading) => [heading === null ? null : heading * 10],
-  face(ctx) {
-    text(ctx, "COMPASS", 0, 30, 8.5);
-  },
-  hands(ctx, heading) {
-    if (heading === null) text(ctx, "---", 0, -2, 26);
-    else {
-      rotated(ctx, -heading, () => {
-        for (let deg = 0; deg < 360; deg += 5) tick(ctx, deg, 90, deg % 10 ? 83 : 77, deg % 10 ? 1.4 : 2.2);
-        for (let deg = 0; deg < 360; deg += 30) rotated(ctx, deg, () => text(ctx, { 0: "N", 90: "E", 180: "S", 270: "W" }[deg] ?? String(deg / 10), 0, -62, deg % 90 ? 15 : 19));
-      });
-      text(ctx, headingText(heading), 0, -2, 26);
-    }
-    polygon(ctx, [[0, -80], [-5, -96], [5, -96]], ORANGE);
+    needle(ctx, (whole / 3600) * 360, 44, 11);
+    needle(ctx, (whole % 60) * 6, 84, 5);
+    disc(ctx, 9, "#2c2f32");
+    ctx.fillStyle = "#1d2022";
+    ctx.fillRect(-46, 28, 92, 34);
+    ctx.strokeStyle = "#8b9094";
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(-46, 28, 92, 34);
+    text(ctx, timerText(sec), 0, 46, 27);
   },
 };

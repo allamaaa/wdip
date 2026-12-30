@@ -3,7 +3,7 @@
  * x to the right, y up and z to the rear.
  */
 import { DEG } from "../units/angles.ts";
-import { AREAS, edges, type AreaName, type Rect, type Sight } from "./layout.ts";
+import { AREAS, edges, MIDDLE_X, PLACES, type AreaName, type Rect, type Sight } from "./layout.ts";
 
 export type Point = readonly [x: number, y: number, z: number];
 export interface Viewport { readonly width: number; readonly height: number }
@@ -17,19 +17,19 @@ export interface Camera {
   readonly highDeg: number;
 }
 
-/** The upper edge of the instruments, straight ahead of the pilot. The panel leans forward, so that it faces the eye. */
-export const PANEL_AT: Point = [0, -95, -580];
-export const PANEL_TILT_DEG = 8;
-const TILT = PANEL_TILT_DEG * DEG;
+/**
+ * The pilot's eye in the axes of the airframe model: millimeters, x to the right of the plane of symmetry, y up, z to the rear. It is 15 cm nearer to the
+ * panel than in the aircraft that was the model, so that the instruments can be read on a screen.
+ */
+export const EYE_AT: Point = [-MIDDLE_X, 460, 919];
+/** The face of the panel, and its upper edge, in the axes of the airframe. The panel stands upright. */
+export const FACE_Z = 359, PANEL_TOP_Y = 367;
+export const PANEL_AT: Point = [0, PANEL_TOP_Y - EYE_AT[1], FACE_Z - EYE_AT[2]];
 
 /** A point on the panel, at this height above its face, in cockpit axes. */
-export const onPanel = (x: number, y: number, height = 0): Point =>
-  [PANEL_AT[0] + x, PANEL_AT[1] - y * Math.cos(TILT) + height * Math.sin(TILT), PANEL_AT[2] + y * Math.sin(TILT) + height * Math.cos(TILT)];
+export const onPanel = (x: number, y: number, height = 0): Point => [PANEL_AT[0] + x, PANEL_AT[1] - y, PANEL_AT[2] + height];
 /** The reverse of {@link onPanel}: x, y and the height above the face. */
-function toPanel([x, y, z]: Point): Point {
-  const up = y - PANEL_AT[1], aft = z - PANEL_AT[2];
-  return [x - PANEL_AT[0], -up * Math.cos(TILT) + aft * Math.sin(TILT), up * Math.sin(TILT) + aft * Math.cos(TILT)];
-}
+const toPanel = ([x, y, z]: Point): Point => [x - PANEL_AT[0], PANEL_AT[1] - y, z - PANEL_AT[2]];
 
 // --- Views -------------------------------------------------------------------------------------------------------------
 
@@ -62,12 +62,29 @@ function pilotView({ width, height }: Viewport): Camera {
   return { at: [0, 0, 0], yawDeg, pitchDeg: Math.atan2(y, ahead) / DEG - 0.4 + highDeg / 2, highDeg };
 }
 
+/** The levers are seen from above: they stand out so far that from the front they would hide their own names. */
+const LEVERS = { pitchDeg: -24, distanceMm: 540 };
+/** What this view must show: the corners of the area, and the levers where they stand out farthest. */
+export const LEVER_POINTS: readonly Point[] = [
+  ...(["left", "right"] as const).flatMap((side) => (["top", "bottom"] as const).map((end) => onPanel(edges(AREAS.levers)[side], edges(AREAS.levers)[end]))),
+  ...PLACES.flatMap((p) => (p.kind === "lever" && p.id !== "trim" ? [-1, 1].flatMap((s) => [onPanel(p.x + s * p.w / 2, p.y, p.height), onPanel(p.x, p.y + s * p.h / 2, p.height)]) : [])),
+];
+function leversView({ width, height }: Viewport, { x, y, zoom }: { readonly x: number; readonly y: number; readonly zoom: number }): Camera {
+  const { pitchDeg, distanceMm } = LEVERS, [sin, cos] = [Math.sin(pitchDeg * DEG), Math.cos(pitchDeg * DEG)], area = AREAS.levers, middle = onPanel(area.x, area.y);
+  const from = (mx: number, my: number): Point => [middle[0] + mx, middle[1] - my - sin * distanceMm, middle[2] + cos * distanceMm], eye = from(0, 0);
+  const half = Math.max(...LEVER_POINTS.map((p) => {
+    const [dx, dy, dz] = [p[0] - eye[0], p[1] - eye[1], p[2] - eye[2]], ahead = dy * sin - dz * cos, up = dy * cos + dz * sin;
+    return Math.max(Math.abs(up), Math.abs(dx) * height / width) / ahead;
+  }));
+  return { at: from(x, y), yawDeg: 0, pitchDeg, highDeg: 2 * atan(half * 1.02 / zoom) };
+}
+
 /** How many pixels a millimeter on the panel gets when this area fills the picture. */
 export const areaScale = (area: Rect, { width, height }: Viewport): number => Math.min(width / area.w, height / area.h);
 /** Below this scale the whole panel is too small to read, and the views show its parts instead: a gauge has 138 pixels. */
 const READABLE_SCALE = 1.6;
 export const viewsFor = (viewport: Viewport): readonly ViewName[] =>
-  (areaScale(AREAS.panel, viewport) >= READABLE_SCALE ? ["pilot", "panel"] : ["pilot", "instruments", "radios", "levers"]);
+  (areaScale(AREAS.panel, viewport) >= READABLE_SCALE ? ["pilot", "panel", "levers"] : ["pilot", "instruments", "radios", "levers"]);
 
 const START = { yawDeg: 0, pitchDeg: 0, x: 0, y: 0, zoom: 1 };
 export class Head {
@@ -155,8 +172,9 @@ export class Head {
       const v = pilotView(viewport);
       return { ...v, yawDeg: v.yawDeg + m.yawDeg, pitchDeg: v.pitchDeg + m.pitchDeg, highDeg: 2 * atan(tan(v.highDeg / 2) / m.zoom) };
     }
+    if (this.#view === "levers") return leversView(viewport, m);
     const area = AREAS[this.#view], half = viewport.height / (areaScale(area, viewport) * m.zoom) / 2, distance = Math.min(FARTHEST_MM, half / tan(FRONT_HIGH_DEG / 2));
-    return { at: onPanel(area.x + m.x, area.y + m.y, distance), yawDeg: 0, pitchDeg: -PANEL_TILT_DEG, highDeg: 2 * atan(half / distance) };
+    return { at: onPanel(area.x + m.x, area.y + m.y, distance), yawDeg: 0, pitchDeg: 0, highDeg: 2 * atan(half / distance) };
   }
 }
 

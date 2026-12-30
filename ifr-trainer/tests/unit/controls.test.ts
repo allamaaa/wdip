@@ -1,3 +1,4 @@
+import { HandSpeed } from "../../src/app/knob.ts";
 import { describe, expect, test } from "vitest";
 import { ACTIONS, assignKey, DEFAULT_KEYS, keyLabel, parseKeyMap } from "../../src/app/keys.ts";
 import { scale } from "../../src/gauges/gauge.ts";
@@ -93,6 +94,11 @@ describe("key map", () => {
     expect(map).toMatchObject({ brakes: "KeyZ", controlWheelSteering: "KeyX" });
     expect(new Set(Object.values(map)).size).toBe(ACTIONS.length);
   });
+});
+
+test("a knob for degrees takes larger steps while the hand is quick, and single ones after a rest", () => {
+  const hand = new HandSpeed();
+  expect([[1, 1000], [1, 1200], [1, 1230], [-1, 1240], [2, 1260], [1, 1500]].map(([n, ms]) => hand.steps(n!, ms!))).toEqual([1, 1, 2, -5, 10, 1]);
 });
 
 test("a dial scale interpolates and stops at its ends", () => {

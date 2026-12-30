@@ -12,7 +12,7 @@ const PLACE = latLon(47.95, -97.18);
 const level: Sensors = {
   staticPressurePsf: PSF(90812), totalPressurePsf: PSF(92442), pitchDeg: 0, rollDeg: 0, headingTrue: degTrue(90),
   rollRateDegSec: 0, pitchRateDegSec: 0, yawRateDegSec: 0, specificForceRightG: 0, specificForceDownG: -1,
-  engineRpm: 2300, fuelLeftLb: 100, fuelRightLb: 100, flapsDeg: 0, pitchTrim: 0,
+  engineRpm: 2300, exhaustF: 1300, fuelFlowGph: 8, oilF: 150, oilPsi: 65, fuelLeftLb: 100, fuelRightLb: 100, flapsDeg: 0, pitchTrim: 0,
 };
 const run = (pack: SixPack, seconds: number, at: (t: number) => Sensors, place: (t: number) => typeof PLACE = () => PLACE): void => {
   for (let i = 1; i <= Math.round(seconds / STEP); i++) pack.update(at(i * STEP), place(i * STEP), STEP);

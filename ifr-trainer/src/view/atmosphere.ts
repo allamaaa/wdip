@@ -19,11 +19,11 @@ export function inHaze<M extends Material>(material: M): M {
   return material;
 }
 
-/** Sphere around the camera, drawn behind everything else. */
+/** Sphere around the camera, drawn before the ground, which hides it although it is farther away. The cockpit is already there, and stays. */
 export function sky(): { readonly mesh: Mesh; readonly up: Vector3 } {
   const up = new Vector3(0, 1, 0);
   const mesh = new Mesh(new SphereGeometry(100, 48, 32), new ShaderMaterial({
-    side: BackSide, depthTest: false, depthWrite: false,
+    side: BackSide, depthWrite: false,
     uniforms: { up: { value: up }, horizon: { value: HORIZON }, zenith: { value: ZENITH } },
     vertexShader: "varying vec3 vDirection; void main() { vDirection = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
     fragmentShader: /* glsl */ `

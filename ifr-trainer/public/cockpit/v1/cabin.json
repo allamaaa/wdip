@@ -1,0 +1,284 @@
+{
+ "version": 1,
+ "madeFrom": "604ebf894c9155fd060b7d157cdbb2486a2773144d97ae5b2e0a90a45ede3026",
+ "bytes": 2066004,
+ "panelLight": [
+  0.3907,
+  0.3888,
+  0.3827
+ ],
+ "meshes": [
+  {
+   "group": "cabin",
+   "material": "trim",
+   "vertices": 16755,
+   "triangles": 27430,
+   "from": [
+    -565.548,
+    -570,
+    60
+   ],
+   "size": [
+    1131.096,
+    1329.991,
+    2310
+   ],
+   "offset": 0
+  },
+  {
+   "group": "cabin",
+   "material": "trim",
+   "vertices": 3259,
+   "triangles": 4670,
+   "from": [
+    -537.651,
+    -520,
+    1213.5
+   ],
+   "size": [
+    1075.302,
+    1172.574,
+    1138.9
+   ],
+   "offset": 432660
+  },
+  {
+   "group": "cabin",
+   "material": "fabric",
+   "vertices": 1654,
+   "triangles": 2492,
+   "from": [
+    -536.96,
+    -439.536,
+    393.027
+   ],
+   "size": [
+    1073.92,
+    566.248,
+    1158.814
+   ],
+   "offset": 512824
+  },
+  {
+   "group": "cabin",
+   "material": "fabric",
+   "vertices": 8326,
+   "triangles": 14240,
+   "from": [
+    -470.636,
+    -412.324,
+    998.595
+   ],
+   "size": [
+    941.272,
+    902.324,
+    1289.483
+   ],
+   "offset": 554240
+  },
+  {
+   "group": "cabin",
+   "material": "carpet",
+   "vertices": 1238,
+   "triangles": 2324,
+   "from": [
+    -503.778,
+    -551,
+    60
+   ],
+   "size": [
+    1007.556,
+    71,
+    2310
+   ],
+   "offset": 772896
+  },
+  {
+   "group": "cabin",
+   "material": "plastic",
+   "vertices": 21412,
+   "triangles": 29510,
+   "from": [
+    -561.739,
+    -560,
+    -331.59
+   ],
+   "size": [
+    1123.478,
+    1277.422,
+    2635.143
+   ],
+   "offset": 806648
+  },
+  {
+   "group": "cabin",
+   "material": "plastic",
+   "vertices": 2334,
+   "triangles": 3280,
+   "from": [
+    -5200.307,
+    143.5,
+    1044.26
+   ],
+   "size": [
+    10400.613,
+    583.906,
+    1283.68
+   ],
+   "offset": 1326300
+  },
+  {
+   "group": "cabin",
+   "material": "panel",
+   "vertices": 1239,
+   "triangles": 2304,
+   "from": [
+    -532.916,
+    20,
+    359
+   ],
+   "size": [
+    1065.832,
+    348.999,
+    0.001
+   ],
+   "offset": 1383324
+  },
+  {
+   "group": "cabin",
+   "material": "metal",
+   "vertices": 16356,
+   "triangles": 16920,
+   "from": [
+    -538.004,
+    -563.83,
+    284.144
+   ],
+   "size": [
+    1076.008,
+    1252.331,
+    1285.856
+   ],
+   "offset": 1416972
+  },
+  {
+   "group": "cabin",
+   "material": "metal",
+   "vertices": 4144,
+   "triangles": 4960,
+   "from": [
+    -537.387,
+    -535,
+    1035
+   ],
+   "size": [
+    1074.773,
+    1211.043,
+    570.932
+   ],
+   "offset": 1780188
+  },
+  {
+   "group": "cabin",
+   "material": "paint",
+   "vertices": 3587,
+   "triangles": 6176,
+   "from": [
+    -5500,
+    -417.816,
+    -1092
+   ],
+   "size": [
+    11000,
+    1307.232,
+    3305.403
+   ],
+   "offset": 1876252
+  },
+  {
+   "group": "cabin",
+   "material": "lamp",
+   "vertices": 74,
+   "triangles": 96,
+   "from": [
+    -25.8,
+    675.805,
+    934.2
+   ],
+   "size": [
+    51.6,
+    4.5,
+    51.6
+   ],
+   "offset": 1970700
+  },
+  {
+   "group": "cabin",
+   "material": "lamp",
+   "vertices": 148,
+   "triangles": 192,
+   "from": [
+    -25.8,
+    635.778,
+    1111.08
+   ],
+   "size": [
+    51.6,
+    29.897,
+    274.72
+   ],
+   "offset": 1972460
+  },
+  {
+   "group": "yoke",
+   "material": "plastic",
+   "vertices": 2509,
+   "triangles": 3996,
+   "from": [
+    -146.721,
+    -79.423,
+    84
+   ],
+   "size": [
+    293.443,
+    152.894,
+    78.5
+   ],
+   "offset": 1975980
+  },
+  {
+   "group": "yoke",
+   "material": "metal",
+   "vertices": 74,
+   "triangles": 72,
+   "from": [
+    -12.389,
+    -12.489,
+    -230
+   ],
+   "size": [
+    24.778,
+    24.979,
+    336
+   ],
+   "offset": 2040100
+  },
+  {
+   "group": "propeller",
+   "material": "paint",
+   "vertices": 957,
+   "triangles": 1496,
+   "from": [
+    -150,
+    -935,
+    -1310
+   ],
+   "size": [
+    300,
+    1930,
+    216
+   ],
+   "offset": 2041716
+  }
+ ]
+}

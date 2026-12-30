@@ -40,8 +40,9 @@ describe("what a change leaves as it is", () => {
       const before = numbers(s);
       await s.reposition(change);
       const after = numbers(s);
-      // Not states but forces: the rate of change of the angle of attack starts anew, and the throttle is moving. They are compared more loosely.
-      const loose = new Set(["loadFactorG", "specificForceDownG", "specificForceRightG", "powerHp"]);
+      // Not states but results of the moment: the rate of change of the angle of attack starts anew, and power and fuel flow follow the moving throttle. They are
+      // compared more loosely.
+      const loose = new Set(["loadFactorG", "specificForceDownG", "specificForceRightG", "powerHp", "fuelFlowGph"]);
       for (const [name, value] of Object.entries(before)) expect(Math.abs(after[name]! - value), name).toBeLessThan(loose.has(name) ? 0.02 : 1e-6 * Math.max(1, Math.abs(value)));
     }
     s.end();

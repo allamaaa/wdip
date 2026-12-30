@@ -1,11 +1,5 @@
-/** The heading and altitude selectors of the autopilot panel: what a typed entry and a turn of a knob mean. */
+/** Heading and altitude as the autopilot panel shows them, and what a typed altitude means. */
 import { MAX_SELECTED_FT } from "./autopilot.ts";
-
-/** Null unless the text is a whole heading from 0 to 360. */
-export function parseHeading(text: string): number | null {
-  const s = text.trim();
-  return /^\d{1,3}$/.test(s) && Number(s) <= 360 ? Number(s) : null;
-}
 
 /** Null unless the text is an altitude in whole hundreds of feet that can be selected. Rounding it silently would select another altitude. */
 export function parseAltitude(text: string): number | null {

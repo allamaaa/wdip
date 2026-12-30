@@ -81,6 +81,10 @@ export interface Sensors {
   readonly specificForceRightG: number;
   readonly specificForceDownG: number;
   readonly engineRpm: number;
+  readonly exhaustF: number;
+  readonly fuelFlowGph: number;
+  readonly oilF: number;
+  readonly oilPsi: number;
   readonly fuelLeftLb: number;
   readonly fuelRightLb: number;
   readonly flapsDeg: number;
@@ -463,6 +467,10 @@ export class FlightModel {
         specificForceRightG: get("accelerations/a-pilot-y-ft_sec2") / G_FPS2,
         specificForceDownG: get("accelerations/a-pilot-z-ft_sec2") / G_FPS2,
         engineRpm: get("propulsion/engine/engine-rpm"),
+        exhaustF: get("propulsion/engine/egt-degF"),
+        fuelFlowGph: get("propulsion/engine/fuel-flow-rate-gph"),
+        oilF: get("propulsion/engine/oil-temperature-degF"),
+        oilPsi: get("propulsion/engine/oil-pressure-psi"),
         fuelLeftLb: get("propulsion/tank/contents-lbs"),
         fuelRightLb: get("propulsion/tank[1]/contents-lbs"),
         flapsDeg: get("fcs/flap-pos-deg"),

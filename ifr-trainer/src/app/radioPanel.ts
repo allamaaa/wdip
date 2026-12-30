@@ -25,8 +25,8 @@ class Tuner {
     box.append(outerButton, innerButton);
     this.element.append(create("h2", "", title), ...(extra ? [extra] : []), readouts, swapButton, box);
     swapButton.addEventListener("click", swap.press);
-    makeKnob(outerButton, outer.turn);
-    makeKnob(innerButton, inner.turn);
+    makeKnob(outerButton, outer);
+    makeKnob(innerButton, inner);
   }
 
   draw(r: StackReading): void {

@@ -1,7 +1,7 @@
 /** The 2D panel: gauges, radios, autopilot and levers as parts of the page. It also serves keyboards and screen readers. */
 import { headingText } from "../autopilot/selectors.ts";
 import type { AutopilotLights } from "../cockpit/annunciator.ts";
-import type { KnobId, PanelControls } from "../cockpit/controls.ts";
+import { trimText, type KnobId, type PanelControls } from "../cockpit/controls.ts";
 import type { StackReading } from "../cockpit/faces.ts";
 import { DIALS, type GaugeValues } from "../cockpit/reading.ts";
 import { Gauge, type Dial } from "../gauges/gauge.ts";
@@ -36,7 +36,7 @@ export class FlatPanel {
     element("gauges", HTMLDivElement).append(...this.#radios.elements, this.#autopilot.element);
     for (const [id, knob] of Object.entries(KNOBS)) {
       button(id).setAttribute("aria-label", controls.knobs[knob].label);
-      makeKnob(button(id), controls.knobs[knob].turn);
+      makeKnob(button(id), controls.knobs[knob]);
     }
     for (const [id, press] of [["timer-start", "timerStart"], ["timer-reset", "timerReset"]] as const) button(id).addEventListener("click", controls.buttons[press].press);
     const { throttle, mixture, trim, flaps } = controls.levers;
@@ -57,7 +57,8 @@ export class FlatPanel {
     for (const { id, gauge } of this.#gauges) gauge.draw(values[id]);
     this.#radios.draw(stack);
     this.#autopilot.draw(lights);
-    show("compass", values.compass === null ? "---" : headingText(values.compass));
+    const { compass } = s.instruments();
+    show("compass", compass === null ? "---" : headingText(compass));
     show("timer", timerText(values.timer));
     show("timer-start", s.timer.running ? "Stop" : "Start");
     this.#set("mixture", c.mixture);
@@ -65,8 +66,7 @@ export class FlatPanel {
     this.#set("throttle", c.throttle);
     show("throttle-value", `${Math.round(c.throttle * 100)}%`);
     show("mixture-value", `${Math.round(c.mixture * 100)}%`);
-    const trim = Math.round(c.pitchTrim * 100);
-    show("trim-value", trim === 0 ? "0" : `${Math.abs(trim)} ${trim > 0 ? "nose up" : "nose down"}`);
+    show("trim-value", trimText(c.pitchTrim));
     show("flap-value", `${Math.round(s.state.sensors.flapsDeg)}\u00B0`);
     this.#flaps.forEach((b, i) => b.setAttribute("aria-pressed", String(FLAP_DETENTS_DEG[i] === c.flapsDeg)));
     show("fuel-left", values.fuel.leftGallons.toFixed(0));

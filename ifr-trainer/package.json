@@ -21,6 +21,7 @@
     "data:build": "node tools/pipeline/cli.ts build",
     "data:verify": "node tools/pipeline/cli.ts verify",
     "data:update": "npm run data:fetch && npm run data:extract && npm run data:build && npm run data:verify",
+    "cockpit:build": "node tools/cockpit/build.ts",
     "scenery:fetch": "node --use-env-proxy tools/scenery/cli.ts fetch",
     "scenery:build": "node tools/scenery/cli.ts build",
     "scenery:verify": "node tools/scenery/cli.ts verify"

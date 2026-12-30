@@ -1,6 +1,6 @@
 import type { NavReading } from "../nav/radios.ts";
 import type { DegMag } from "../units/angles.ts";
-import { arc, ORANGE, polygon, RED, rotated, text, tick, WHITE, type Context, type Dial } from "./gauge.ts";
+import { arc, NUMERALS, ORANGE, polygon, RED, rotated, text, tick, WHITE, type Context, type Dial } from "./gauge.ts";
 
 export interface NavIndicator { readonly reading: NavReading; readonly obs: DegMag }
 
@@ -43,7 +43,7 @@ export const navDial = (name: string, hasGlideslope: boolean): Dial<NavIndicator
   hands(ctx, { reading: r, obs }) {
     rotated(ctx, -obs, () => {
       for (let deg = 0; deg < 360; deg += 5) tick(ctx, deg, 86, deg % 10 ? 81 : 77, deg % 10 ? 1.3 : 2);
-      for (let deg = 0; deg < 360; deg += 30) rotated(ctx, deg, () => text(ctx, deg ? String(deg / 10) : "N", 0, -67, 13));
+      for (let deg = 0; deg < 360; deg += 30) rotated(ctx, deg, () => text(ctx, deg ? String(deg / 10) : "N", 0, -65, NUMERALS));
     });
     if (r.toFrom) {
       const up = r.toFrom === "to" ? -1 : 1;

@@ -13,6 +13,8 @@ export interface Dial<T> {
   shows(value: T): readonly (number | string | null)[];
 }
 
+/** Height of the numbers on a scale, for a dial with a radius of 100. The small cases have larger ones. */
+export const NUMERALS = 17, SMALL_NUMERALS = 19;
 export const WHITE = "#f2f2ee", BLACK = "#0d0e0f", ORANGE = "#ff9a2e", GREEN = "#2fa84f", YELLOW = "#f0c52b", RED = "#dc3a2f";
 /** Everything that the autopilot commands: flight director bars and heading bug. */
 export const MAGENTA = "#ff5cf0";

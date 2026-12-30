@@ -66,7 +66,11 @@ Work on one milestone at a time. Stop after each and wait for the owner's explic
   face. **Cockpit axes** (`src/cockpit/head.ts`): millimeters from the pilot's eye, x right, y up, z to the rear. Only `onPanel` and `sight` convert between them.
 - A new control needs three entries: its place in `layout.ts`, its action in `controls.ts` and its drawing in `src/view/cockpit/`. Both panels call the same action. The tests fail if a
   place or an action is missing, or if two controls overlap.
-- The cabin (`src/view/cockpit/cabin.ts`) is only looks. It can be replaced by a model without a change to the panel. Such a model needs a license in `LICENSES.md`, and no trade dress.
+- The cabin is made at build time by `tools/cockpit/` and only drawn by `src/view/cockpit/cabin.ts`. After a change to `tools/cockpit/`, `src/cockpit/layout.ts` or
+  `src/view/cockpit/modelFile.ts` run `npm run cockpit:build`: a test fails until then. Never commit or publish the owner's X-Plane files or a part of them (`LICENSES.md`).
+- **Airframe axes** (`tools/cockpit/`): millimeters, x right of the middle of the aircraft, y up, z to the rear.
+- A part of the cockpit without a function is listed in `INERT` (`layout.ts`) and says "not simulated" when it is pointed at. No part may look as if it worked and do nothing.
+- The cockpit is drawn before the view outside, in its own part of the depth (`depthPart`). Something that can be seen through belongs into `CockpitView.veil`.
 - A dial draws a new picture only when `shows()` of its value changes. Add every new visible quantity of a dial there, rounded to less than a visible step.
 - Needle deflections are fractions of full scale. Positive is right and up. A needle points to where the aircraft must go.
 - After a change to `public/aircraft/kestrel170/`, record the native reference again (README, "Check") and run `npm run flight:report`.

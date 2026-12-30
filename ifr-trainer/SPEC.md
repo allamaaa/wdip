@@ -153,3 +153,7 @@ The text above is the original specification. These decisions came later.
 | 2026-12-30 | The instructor's map has no fields for latitude and longitude: the aircraft is moved by dragging only. |
 | 2026-12-30 | The 3D cockpit can be switched on and off on every device, phones included. The 2D panel stays. Default (chosen by the developer): 3D on computers, 2D on phones. |
 | 2026-12-30 | 3D cockpit: working instruments and controls first, a plain cabin built from code. Keys added by the developer: V for the next view, arrow keys to look around. |
+| 2026-12-30 | Milestone 6b, before weather and failures: the 3D cockpit follows the owner's X-Plane model of the C172, rebuilt for the browser. The owner has permission for it and will not sell the simulator. Names, logos and labels of the manufacturers stay out, as in the original specification. |
+| 2026-12-30 | No digital compass on the 3D panel, and no HDG select knob below the autopilot. The heading bug is set with its knob on the heading indicator. |
+| 2026-12-30 | The logic of the electrical system and of the fuel system is left out for now. |
+| 2026-12-30 | The surface color of runway 17R/35L does not matter. Joysticks and gamepads have low priority. |

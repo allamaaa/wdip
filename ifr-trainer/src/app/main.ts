@@ -108,10 +108,11 @@ let view: WorldView | null = null;
 /** Without WebGL, or when a file is damaged, the flight goes on without a view, as in cloud. */
 async function openWindow({ nav, scenery }: Loaded): Promise<void> {
   try {
-    const { WorldView } = await import("../view/worldView.ts");
-    view = new WorldView(element("view", HTMLCanvasElement), scenery, nav.airports.values(), fetchFrom(SCENERY), {
-      // Phones have little memory, and close pages that use too much.
-      ...(matchMedia("(pointer: coarse)").matches && { largestPhotographPixels: 512 }),
+    const [{ WorldView }, { loadModel, MODEL_FOLDER }] = await Promise.all([import("../view/worldView.ts"), import("../view/cockpit/modelFile.ts")]);
+    const cabin = await loadModel(fetchFrom(`./${MODEL_FOLDER}`));
+    view = new WorldView(element("view", HTMLCanvasElement), scenery, nav.airports.values(), fetchFrom(SCENERY), cabin, {
+      // Phones have little memory, and close pages that use too much. Their graphics are too slow for the shadows of the sun.
+      ...(matchMedia("(pointer: coarse)").matches && { largestPhotographPixels: 512, sunlit: false }),
     });
   } catch (error) {
     console.error(error);
@@ -242,7 +243,7 @@ keyboard.attach(window, (action) => session !== null && document.querySelector("
 const listening = new Set<NavName>();
 const controls = panelControls(() => session, keyboard.held, listening), annunciator = new Annunciator(soundDisconnectAlert);
 const flatPanel = new FlatPanel(controls, keyboard.held);
-const cockpitPanel = new CockpitPanel(element("view", HTMLCanvasElement), element("views", HTMLDivElement), controls, keyboard.held, () => (is3d() && view ? view.cockpit : null));
+const cockpitPanel = new CockpitPanel(element("view", HTMLCanvasElement), element("views", HTMLDivElement), controls, keyboard.held, (stick) => moveYoke(stick), () => (is3d() && view ? view.cockpit : null));
 const identAudio = new IdentAudio();
 const SILENT: ReadonlySet<NavName> = new Set();
 button("touch-disconnect").addEventListener("click", controls.buttons.disconnect.press);
@@ -279,7 +280,7 @@ function draw(now: number, dtSec: number, s: Session): void {
   if (!three) flatPanel.draw(now, s, gauges, stack, lights);
   if (!view || mapShown() || !(three || app.classList.contains("outside"))) return;
   const drawn = s.drawn(), { position, altitude, headingTrue, pitchDeg, rollDeg } = drawn;
-  const head = three ? cockpitPanel.update({ gauges, stack, controls: s.controls.current, flapsDeg: s.state.sensors.flapsDeg }, dtSec, view.viewport) : null;
+  const head = three ? cockpitPanel.update({ gauges, stack, controls: s.controls.current, flapsDeg: s.state.sensors.flapsDeg, timeSec: s.state.timeSec }, dtSec, view.viewport) : null;
   view.draw({ position, heightM: altitude * METERS_PER_FOOT, headingTrueDeg: headingTrue, pitchDeg, rollDeg }, drawn.timeSec, head);
 }
 

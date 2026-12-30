@@ -74,4 +74,14 @@ The aircraft files are modified copies from JSBSim 1.2.4 (PyPI package `jsbsim` 
 model is not endorsed by the manufacturer. This model is not to be sold." That is more restrictive than LGPL-2.1. It has to be clarified with
 the JSBSim project before the simulator is ever sold.
 
+### Cockpit model
+
+The cabin in `public/cockpit/v1/` is made by this project's own code in `tools/cockpit/`: every shape, color, surface pattern and label is written there. The owner supplied
+the cockpit files of an X-Plane model of a Cessna 172 as the example to follow, and stated on 2026-12-30 that they have permission to use it and will not sell the simulator.
+Places, sizes and colors were measured from those files and rounded.
+
+**None of those files, nor a part of one, is in this repository, in the build or on the progress website.** The repository is public, and the owner's permission does not
+expressly cover handing the files on. Names, logos and part numbers of the manufacturers were left out: SPEC.md asks for a fictional aircraft without trade dress. The general
+shape of the cabin and the arrangement of the panel do follow the example. If the simulator is ever sold or the project handed to others, check this with the author of the model.
+
 There are no sound files. The gauges, runways, markings and lights are drawn by this project's own code, and the only textures are the photographs above. Every file added later must be listed here.

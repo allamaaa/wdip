@@ -1,4 +1,4 @@
-/** The autopilot unit on the page: mode display, buttons, heading and altitude selectors, control wheel steering and disconnect. */
+/** The autopilot unit on the page: mode display, buttons, altitude selector, control wheel steering and disconnect. */
 import type { AutopilotButton } from "../autopilot/autopilot.ts";
 import type { AutopilotLights } from "../cockpit/annunciator.ts";
 import type { Entry, Knob, PanelControls } from "../cockpit/controls.ts";
@@ -40,9 +40,9 @@ export class AutopilotPanel {
       const group = create("div", "selector"), pair = create("div", "knobs"), selected = create("div", "selected"), field = new EntryField("standby", entry);
       group.setAttribute("role", "group");
       group.setAttribute("aria-label", title);
-      for (const [className, { label, turn }] of [["outer", outer], ["inner", inner]] as const) {
-        const knob = create("button", className, "", label);
-        makeKnob(knob, turn);
+      for (const [className, turned] of [["outer", outer], ["inner", inner]] as const) {
+        const knob = create("button", className, "", turned.label);
+        makeKnob(knob, turned);
         pair.append(knob);
       }
       this.#fields.push(field);
@@ -55,8 +55,7 @@ export class AutopilotPanel {
     disconnect.addEventListener("click", buttons.disconnect.press);
     wheel.append(disconnect, steering);
     this.element.append(
-      display, box, selector("HDG bug", "Heading selector", entries.heading, knobs.headingOuter, knobs.headingInner),
-      selector("ALT sel", "Altitude selector", entries.altitude, knobs.altitudeOuter, knobs.altitudeInner), wheel,
+      display, box, selector("ALT sel", "Altitude selector", entries.altitude, knobs.altitudeOuter, knobs.altitudeInner), wheel,
     );
   }
 

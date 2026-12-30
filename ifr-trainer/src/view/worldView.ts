@@ -9,14 +9,19 @@ import type { Scenery } from "../scenery/index.ts";
 import { PILOT_EYE_M } from "../sim/aircraft.ts";
 import { DEG } from "../units/angles.ts";
 import { CockpitView } from "./cockpit/cockpitView.ts";
-import { MIDDLE_X } from "./cockpit/cabin.ts";
+import { MIDDLE_X } from "../cockpit/layout.ts";
+import type { Model } from "./cockpit/modelFile.ts";
 import { lightPoints, pavementMesh, type LightUniforms } from "./airportMesh.ts";
 import { EXTINCTION, haze, inHaze, sky } from "./atmosphere.ts";
-import { SceneFrame, type Pose } from "./frame.ts";
+import { SceneFrame, type Pose, type Vec3 } from "./frame.ts";
 import { Terrain } from "./terrain.ts";
 
 /** Angles of view. A low and wide window shows more to the sides rather than less up and down. */
 const WIDE_DEG = 75, LEAST_HIGH_DEG = 30;
+/** An afternoon in summer, as on the photographs of the ground. Milestone 7 brings the time of day. */
+const SUN = { azimuthTrueDeg: 215, elevationDeg: 40 };
+/** This part of the depth belongs to the cockpit. */
+const COCKPIT_DEPTH = 0.02;
 /** The haze leaves a thousandth of the contrast at the far end. */
 const NEAR_M = 1, FAR_M = 90_000;
 /**
@@ -25,6 +30,14 @@ const NEAR_M = 1, FAR_M = 90_000;
  */
 const PAPI_CANDELA = 30_000, PAPI_RANGE_M = 5 * 1609.344;
 const DAYLIGHT_THRESHOLD_LUX = PAPI_CANDELA * Math.exp(-EXTINCTION * PAPI_RANGE_M) / PAPI_RANGE_M ** 2;
+
+/** Moves everything that this camera draws into a part of the depth, from 0 near to 1 far. The matrix for pointing at things stays as it is. */
+export function depthPart(camera: PerspectiveCamera, from: number, to: number): void {
+  camera.updateProjectionMatrix();
+  // Depth is stored from 0 to 1, but the matrix gives -1 to 1.
+  const e = camera.projectionMatrix.elements;
+  for (let i = 0; i < 16; i += 4) e[i + 2] = e[i + 2]! * (to - from) + e[i + 3]! * (from + to - 1);
+}
 
 export class WorldView {
   readonly #renderer: WebGLRenderer;
@@ -39,7 +52,8 @@ export class WorldView {
   #size = "";
 
   /** Throws when the browser has no WebGL. */
-  constructor(canvas: HTMLCanvasElement, { file, ground }: Scenery, airports: Iterable<AirportFile>, readImage: ReadFile, { largestPhotographPixels = Infinity } = {}) {
+  constructor(canvas: HTMLCanvasElement, { file, ground }: Scenery, airports: Iterable<AirportFile>, readImage: ReadFile, cabin: Model, { largestPhotographPixels = Infinity, sunlit = true } = {}) {
+    this.#newCockpit = () => new CockpitView(this.#renderer, cabin, sunlit);
     this.#renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
     this.#renderer.outputColorSpace = SRGBColorSpace;
     this.#renderer.info.autoReset = false;
@@ -60,9 +74,10 @@ export class WorldView {
 
   /** The 3D cockpit. It is built when it is first needed. */
   get cockpit(): CockpitView {
-    return (this.#cockpit ??= new CockpitView(this.#renderer));
+    return (this.#cockpit ??= this.#newCockpit());
   }
   #cockpit: CockpitView | null = null;
+  readonly #newCockpit: () => CockpitView;
 
   /** Size of the picture in CSS pixels, and device pixels for each of them. */
   get viewport(): { readonly width: number; readonly height: number; readonly pixelRatio: number } {
@@ -87,12 +102,26 @@ export class WorldView {
     const renderer = this.#renderer;
     renderer.info.reset();
     renderer.autoClear = true;
-    renderer.render(this.#scene, camera);
-    if (!head) return;
-    // The cockpit is drawn over the view outside, with its own scale of depth: millimeters instead of miles.
-    renderer.autoClear = false;
-    renderer.clearDepth();
+    if (!head) {
+      renderer.render(this.#scene, camera);
+      return;
+    }
+    const { forward, right, up } = this.#frame.attitude(pose), sun = this.#sunFrom(pose.position), along = (a: Vec3): number => a[0] * sun[0] + a[1] * sun[1] + a[2] * sun[2];
+    this.cockpit.shineFrom([along(right), along(up), -along(forward)]);
+    // The cockpit has its own scale of depth: millimeters instead of miles. It comes first and takes the nearest part of the depth, so that the graphics
+    // card needs no time for the ground behind the panel. What is between the pilot and the ground, but can be seen through, comes last.
+    depthPart(this.cockpit.camera, 0, COCKPIT_DEPTH);
+    depthPart(camera, COCKPIT_DEPTH, 1);
     renderer.render(this.cockpit.scene, this.cockpit.camera);
+    renderer.autoClear = false;
+    renderer.render(this.#scene, camera);
+    renderer.render(this.cockpit.veil, this.cockpit.camera);
+  }
+
+  /** Direction to the sun at this place. */
+  #sunFrom(at: LatLon): Vec3 {
+    const { forward, up } = this.#frame.axes(at, SUN.azimuthTrueDeg), high = Math.sin(SUN.elevationDeg * DEG), flat = Math.cos(SUN.elevationDeg * DEG);
+    return [0, 1, 2].map((i) => forward[i]! * flat + up[i]! * high) as unknown as Vec3;
   }
 
   /** Numbers for the performance check. */
