@@ -158,3 +158,4 @@ The text above is the original specification. These decisions came later.
 | 2026-12-30 | The logic of the electrical system and of the fuel system is left out for now. |
 | 2026-12-30 | Milestone 6c, before weather and failures: a horizontal situation indicator (HSI) in place of the heading indicator, with the NAV 1 gauge kept as a backup for the glideslope, and a bearing indicator beside the tachometer. The pilot chooses the instruments: two layouts and three slots now. Any instrument in any slot, and later free positions, can follow after Milestone 7. |
 | 2026-12-30 | The surface color of runway 17R/35L does not matter. Joysticks and gamepads have low priority. |
+| 2026-12-30 | VORs are received as far as in reality, not only as far as the FAA guarantees. The bearing indicator gets no flag for a lost signal, because the real instrument has none. |

@@ -60,7 +60,7 @@ heading indicator, the NAV 1 gauge stays as a backup for the glideslope, and a b
 
 ## Verified
 
-- **Automated:** 661 tests, type check and production build. New: `tests/unit/panelChoice.test.ts`, `slavedCompass.test.ts`, `hsiDial.test.ts` (the drawn picture of the HSI, on the approach, outbound, crossing
+- **Automated:** 665 tests, type check and production build. New: `tests/unit/panelChoice.test.ts`, `slavedCompass.test.ts`, `hsiDial.test.ts` (the drawn picture of the HSI, on the approach, outbound, crossing
   the course and on the back course) and `tests/sim/coupledHsi.test.ts`. The tests of the panel layout now run for all 11 panels.
 - **In Chromium, with the production build:** 125 checks of the 3D cockpit, mostly with the HSI layout, the knobs with both; 21 of the choice of instruments (start screen, memory, reset, new flight, 2D and 3D); and
   the older checks of map, autopilot, window sizes, a browser without WebGL and a lost graphics context. A coupled ILS 35L was flown there in real time with the HSI to 200 ft, with 0.3 dots
@@ -72,6 +72,10 @@ heading indicator, the NAV 1 gauge stays as a backup for the glideslope, and a b
 ## Findings
 
 - **The knob of the NAV 1 gauge covered a screw** when the gauge is beside the tachometer. Found by the test of all panels. The screw was moved.
+- **The bearing pointer stayed at its resting place far from a VOR.** Found by the owner, 10 nmi south of GFK with TVF tuned. The receiver ended at 40 nmi, which is only the distance that the
+  FAA guarantees below 5,000 ft above the station. A VOR is now received wherever its signal is at least as strong as on the guaranteed edge 1,000 ft above the station: $d = d_{1000}\sqrt{h/1000}$, with $h$ in
+  feet. For TVF, GFK, FAR and JMS that is the line of sight, and for the terminal VORs DTL and FFM about two thirds of it. Sectors that the FAA publishes as unusable stay unusable. The NAV gauges,
+  the HSI, the Morse identifier and the autopilot follow the same receiver. The test flights did not change.
 - **Two checks of mine could not fail,** in the script for the start screen. They were replaced by real ones, which pass.
 
 ## Assumptions and limits
@@ -83,6 +87,10 @@ heading indicator, the NAV 1 gauge stays as a backup for the glideslope, and a b
 - **The heading bug is one setting** for both kinds of heading instrument, as before.
 - **Only three slots can be changed.** Any instrument in any slot, and later free positions, are planned for after Milestone 7.
 - **Without the NAV 1 gauge** the HSI is the only glideslope. That can be chosen; removing both cannot.
+- **The range of a VOR beyond the guarantee is derived, not published.** The FAA only says that "unreliable signals may be received" there, and that the range grows with height
+  ([AIM 1-1-3 and 1-1-8](https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html)); its data gives no transmitter power for these stations. Hills, interference from other stations and a signal that fades slowly are not simulated.
+- **A DME still ends at its published distance,** 40 nmi for TVF, so the needle can work where the DME is blank.
+- **The bearing indicator has no flag for a lost signal,** like the KNI 582: the pointer rests at the right, and the NAV flag of the gauge shows the loss. Decided with the owner.
 - **The needle lag of the pointers (0.4 s)** is my assumption, as for the other needles.
 
 # Milestone 6b: cockpit after the owner's C172 model
@@ -605,6 +613,7 @@ desktop window. The checks of Milestone 2 were repeated and pass.
 
 - The cone of confusion of a VOR begins 60 deg above the horizon. No official value was found.
 - Below 1,000 ft above a VOR, and for a DME below 12,900 ft, the range is the radio line of sight, 1.23 nmi times the root of the height in feet.
+  Since Milestone 6c a VOR is received beyond its service volume from every height, see there.
   The AIM shows the first only as a graph.
 - The DME of an ILS serves the area of its localizer: 18 nmi, and up to 4,500 ft above it.
 - A back course without a published status (both at KFAR) gives a flag. That of KGFK has its published limits: 25 deg and 15 nmi.

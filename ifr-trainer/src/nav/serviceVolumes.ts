@@ -1,5 +1,5 @@
 /**
- * Standard service volumes: how far a station is guaranteed to be usable, by height above it.
+ * Standard service volumes: how far a station is guaranteed to be usable, by height above it. And how far a VOR is received.
  * FAA Aeronautical Information Manual, paragraph 1-1-8 and table 1-1-1.
  */
 
@@ -28,3 +28,16 @@ export const SERVICE_VOLUMES: Readonly<Record<string, ServiceVolume>> = {
   /** A DME that belongs to an ILS serves the area of its localizer. */
   ILS: bands([4500, 18]),
 };
+
+/** The FAA states the guaranteed distance of every class from this height above the station. */
+const EDGE_FT = 1000;
+/**
+ * How far a VOR is really received. The service volume is only where the FAA guarantees the signal and keeps other stations off the
+ * frequency: outside it "unreliable signals may be received", and the range grows with the height of the aircraft (AIM 1-1-3 and 1-1-8).
+ *
+ * Close to the horizon the direct wave and its reflection from the ground almost cancel. What is left grows with the height and falls with
+ * the square of the distance, so it is as strong as on the guaranteed edge at 1,000 ft wherever the distance has grown with the root of the
+ * height. For the classes L, H, VL and VH that is the line of sight, and for the weaker class T about two thirds of it.
+ */
+export const vorReception = (guaranteed: ServiceVolume): ServiceVolume => (h) =>
+  Math.max(guaranteed(h), guaranteed(EDGE_FT) * Math.sqrt(Math.max(0, h) / EDGE_FT));

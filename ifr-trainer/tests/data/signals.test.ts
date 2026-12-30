@@ -3,6 +3,7 @@ import { geodesicDirect, latLon, type LatLon } from "../../src/geo/geodesy.ts";
 import { requireValue, type Leg } from "../../src/navdata/index.ts";
 import { parseRestrictions } from "../../src/nav/restrictions.ts";
 import { dmeSignal, glideslopeSignal, inMarkerBeam, localizerSignal, vorSignal } from "../../src/nav/signals.ts";
+import { lineOfSightNmi, SERVICE_VOLUMES } from "../../src/nav/serviceVolumes.ts";
 import { courseFrame } from "../../src/nav/stations.ts";
 import { degTrue } from "../../src/units/angles.ts";
 import { METERS_PER_FOOT, METERS_PER_NAUTICAL_MILE, meters } from "../../src/units/quantity.ts";
@@ -163,11 +164,12 @@ describe("VOR and DME", () => {
     expect(gfk.declination).toBe(9);
     expect(vorSignal(gfk, at(from(gfk.position, 99, 20), 4000))!.radial).toBeCloseTo(90, 4);
   });
-  test("is unusable in the cone above the station, beyond its service volume and in its restricted sectors", () => {
+  test("is unusable in the cone above the station, beyond its range and in its restricted sectors", () => {
     const v = vor("GFK"), d = dme("GFK");
     const usable = (radial: number, nmi: number, height: number) => vorSignal(v, at(from(v.position, radial + 9, nmi), v.elevation + height)) !== null;
     expect([usable(0, 0, 3000), usable(0, 0.2, 3000), usable(0, 0.4, 3000)]).toEqual([false, false, true]);
-    expect([usable(10, 39, 4000), usable(10, 41, 4000), usable(10, 69, 6000), usable(10, 71, 6000)]).toEqual([true, false, true, false]);
+    // Line of sight: 77.8 nmi from 4,000 ft and 95.3 nmi from 6,000 ft. The FAA guarantees 40 and 70 nmi.
+    expect([usable(10, 77, 4000), usable(10, 79, 4000), usable(10, 94, 6000), usable(10, 97, 6000)]).toEqual([true, false, true, false]);
     // NASR: 212-220 beyond 30 nmi below 6,000 ft; 345-355 beyond 40 nmi.
     expect([usable(216, 32, 4900), usable(216, 32, 5400), usable(210, 32, 4900), usable(350, 45, 6000), usable(343, 45, 6000)]).toEqual([false, true, true, false, true]);
     expect(dmeSignal(d, at(d.position, d.elevation + 6076.12))).toBeCloseTo(1, 3); // overhead: the height
@@ -175,6 +177,26 @@ describe("VOR and DME", () => {
   test("follows the line of sight near the ground", () => {
     const v = vor("GFK"), usable = (nmi: number, height: number) => vorSignal(v, at(from(v.position, 100, nmi), v.elevation + height)) !== null;
     expect([usable(1, 0), usable(12, 100), usable(13, 100), usable(38, 1000)]).toEqual([true, true, false, true]);
+  });
+  test("a VOR is received at least where the FAA guarantees it, farther from higher up, and never beyond the line of sight", () => {
+    for (const n of nav.navaids.vhf) if (n.provides.azimuth) {
+      const reach = vor(n.ident).volume, guaranteed = SERVICE_VOLUMES[n.serviceVolume.vor!]!;
+      let last = 0;
+      for (let h = 0; h <= 12000; h += 50) {
+        expect(reach(h), `${n.ident} ${h} ft`).toBeGreaterThanOrEqual(guaranteed(h));
+        expect(reach(h), `${n.ident} ${h} ft`).toBeLessThanOrEqual(lineOfSightNmi(h) + 1e-9);
+        expect(reach(h), `${n.ident} ${h} ft`).toBeGreaterThanOrEqual(last);
+        last = reach(h);
+      }
+    }
+  });
+  test("a terminal VOR reaches less far than the others", () => {
+    expect(vor("DTL").volume(1000)).toBeCloseTo(25, 9);
+    expect(vor("DTL").volume(4000)).toBeCloseTo(50, 9); // twice as far from four times the height
+    expect(vor("TVF").volume(4000)).toBeCloseTo(lineOfSightNmi(4000), 9);
+  });
+  test("a DME keeps its published service volume", () => {
+    for (const n of nav.navaids.vhf) if (n.provides.distance) for (const h of [500, 2000, 6000, 12000]) expect(dme(n.ident).volume(h), n.ident).toBe(SERVICE_VOLUMES[n.serviceVolume.dme!]!(h));
   });
   test("a station without azimuth gives only distance", () => {
     for (const ident of ["DVL", "PKD", "HML", "RDR"]) {

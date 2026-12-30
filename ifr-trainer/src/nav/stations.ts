@@ -7,7 +7,7 @@ import type { Localizer, NavData, Sourced } from "../navdata/index.ts";
 import { DEG, type DegMag, type DegTrue, type VariationEastDeg } from "../units/angles.ts";
 import { METERS_PER_FOOT, type Feet, type FeetMsl, type Kilohertz } from "../units/quantity.ts";
 import { parseRestrictions, type Restriction } from "./restrictions.ts";
-import { SERVICE_VOLUMES, type ServiceVolume } from "./serviceVolumes.ts";
+import { SERVICE_VOLUMES, vorReception, type ServiceVolume } from "./serviceVolumes.ts";
 
 interface Site { readonly position: LatLon; readonly elevation: FeetMsl }
 
@@ -16,6 +16,7 @@ export interface Vor extends Site {
   readonly frequency: Kilohertz;
   /** Direction of the 0-degree radial from true north, fixed when the station was aligned. Not today's magnetic variation. */
   readonly declination: VariationEastDeg;
+  /** How far it is received, which is farther than its published service volume. */
   readonly volume: ServiceVolume;
   readonly restrictions: readonly Restriction[];
 }
@@ -119,7 +120,7 @@ export function buildStations(nav: NavData): Stations {
     const { ident } = n;
     if (n.provides.azimuth) attempt(`${n.key} VOR`, () => vors.push({
       ident, frequency: need(n.frequencyKhz, "frequency"), position: need(n.position, "position"), elevation: need(n.elevationFtMsl, "elevation"),
-      declination: need(n.stationDeclination, "declination"), volume: volume(n.serviceVolume.vor), restrictions: parseRestrictions(n.remarks, "VOR"),
+      declination: need(n.stationDeclination, "declination"), volume: vorReception(volume(n.serviceVolume.vor)), restrictions: parseRestrictions(n.remarks, "VOR"),
     }));
     if (n.provides.distance) attempt(`${n.key} DME`, () => dmes.push({
       ident, frequency: need(n.frequencyKhz, "frequency"), position: need(n.dmePosition, "position"), elevation: need(n.elevationFtMsl, "elevation"),
